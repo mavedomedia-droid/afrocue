@@ -193,17 +193,40 @@ var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){r
 
 /* JSONP, because the script answers through a redirect a fetch cannot read. */
 var n=0;
+/* Talking to a script.
+   A plain fetch that sends NO Google cookies comes first. A browser signed in to
+   several Google accounts gets Google's "unable to open the file" page on a script
+   address whenever its cookies go along, which is what a script tag sends. With no
+   cookies the script simply answers. The script tag is kept as the fallback.
+   Anything that changes or spends (hub_do, pulls_run) is sent ONCE, by whichever
+   way a read has already proved works, so a failed answer can never repeat it. */
+var WAY={};
 function call(action,params,base,ms){
   base=base||URL_;
+  var wait=ms||90000, once=/^(hub_do|pulls_run)$/.test(action);
   return new Promise(function(done,fail){
     if(!base) return fail(new Error('No script address. /js/afrocue.js did not load.'));
-    var cb='__hub'+(++n)+Date.now(), s=document.createElement('script'), q='?action='+action+'&t='+encodeURIComponent(token)+'&callback='+cb;
+    var q='?action='+action+'&t='+encodeURIComponent(token);
     Object.keys(params||{}).forEach(function(k){q+='&'+encodeURIComponent(k)+'='+encodeURIComponent(params[k])});
-    var t=setTimeout(function(){end();fail(new Error('No answer after '+Math.round((ms||90000)/1000)+' seconds.'))},ms||90000);
-    function end(){clearTimeout(t);delete window[cb];s.remove();}
-    window[cb]=function(d){end();done(d)};
-    s.onerror=function(){end();fail(new Error('Could not reach the script.'))};
-    s.src=base+q;document.head.appendChild(s);
+    var over=false, t=setTimeout(function(){if(over)return;over=true;fail(new Error('No answer after '+Math.round(wait/1000)+' seconds.'))},wait);
+    var good=function(d,way){if(over)return;over=true;clearTimeout(t);WAY[base]=way;done(d)};
+    var bad=function(m){if(over)return;over=true;clearTimeout(t);fail(new Error(m))};
+    var tag=function(){
+      var cb='__hub'+(++n)+Date.now(), s=document.createElement('script');
+      var end=function(){delete window[cb];s.remove()};
+      window[cb]=function(d){end();good(d,'tag')};
+      s.onerror=function(){end();bad('Could not reach the script.')};
+      s.src=base+q+'&callback='+cb;document.head.appendChild(s);
+    };
+    var direct=function(retry){
+      fetch(base+q,{credentials:'omit',redirect:'follow',cache:'no-store'})
+        .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+        .then(function(d){good(d,'fetch')})
+        .catch(function(){if(over)return;if(retry)tag();else bad('Could not reach the script. It may still have run: check before trying again.')});
+    };
+    if(!window.fetch) return tag();
+    if(once) return WAY[base]==='tag'?tag():direct(false);
+    WAY[base]==='tag'?tag():direct(true);
   });
 }
 
