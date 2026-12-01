@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>AfroCue Admin</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<!-- The script address comes from here, every time. No copy kept in this page. -->
+<script src="/js/afrocue.js"></script>
+<style>
+/* The site's own look: the tokens, fonts and rules the public pages use.
+   Header, footer, logo and fonts come from /js/afrocue-ui.js, same as every page.
+   Curved for panels and tiles (14px), square for words (buttons, inputs, tags). */
+:root{--black:#0a0a0a;--dark:#111111;--dark2:#1c1c1c;--mid:#2e2e2e;--silver:#999999;--off:#d4d4d0;--white:#f0ede8;--yellow:#C8E000;
+  --bg:var(--black);--panel:var(--dark);--panel2:var(--dark2);--line:rgba(255,255,255,.08);--line-hi:rgba(255,255,255,.2);
+  --fg:var(--white);--soft:var(--off);--mute:#8f8b83;--y:var(--yellow);
+  --ok:#8fd19e;--warn:#E8C547;--bad:#ff7a5c;--info:#9fc3ff;
+  --display:'Aesthet Nova','Figtree',sans-serif;--sans:'Figtree',Verdana,Geneva,sans-serif;
+  --r:14px;--yts:2px 3px 0 rgba(0,0,0,.9),0 0 24px rgba(200,224,0,.06);--hh:76px;
+  --pad:max(20px,calc((100vw - 1200px)/2));color-scheme:dark}
+@media(min-width:769px){:root{--pad:max(48px,calc((100vw - 1200px)/2))}}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.55;min-height:100vh;display:flex;flex-direction:column;padding-top:var(--hh);overflow-x:hidden}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit}
+input,select,textarea{font-size:16px;background:var(--panel2);color:var(--fg);border:1px solid var(--line-hi);border-radius:0;padding:12px 14px;width:100%}
+input::placeholder{color:var(--mute)}
+button{cursor:pointer;border:0;border-radius:0;padding:12px 18px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--fg);color:var(--black);transition:background .2s,opacity .2s}
+button:hover{background:var(--off)}
+button.ghost{background:transparent;color:var(--soft);border:1px solid var(--line-hi)}
+button.ghost:hover{color:var(--fg);border-color:var(--fg);background:transparent}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.eye{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--silver)}
+
+/* sign in */
+.gate{position:relative;flex:1;display:flex;align-items:center;justify-content:center;padding:48px var(--pad);overflow:hidden}
+.gate::before,.hero::before{content:'';position:absolute;inset:0;background:url('/texture.jpg') center/cover;opacity:.14;pointer-events:none}
+.gate .box{position:relative;width:100%;max-width:400px}
+.gate h1{font-family:var(--display);font-weight:900;font-size:clamp(52px,12vw,84px);line-height:.9;color:var(--y);text-shadow:var(--yts);margin:10px 0 14px}
+.gate p{color:var(--silver);margin:0 0 22px}
+.gate form{display:flex;flex-direction:column;gap:10px}
+.gate button{background:var(--y);padding:15px}
+.gate button:hover{background:#d6ee1a}
+.err{color:var(--bad);font-size:13.5px;min-height:20px}
+
+/* the admin's own bar, under the site header */
+.app{flex:1;display:flex;flex-direction:column;min-width:0}
+.rail{position:sticky;top:var(--hh);z-index:50;display:flex;align-items:center;gap:26px;padding:0 var(--pad);background:rgba(11,10,9,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.brand{display:none}
+.rail a{flex:none;display:flex;align-items:center;gap:7px;padding:15px 0 13px;border-bottom:2px solid transparent;text-decoration:none;color:#a3a3a3;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;transition:color .2s,border-color .2s}
+.rail a:hover{color:var(--fg)}
+.rail a.on{color:var(--fg);border-bottom-color:var(--y)}
+.rail a b{font-size:10px;font-weight:800;letter-spacing:0;background:var(--bad);color:var(--black);min-width:17px;height:17px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center}
+.rail a small{font-size:9px;letter-spacing:.1em;color:#6b675f}
+.rail .foot{margin-left:auto;flex:none;display:flex;align-items:center;gap:8px;padding:8px 0 8px 18px;position:sticky;right:0;background:linear-gradient(90deg,rgba(11,10,9,0),rgb(11,10,9) 18px)}
+.rail .foot span{font-size:11px;color:var(--mute);white-space:nowrap;margin-right:6px}
+@media(max-width:1280px){.rail .foot span{display:none}}
+.rail .foot button{padding:7px 12px;font-size:10.5px}
+
+/* page */
+main{flex:1;min-width:0}
+.in{min-width:0}
+.hero{position:relative;padding:44px var(--pad) 30px;border-bottom:1px solid var(--line);overflow:hidden}
+.hero>*{position:relative}
+h1.t{font-family:var(--display);font-weight:900;font-size:clamp(46px,8vw,92px);line-height:.9;color:var(--y);text-shadow:var(--yts);margin:10px 0 14px}
+.sub{color:var(--silver);margin:0;max-width:60ch;font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;padding:28px var(--pad) 72px}
+.p{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;min-width:0}
+.p.wide{grid-column:1/-1}
+.p h2{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--silver);margin:0 0 16px}
+.stats{display:flex;flex-wrap:wrap;gap:18px 40px}
+.stats div{display:flex;flex-direction:column;gap:4px}
+.stats b{font-family:var(--display);font-weight:900;font-size:44px;line-height:.9;color:var(--fg);font-variant-numeric:tabular-nums}
+.stats span{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0;padding-top:2px}
+.row>div{min-width:0}
+.row strong{display:block;font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.row strong small{font-weight:500;color:var(--mute);font-size:13px}
+.row small{color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.chip{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border:1px solid currentColor;border-radius:0;padding:4px 8px;white-space:nowrap;flex:none}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.info{color:var(--info)}.mute{color:var(--mute)}
+.bar .top{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.bar .top span{color:var(--mute);font-variant-numeric:tabular-nums}
+.track{height:4px;background:var(--mid);margin:7px 0 14px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--fg)}
+.acts{display:flex;flex-direction:column;gap:8px}
+.act{border:1px solid var(--line);border-radius:var(--r);padding:13px 16px;background:var(--panel2)}
+.act summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.act summary::-webkit-details-marker{display:none}
+.act summary::after{content:'+';color:var(--silver);font-weight:700}
+.act[open] summary::after{content:'\2212'}
+.act p{margin:6px 0 12px;font-size:13px;color:var(--mute)}
+.act form{display:flex;flex-direction:column;gap:8px}
+.act label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);display:flex;flex-direction:column;gap:6px}
+.act .res{font-size:13.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:10px;overflow-x:auto}
+.col{background:var(--panel2);border-radius:var(--r);padding:12px;min-width:0}
+.col h3{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--silver);margin:2px 0 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:6px;font-size:13px;overflow-wrap:anywhere}
+.card small{display:block;color:var(--mute)}
+.card select{font-size:16px;padding:7px 9px;margin-top:8px}
+.prev{width:100%;height:70vh;border:1px solid var(--line);border-radius:var(--r);background:#000;margin-top:12px}
+.note{font-size:13.5px;color:var(--mute);margin:0}
+.load{color:var(--mute);padding:48px var(--pad)}
+.grid .load{padding:20px 0;grid-column:1/-1}
+
+/* pulls */
+.find{display:flex;gap:0;margin-top:14px}
+.find input{border-right:0}
+.find button{flex:none;background:var(--y);padding:0 22px}
+.find button:hover{background:#d6ee1a}
+.tap{cursor:pointer;transition:background .2s}
+.tap:hover strong{color:var(--y)}
+.row.tap small{display:block}
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.flt button{background:transparent;color:var(--silver);border:1px solid var(--line-hi);font-size:10.5px;padding:8px 11px}
+.flt button:hover{background:transparent;color:var(--fg)}
+.flt button.on{background:var(--fg);color:var(--black);border-color:var(--fg)}
+.tools h3{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:22px 0 10px}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tg button{background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:var(--r);padding:13px 15px;text-align:left;font-size:14px;font-weight:700;letter-spacing:0;text-transform:none;line-height:1.25;min-height:50px;transition:border-color .2s,transform .2s}
+.tg button:hover:not(:disabled){background:var(--panel2);border-color:var(--line-hi);transform:translateY(-1px)}
+.tg button small{display:none;font-weight:400;color:var(--mute);font-size:12.5px;margin-top:4px;line-height:1.4}
+.tg button.arm{border-color:var(--warn);color:var(--warn)}
+.tg button{position:relative}
+.tg button.paid{padding-right:28px}
+.tg button.paid::after{content:'';position:absolute;top:14px;right:14px;width:7px;height:7px;border-radius:50%;background:var(--warn)}
+.tg select{border-radius:var(--r);font-weight:700;border-color:var(--line)}
+.out{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-top:18px;background:var(--black)}
+.out b{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.out pre{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--soft);max-height:46vh;overflow:auto}
+@media (min-width:800px){.tg{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.tg button small{display:block}}
+.post{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.post:first-child{border-top:0}
+.post img,.post .noimg{width:72px;height:90px;object-fit:cover;border-radius:10px;background:var(--panel2);display:block}
+.post .hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.post .tm{font-size:12.5px;color:var(--mute)}
+.post .tm b{color:var(--fg);font-weight:600}
+.post p{margin:6px 0 0;font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.post .rd{font-size:12.5px;color:var(--mute);margin-top:6px}
+.post a{color:var(--fg);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-underline-offset:3px}
+.back{background:none;color:var(--silver);padding:0 0 14px;font-size:11px}
+.back:hover{background:none;color:var(--fg)}
+@media (max-width:768px){
+  .rail{gap:20px}
+  .rail .foot span{display:none}
+  .hero{padding:32px var(--pad) 24px}
+  .grid{padding:20px var(--pad) 56px;gap:12px}
+  .p{padding:18px}
+  .stats{gap:16px 28px}.stats b{font-size:36px}
+}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate" hidden>
+ <div class="box">
+  <div class="eye">AfroCue</div>
+  <h1>Admin</h1>
+  <p>Paste your admin key. It stays on this device.</p>
+  <form id="gateForm">
+    <input type="password" id="key" autocomplete="current-password" placeholder="Admin key" aria-label="Admin key">
+    <button type="submit">Open</button>
+    <div class="err" id="gateErr" role="alert"></div>
+  </form>
+ </div>
+</div>
+
+<div class="app" id="app" hidden>
+  <nav class="rail" id="rail" aria-label="Admin areas">
+    <div class="brand">Afro<span>Cue</span> Admin</div>
+    <div class="foot"><span id="stamp"></span><button class="ghost" id="reload" type="button">Refresh</button><button class="ghost" id="out" type="button">Sign out</button></div>
+  </nav>
+  <main><div class="in" id="view"><p class="load">Loading…</p></div></main>
+</div>
+
+<script>
+(function(){
+'use strict';
+var URL_=(typeof getAfroCueScriptUrl==='function'&&getAfroCueScriptUrl())||window.AFROCUE_SCRIPT_URL||'';
+var KEY='afrocue_admin_key', D=null, token='';
+try{token=localStorage.getItem(KEY)||'';}catch(e){}
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+
+/* JSONP, because the script answers through a redirect a fetch cannot read. */
+var n=0;
+function call(action,params,base,ms){
+  base=base||URL_;
+  return new Promise(function(done,fail){
+    if(!base) return fail(new Error('No script address. /js/afrocue.js did not load.'));
+    var cb='__hub'+(++n)+Date.now(), s=document.createElement('script'), q='?action='+action+'&t='+encodeURIComponent(token)+'&callback='+cb;
+    Object.keys(params||{}).forEach(function(k){q+='&'+encodeURIComponent(k)+'='+encodeURIComponent(params[k])});
+    var t=setTimeout(function(){end();fail(new Error('No answer after '+Math.round((ms||90000)/1000)+' seconds.'))},ms||90000);
+    function end(){clearTimeout(t);delete window[cb];s.remove();}
+    window[cb]=function(d){end();done(d)};
+    s.onerror=function(){end();fail(new Error('Could not reach the script.'))};
+    s.src=base+q;document.head.appendChild(s);
+  });
+}
+
+/* ── small builders ── */
+var when=function(iso){if(!iso)return 'never';var d=new Date(iso),h=(Date.now()-d)/36e5;return h<1?'under an hour ago':h<24?Math.round(h)+' hours ago':Math.round(h/24)+' days ago'};
+var P=function(title,body,wide){return '<section class="p'+(wide?' wide':'')+'"><h2>'+esc(title)+'</h2>'+body+'</section>'};
+var S=function(a){return '<div class="stats">'+a.map(function(x){return '<div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'}).join('')+'</div>'};
+var R=function(a){return a.length?a.map(function(x){return '<div class="row"><div><strong>'+esc(x[0])+'</strong><small>'+esc(x[1]||'')+'</small></div>'+(x[2]?'<span class="chip '+(x[3]||'mute')+'">'+esc(x[2])+'</span>':'')+'</div>'}).join(''):'<p class="note">Nothing here.</p>'};
+var BAR=function(label,v,max){return '<div class="bar"><div class="top"><b>'+esc(label)+'</b><span>'+v+' of '+max+'</span></div><div class="track"><i style="width:'+Math.min(100,Math.round(v/Math.max(max,1)*100))+'%"></i></div></div>'};
+var broken=function(b){return b&&b.error?'<p class="note bad">Could not read this: '+esc(b.error)+'</p>':''};
+
+/* Buttons come from the script's own list, so a new function there shows up here. */
+function ACTS(area){
+  var a=(D.actions||[]).filter(function(x){return x.area===area});
+  if(!a.length) return '';
+  var lists={party:(D.vybechek&&D.vybechek.parties||[]).map(function(p){return p.id}),key:(D.mail&&D.mail.emails||[]).filter(function(e){return !e.internal}).map(function(e){return e.key})};
+  return P('What you can do','<div class="acts">'+a.map(function(x){
+    var f=(x.fields||[]).map(function(fl){var opts=lists[fl[0]];return '<label>'+esc(fl[1])+'<input name="'+esc(fl[0])+'" placeholder="'+esc(fl[2])+'"'+(opts?' list="dl-'+x.id+'-'+fl[0]+'"':'')+' required>'+(opts?'<datalist id="dl-'+x.id+'-'+fl[0]+'">'+opts.map(function(o){return '<option value="'+esc(o)+'">'}).join('')+'</datalist>':'')+'</label>'}).join('');
+    var dz=x.danger?'<label>Type '+esc(x.danger)+' to confirm<input name="confirm" autocomplete="off" required></label>':'';
+    return '<details class="act"><summary>'+esc(x.label)+'</summary><p>'+esc(x.note||'')+'</p><form data-act="'+esc(x.id)+'">'+f+dz+'<button type="submit">'+(x.danger?'Confirm and run':'Run')+'</button><div class="res" role="status"></div></form></details>';
+  }).join('')+'</div>',true);
+}
+
+/* ── the areas ── */
+var AREAS=[
+{id:'today',name:'Today',sub:'What needs you now.',badge:function(){return needs().length},html:function(){
+  var L=D.lists||[], day=L.reduce(function(a,l){return a+(l.day||0)},0), wk=L.reduce(function(a,l){return a+(l.week||0)},0);
+  var live=(D.vybechek&&D.vybechek.parties||[]).filter(function(p){return p.state==='live'});
+  return P('Needs you',R(needs()),true)
+   +P('The numbers',S([[day,'new rows today'],[wk,'new rows this week'],[(L.filter(function(l){return l.tab==='Users'})[0]||{}).total||0,'on Users'],[live.length,'VybeChek live now']]))
+   +P('New this week',R(L.filter(function(l){return !l.missing&&l.week}).map(function(l){return [l.label,'Last one '+when(l.last),'+'+l.week,'ok']})))
+   +ACTS('today');
+}},
+{id:'audience',name:'Audience',sub:'Every list AfroCue owns and how it is growing.',html:function(){
+  var L=D.lists||[];
+  return broken(D.lists)+P('Lists',R(L.map(function(l){return l.missing?[l.label,'No tab called '+l.tab,'Missing','warn']:[l.label,'+'+l.week+' this week · last one '+when(l.last),String(l.total),'mute']})),true);
+}},
+{id:'parties',name:'Party Directory',sub:'Alerts, submissions and the paid slots.',html:function(){
+  var L=(D.lists||[]).filter(function(l){return l.tab==='Alerts'||l.tab==='Parties'});
+  return P('This week',R(L.map(function(l){return [l.label,'Last one '+when(l.last),'+'+(l.week||0),'ok']})))+ACTS('parties');
+}},
+{id:'mail',name:'Mail',sub:'Every email, as it sends today.',html:function(){
+  var m=D.mail||{}, s=m.sends;
+  return broken(m)+P('This week',s?S([[s.sent,'sent'],[s.failed,'failed']])+R(Object.keys(s.by).sort(function(a,b){return s.by[b]-s.by[a]}).slice(0,8).map(function(k){return [k,'',String(s.by[k]),'mute']})):'<p class="note">No Sends tab found, so there are no counts yet.</p>')
+   +P('Every email','<div>'+(m.emails||[]).map(function(e){return '<div class="row"><div><strong>'+esc(e.subject||e.key)+'</strong><small>'+esc(e.key)+(e.internal?' · team only':'')+'</small></div><button class="ghost" type="button" data-prev="'+esc(e.key)+'">Preview</button></div>'}).join('')+'</div><div id="prevBox"></div>',true)
+   +ACTS('mail');
+}},
+{id:'events',name:'Events',sub:'Set Club and VybeChek, each against its target.',html:function(){
+  var sc=D.setclub||{}, v=D.vybechek||{}, c=v.campaign||{};
+  return P('Set Club 001',broken(sc)+BAR('RSVPs, yes',sc.yes||0,sc.places||30)+R([['Declined','',String(sc.no||0),'mute'],['Waitlist for 002','',String(sc.waitlist||0),'mute'],['Address',sc.address||'Not set. The RSVP email says the location comes later.',sc.address?'Set':'Add',sc.address?'ok':'bad']]))
+   +P('December campaign',R([[c.partner||'No partner set',(c.start||'')+' to '+(c.end||''),c.on==='yes'?'On':'Off',c.on==='yes'?'ok':'mute']]))
+   +P('VybeChek parties',broken(v)+R((v.parties||[]).map(function(p){var k=p.counts||{};return p.error?[p.id,p.error,'Error','bad']:[p.name+' · '+p.edition,k.entries+' in the draw · '+k.cards+' postcards · '+k.won+' winners · '+k.notified+' emailed · draw '+p.draw_time+' · id '+p.id,p.state,p.state==='live'?'ok':'mute']})),true)
+   +ACTS('events');
+}},
+{id:'partners',name:'Partners',sub:'Every enquiry as a pipeline. Move a card and it saves to the Inquiries tab.',badge:function(){return (D.enquiries&&D.enquiries.open)||0},html:function(){
+  var e=D.enquiries||{}, rows=e.rows||[];
+  return broken(e)+P('Pipeline','<div class="pipe">'+(D.stages||[]).map(function(st){
+    var mine=rows.filter(function(r){return r.stage===st});
+    return '<div class="col"><h3>'+esc(st)+' · '+mine.length+'</h3>'+mine.map(function(r){
+      return '<div class="card"><b>'+esc(r.name||r.email)+'</b><small>'+esc(r.type)+(r.company?' · '+esc(r.company):'')+' · '+when(r.when)+'</small><small>'+esc(r.email)+'</small>'+(r.note?'<small>'+esc(r.note)+'</small>':'')+
+        '<select aria-label="Move '+esc(r.name)+'" data-row="'+r.row+'" data-email="'+esc(r.email)+'">'+(D.stages||[]).map(function(o){return '<option'+(o===st?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select></div>';
+    }).join('')+'</div>';
+  }).join('')+'</div>',true);
+}},
+{id:'health',name:'Site health',sub:'Every page with a form: the right script address, GTM, and a thank-you page that loads.',badge:function(){return (D.health&&D.health.bad)||0},html:function(){
+  var h=D.health;
+  return (h?P('Last check, '+when(h.at),R([['Script address',h.address.match?'The site and this script agree':'The site points at '+h.address.site+', this script is '+h.address.script,h.address.match?'OK':'Mismatch',h.address.match?'ok':'bad']].concat(h.pages.map(function(p){return [p.name,p.ok?p.path:p.problems.join(' · '),p.ok?'OK':'Fix',p.ok?'ok':'bad']}))),true):P('No check yet','<p class="note">Run the check once and the result stays here.</p>',true))+ACTS('health');
+}},
+{id:'content',name:'Content',soon:true,sub:'Needs the content sheet’s ID before it can read the calendar.',html:function(){return P('Not wired yet','<p class="note">This will show the week’s posts for both accounts and the December 31 days, read from the content sheet.</p>',true)}},
+{id:'team',name:'Team',soon:true,sub:'Needs the content sheet’s ID to read AfroCue 360.',html:function(){return P('Not wired yet','<p class="note">This will show what is late and who has it, read from AfroCue 360.</p>',true)}}
+];
+
+function needs(){
+  var out=[], e=D.enquiries||{}, sc=D.setclub||{}, h=D.health, m=D.mail||{};
+  if(e.open) out.push([e.open+' enquiries still at New','Open Partners to reply and move them','Reply','bad']);
+  if(sc&&!sc.error&&!sc.address) out.push(['Set Club 001 has no address','The RSVP email says the location comes later','Add','bad']);
+  if(m.sends&&m.sends.failed) out.push([m.sends.failed+' emails failed this week','See the Sends tab','Look','warn']);
+  if(h&&h.bad) out.push([h.bad+' pages have a problem','Open Site health','Fix','bad']);
+  if(h&&!h.address.match) out.push(['The site and the script disagree on the address','Open Site health','Fix','bad']);
+  (D.vybechek&&D.vybechek.parties||[]).forEach(function(p){if(p.state==='live') out.push([p.name+' is live on VybeChek',(p.counts?p.counts.entries:0)+' in the draw, draw at '+p.draw_time,'Live','ok'])});
+  (D.lists||[]).forEach(function(l){if(l.missing) out.push(['No tab called '+l.tab,'The '+l.label+' count is missing','Check','warn'])});
+  return out;
+}
+
+/* ── Pulls: reads the content sheet's script, through its own address ── */
+var CURL=(typeof getAfroCueContentUrl==='function'&&getAfroCueContentUrl())||window.AFROCUE_CONTENT_URL||'';
+var PU=null, PP=null, PF='all';
+var at=function(iso){if(!iso)return 'never';return new Date(iso).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
+var ST={on_site:['On the site','ok'],queued:['Queued','info'],held:['Held','warn'],unread:['Not read yet','mute'],waiting:['Flyer not read yet','mute'],skipped:['Skipped','mute']};
+var CAD={'6h':'Fast lane','daily':'Daily','biweekly':'Twice a week','off':'Off'};
+function ago(iso){if(!iso)return 'never';var m=Math.round((Date.now()-new Date(iso))/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago'}
+function late(m){return m<120?m+' min late':m<2880?Math.round(m/60)+'h late':Math.round(m/1440)+'d late'}
+function partyRow(p){
+  var chip=p.state==='late'?[late(p.late_min),'bad']:p.state==='failed'?['Read failed','bad']:p.state==='new'?['First pull due','warn']:p.state==='off'?['Off','mute']:['On time','ok'];
+  var l1=p.state==='off'?p.why:p.plan+' · '+p.why;
+  var l2=p.state==='off'?'':p.state==='new'?'Never pulled. The hourly first pull takes it.':'Last looked '+ago(p.looked)+(p.looked?' ('+at(p.looked)+')':'')+(p.due?(p.state==='late'?' · was due '+at(p.due):' · next '+at(p.due)):'');
+  var l3=p.today+' today · '+p.week+' this week · last post pulled '+ago(p.lastPulled)+' · '+p.live+' live'+(p.next?' (next '+p.next+')':'')+(p.held?' · '+p.held+' held':'')+(p.unread?' · '+p.unread+' unread':'');
+  return '<div class="row tap" data-h="'+esc(p.handle)+'"><div><strong>'+esc(p.brand||p.handle)+' <small>@'+esc(p.handle)+'</small></strong><small>'+esc(l1)+'</small>'+(l2?'<small>'+esc(l2)+'</small>':'')+(p.failed?'<small class="bad">'+esc(p.failed)+'</small>':'')+'<small>'+esc(l3)+'</small></div><span class="chip '+chip[1]+'">'+esc(chip[0])+'</span></div>';
+}
+/* The buttons. The list comes from PULLS_RUN in the content script. */
+var PO=null, PRUN='', PARM='', PARMT=0, PH='', PTIER='';
+var TG=[['party','One party'],['all','Every party'],['steps','Push stuck posts through, in order'],['checks','Checks, change nothing'],['repairs','Repairs']];
+function toolBtn(t,h){
+  var arm=PARM===t.id;
+  return '<button type="button" data-run="'+t.id+'"'+(h?' data-rh="'+esc(h)+'"':'')+' class="'+(arm?'arm':'')+(t.cost?' paid':'')+'" title="'+esc(t.note)+'"'+((PRUN||t.missing)?' disabled':'')+'>'+esc(arm?'Tap again to start the pull':t.label)+'<small>'+esc(t.missing?'Not in the content script':t.note)+'</small></button>';
+}
+function outBox(){
+  if(PRUN) return '<div class="out" role="status"><b>Running: '+esc(PRUN)+'</b><pre>Working. A pull can take two or three minutes. Keep this page open.</pre></div>';
+  if(!PO) return '';
+  return '<div class="out" role="status"><b class="'+(PO.ok?'ok':'bad')+'">'+esc(PO.label)+(PO.ok?' · finished in '+PO.seconds+'s':' · did not finish')+'</b><pre>'+esc([PO.error,PO.log,PO.result&&!PO.log?PO.result:''].filter(Boolean).join('\n\n')||'It ran and logged nothing.')+'</pre></div>';
+}
+function toolsPanel(){
+  var T=(PU&&PU.tools)||[]; if(!T.length) return '';
+  var body='<form class="find" id="pfind"><input name="h" value="'+esc(PH)+'" placeholder="Instagram handle" autocapitalize="off" autocomplete="off" aria-label="Instagram handle"><button type="submit">Open</button></form>';
+  TG.forEach(function(g){
+    var a=T.filter(function(t){return t.group===g[0]}); if(!a.length) return;
+    body+='<h3>'+esc(g[1])+'</h3><div class="tg">'+a.map(function(t){return toolBtn(t)}).join('')
+      +(g[0]==='repairs'?'<select id="ptier" aria-label="Which run to clear"><option value="">Clear: all runs</option>'+['fast','daily','cold','sweep','catchup'].map(function(x){return '<option'+(PTIER===x?' selected':'')+' value="'+x+'">Clear: '+x+'</option>'}).join('')+'</select>':'')+'</div>';
+  });
+  return '<section class="p wide tools"><h2>Run</h2><p class="note">Buttons marked with a dot start a paid Apify pull and ask you to tap twice.</p>'+body+outBox()+'</section>';
+}
+function showOut(){var o=view.querySelector('.out');if(o&&o.scrollIntoView)o.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function runTool(id,h){
+  var t=((PU&&PU.tools)||[]).filter(function(x){return x.id===id})[0]; if(!t||PRUN) return;
+  var f=view.querySelector('#pfind input'); if(f) PH=f.value.trim().replace(/^@+/,'');
+  var sel=view.querySelector('#ptier'); if(sel) PTIER=sel.value;
+  var handle=h||PH;
+  if(t.arg==='handle'&&!handle){PO={ok:false,label:t.label,error:'Type the party\'s Instagram handle in the box first.'};pullsPaint();showOut();return;}
+  if(t.cost&&PARM!==id){PARM=id;clearTimeout(PARMT);PARMT=setTimeout(function(){PARM='';if(!PRUN)pullsPaint();},6000);pullsPaint();return;}
+  PARM='';clearTimeout(PARMT);PRUN=t.label+(t.arg==='handle'?' @'+handle:'');PO=null;pullsPaint();showOut();
+  var q={id:id}; if(t.arg==='handle')q.h=handle; if(t.arg==='tier'&&PTIER)q.tier=PTIER;
+  call('pulls_run',q,CURL,345000).then(function(d){
+    PO=d||{ok:false,error:'No answer.'};PO.label=PRUN;if(PO.seconds===undefined)PO.seconds=0;
+  }).catch(function(e){PO={ok:false,label:PRUN,error:e.message+' It may still be running in the script. Check the board before starting it again.'};})
+  .then(function(){
+    PRUN='';pullsPaint();showOut();
+    /* Whatever it did, the numbers may have moved. */
+    call('pulls_overview',{},CURL).then(function(d){if(d&&d.ok){PU=d;if(!PP)pullsPaint();}});
+    if(PP&&PP.found) call('pulls_party',{h:PP.handle},CURL).then(function(d){if(d&&d.ok&&PP){PP=d;pullsPaint();}});
+  });
+}
+function pullsHome(){
+  var o=PU, t=o.totals, c=o.count, runs=o.runs.pulls, steps=o.runs.steps.filter(function(s){return s.timers===0});
+  var need=o.parties.filter(function(p){return p.state==='late'||p.state==='failed'}), fresh=o.parties.filter(function(p){return p.state==='new'});
+  var good=o.parties.filter(function(p){return p.state==='ok'}), off=o.parties.filter(function(p){return p.state==='off'});
+  var list=function(a){return '<div>'+a.map(partyRow).join('')+'</div>'};
+  return (o.off?P('The watcher is switched off','<p class="note bad">Nothing is being pulled until it is switched back on in the content sheet.</p>',true):'')
+   +toolsPanel()
+   +P('Parties right now · updated '+new Date(o.at).toLocaleTimeString('en-GB'),S([[c.active,'active parties'],[need.length,'need a manual pull'],[c.fast,'on the fast lane'],[c.daily,'once a day'],[c.off,'switched off']])+(o.ledger?'':'<p class="note" style="margin-top:10px">"Last looked" is taken from when each party\'s run last finished. Add the one line to the watcher to record it per party.</p>'),true)
+   +P('Posts',S([[t.today,'pulled today'],[t.on_site_today,'of them on the site'],[t.week,'pulled this week'],[t.queued,'queued'],[t.held,'held, no date'],[t.unread+t.waiting,'not read yet']]),true)
+   +(need.length?P('Need a manual pull · '+need.length,list(need),true):P('Need a manual pull','<p class="note ok">None. Every active party was looked at inside its planned time.</p>',true))
+   +(fresh.length?P('Waiting for a first pull · '+fresh.length,list(fresh),true):'')
+   +P('The runs',R(runs.map(function(r){
+      var bad=r.timers===0||r.stuck;
+      return [r.label,r.when+' · last finished '+(r.last?ago(r.last):'never')+(r.open_min!==null?' · one open for '+r.open_min+' min':''),r.timers===0?'No timer':r.stuck?'Stuck':'OK',bad?'bad':'ok'];
+    }).concat(steps.map(function(s){return [s.label,'No timer runs '+s.fn,'No timer','bad']}))),true)
+   +P('On schedule · '+good.length,good.length?list(good):'<p class="note">None.</p>',true)
+   +(off.length?P('Switched off · '+off.length,list(off),true):'');
+}
+function pullsOne(){
+  var d=PP, back='<button class="back" type="button" id="pback">&larr; All parties</button>';
+  var T=(PU&&PU.tools)||[], pick=function(ids){return '<div class="tg tools" style="margin-top:12px">'+T.filter(function(t){return ids.indexOf(t.id)>-1}).map(function(t){return toolBtn(t,d.handle)}).join('')+'</div>'+outBox()};
+  if(!d.found) return '<div class="p wide">'+back+'<h2>@'+esc(d.handle)+' is not on the Brands list</h2><p class="note">Nothing is pulling it. Add it here, wait two or three minutes, then tap Finish adding.</p>'+pick(['add','add_finish'])+'</div>';
+  var b=d.brand, n={};d.posts.forEach(function(p){n[p.status]=(n[p.status]||0)+1});
+  var flt=[['all','All '+d.posts.length],['miss','Not on the site '+d.posts.filter(function(p){return p.status!=='on_site'&&p.status!=='skipped'}).length],['on_site','On the site '+(n.on_site||0)],['held','Held '+(n.held||0)],['skipped','Skipped '+(n.skipped||0)]];
+  var show=d.posts.filter(function(p){return PF==='all'||(PF==='miss'?(p.status!=='on_site'&&p.status!=='skipped'):p.status===PF)});
+  return '<div class="p wide">'+back+'<h2>'+esc(b.name||d.handle)+' · @'+esc(d.handle)+'</h2>'
+    +R([['On the Brands list, row '+b.row,(b.active?'Active':'ACTIVE is not ticked')+' · '+(b.party?'Party':'PARTY is not ticked')+(b.previous?' · used to be '+b.previous:''),b.active&&b.party?'Watched':'Not watched',b.active&&b.party?'ok':'bad'],
+        ['Pulled: '+(CAD[b.cadence]||b.cadence),'Last post received '+at(b.checked)+' · newest post '+at(b.lastPost),'','']])+pick(['pull_one','trace','add_finish'])+'</div>'
+   +(d.held.length?P('Held nights, waiting for a date',R(d.held.map(function(h){return [h.name||'(unnamed)',(h.date||'No date')+(h.why?' · '+h.why:''),h.status||'Held','warn']})),true):'')
+   +'<div class="p wide"><h2>Posts, last '+d.days+' days'+(d.total>d.posts.length?' · newest '+d.posts.length+' of '+d.total:'')+'</h2><div class="flt">'+flt.map(function(f){return '<button type="button" data-flt="'+f[0]+'"'+(PF===f[0]?' class="on"':'')+'>'+esc(f[1])+'</button>'}).join('')+'</div>'
+   +(show.length?show.map(function(p){
+      var st=ST[p.status]||[p.status,'mute'];
+      var read=p.status==='skipped'?'Read as "'+p.kind+'", not a party night':(p.event||p.event_date||p.venue)?[p.event,p.event_date,p.venue].filter(Boolean).join(' · '):'';
+      return '<div class="post">'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<span class=noimg></span>\'">':'<span class="noimg"></span>')
+        +'<div><div class="hd"><div class="tm">Posted <b>'+at(p.posted)+'</b><br>Pulled <b>'+at(p.pulled)+'</b></div><span class="chip '+st[1]+'">'+esc(st[0])+'</span></div>'
+        +'<p>'+esc(p.caption||'(no caption)')+'</p>'+(read?'<div class="rd">'+esc(read)+(p.edition?' · '+esc(p.edition):'')+'</div>':'')+(p.reason?'<div class="rd warn">'+esc(p.reason)+'</div>':'')
+        +(p.link?'<a href="'+esc(p.link)+'" target="_blank" rel="noopener">Open on Instagram</a> <span class="tm">· Log row '+p.row+'</span>':'')+'</div></div>';
+    }).join(''):'<p class="note">No posts under this filter.</p>')+'</div>';
+}
+function pullsPaint(){
+  if((location.hash||'').slice(1)!=='pulls') return;
+  var g=view.querySelector('.grid'); if(!g) return;
+  g.innerHTML=PP?pullsOne():PU?pullsHome():'<p class="load">Reading the content sheet…</p>';
+}
+function pullsFail(err){var g=view.querySelector('.grid');if(g)g.innerHTML='<p class="load bad">'+esc(err.message)+'</p>';}
+function pullsLoad(force){
+  if(!CURL){pullsFail(new Error('No content script address yet. Add AFROCUE_CONTENT_URL to /js/afrocue.js.'));return;}
+  if(PU&&!force){pullsPaint();return;}
+  call('pulls_overview',{},CURL).then(function(d){if(!d||!d.ok)throw new Error(d&&d.error==='not allowed'?'The content script refused the key. Set the same ADMIN_TOKEN there.':(d&&d.error)||'No data.');PU=d;var l=$('nav-pulls');if(l)l.innerHTML='<span>Pulls</span>'+((d.late+d.count.failed)?'<b>'+(d.late+d.count.failed)+'</b>':'');if(!PP)pullsPaint();}).catch(function(e){if(!PU)pullsFail(e)});
+}
+function pullsOpen(h){
+  h=String(h||'').trim().replace(/^@+/,''); if(!h) return;
+  PP=null;PF='all';var g=view.querySelector('.grid');if(g)g.innerHTML='<p class="load">Reading @'+esc(h)+'…</p>';
+  call('pulls_party',{h:h},CURL).then(function(d){if(!d||!d.ok)throw new Error((d&&d.error)||'No data.');PP=d;pullsPaint();window.scrollTo(0,0);}).catch(pullsFail);
+}
+/* Real time: while the Pulls screen is open and on screen, read again every minute. */
+setInterval(function(){if((location.hash||'').slice(1)==='pulls'&&PU&&!PP&&!PRUN&&!PARM&&!document.hidden&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#pfind')))pullsLoad(true);},60000);
+AREAS.splice(1,0,{id:'pulls',name:'Pulls',sub:'What was pulled from Instagram, how often each party is checked, and where every post stopped.',badge:function(){return PU?PU.late+PU.count.failed:0},html:function(){return ''},after:function(){pullsLoad();pullsPaint();}});
+
+/* ── shell ── */
+var rail=$('rail'), view=$('view');
+AREAS.forEach(function(a){var l=document.createElement('a');l.href='#'+a.id;l.id='nav-'+a.id;rail.insertBefore(l,rail.querySelector('.foot'));});
+function paint(){
+  var id=(location.hash||'#today').slice(1), a=AREAS.filter(function(x){return x.id===id})[0]||AREAS[0];
+  AREAS.forEach(function(x){var l=$('nav-'+x.id), b=D&&x.badge?x.badge():0;l.className=x.id===a.id?'on':'';l.innerHTML='<span>'+esc(x.name)+'</span>'+(b?'<b>'+b+'</b>':x.soon?'<small class="mute">soon</small>':'');});
+  if(!D) return;
+  view.innerHTML='<header class="hero"><div class="eye">AfroCue Admin</div><h1 class="t">'+esc(a.name)+'</h1><p class="sub">'+esc(a.sub)+'</p></header><div class="grid">'+a.html()+'</div>';
+  $('stamp').textContent='Read '+when(D.at);
+  if(a.after) a.after();
+}
+function load(){
+  view.innerHTML='<p class="load">Loading…</p>';
+  return call('hub_data').then(function(d){
+    if(!d||!d.ok){ if(d&&d.error==='not allowed') return signOut('That key was not accepted.'); throw new Error((d&&d.error)||'No data.'); }
+    D=d;$('gate').hidden=true;$('app').hidden=false;paint();
+  }).catch(function(err){ if($('app').hidden){$('gateErr').textContent=err.message;$('gate').hidden=false;} else view.innerHTML='<p class="load bad">'+esc(err.message)+'</p>'; });
+}
+function signOut(msg){token='';D=null;try{localStorage.removeItem(KEY)}catch(e){}$('app').hidden=true;$('gate').hidden=false;$('gateErr').textContent=msg||'';}
+
+$('gateForm').addEventListener('submit',function(e){e.preventDefault();token=$('key').value.trim();if(!token)return;try{localStorage.setItem(KEY,token)}catch(x){}$('gateErr').textContent='Checking…';$('key').value='';load();});
+$('out').addEventListener('click',function(){signOut('')});
+$('reload').addEventListener('click',function(){if((location.hash||'').slice(1)==='pulls'){PP=null;PU=null;paint();}else load();});
+window.addEventListener('hashchange',function(){paint();window.scrollTo(0,0)});
+
+/* Run an action. */
+view.addEventListener('submit',function(e){
+  var f=e.target.closest('form[data-act]'); if(!f) return; e.preventDefault();
+  var p={id:f.dataset.act}, res=f.querySelector('.res'), btn=f.querySelector('button');
+  Array.prototype.forEach.call(f.elements,function(el){if(el.name)p[el.name]=el.value.trim()});
+  btn.disabled=true;res.className='res mute';res.textContent='Working…';
+  call('hub_do',p).then(function(d){
+    btn.disabled=false;
+    res.className='res '+(d&&d.ok?'ok':'bad');res.textContent=d&&d.ok?d.message:((d&&d.error)||'It did not work.');
+    if(d&&d.ok){ if(d.health){D.health=d.health;} var c=f.querySelector('[name=confirm]'); if(c)c.value=''; if(p.id!=='site_check') call('hub_data').then(function(n){if(n&&n.ok){D=n;AREAS.forEach(function(x){var l=$('nav-'+x.id),b=x.badge?x.badge():0;var bb=l.querySelector('b');if(bb)bb.textContent=b;})}}); else paint(); }
+  }).catch(function(err){btn.disabled=false;res.className='res bad';res.textContent=err.message;});
+});
+/* Pulls: open a party, go back, filter. */
+view.addEventListener('click',function(e){
+  var rb=e.target.closest('[data-run]'); if(rb) return runTool(rb.dataset.run,rb.dataset.rh||'');
+  var r=e.target.closest('[data-h]'); if(r) return pullsOpen(r.dataset.h);
+  if(e.target.closest('#pback')){PP=null;pullsPaint();return;}
+  var f=e.target.closest('[data-flt]'); if(f){PF=f.dataset.flt;pullsPaint();}
+});
+view.addEventListener('input',function(e){if(e.target.closest('#pfind'))PH=e.target.value.trim().replace(/^@+/,'');});
+view.addEventListener('change',function(e){if(e.target.id==='ptier')PTIER=e.target.value;});
+view.addEventListener('submit',function(e){
+  var f=e.target.closest('#pfind'); if(!f) return; e.preventDefault(); PH=f.elements.h.value.trim().replace(/^@+/,''); if(PH) pullsOpen(PH);
+});
+/* Move an enquiry. */
+view.addEventListener('change',function(e){
+  var s=e.target.closest('select[data-row]'); if(!s) return;
+  s.disabled=true;
+  call('hub_do',{id:'enquiry_stage',row:s.dataset.row,email:s.dataset.email,stage:s.value}).then(function(d){
+    if(!d||!d.ok) throw new Error((d&&d.error)||'It did not save.');
+    return load();
+  }).catch(function(err){s.disabled=false;s.insertAdjacentHTML('afterend','<small class="bad">'+esc(err.message)+'</small>');});
+});
+/* Preview an email. */
+view.addEventListener('click',function(e){
+  var b=e.target.closest('[data-prev]'); if(!b) return;
+  var box=$('prevBox');box.innerHTML='<p class="note">Rendering…</p>';
+  call('hub_mail',{key:b.dataset.prev}).then(function(d){
+    if(!d||!d.ok) throw new Error((d&&d.error)||'No preview.');
+    box.innerHTML='<p class="note">Subject: '+esc(d.subject)+'</p>';
+    var fr=document.createElement('iframe');fr.className='prev';fr.title='Preview of '+d.key;fr.setAttribute('sandbox','');fr.srcdoc=d.html;box.appendChild(fr);fr.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }).catch(function(err){box.innerHTML='<p class="note bad">'+esc(err.message)+'</p>';});
+});
+
+if(token) load(); else $('gate').hidden=false;
+})();
+</script>
+<!-- The site's own header and footer, the same file every page uses. -->
+<script src="/js/afrocue-ui.js" data-nav="minimal" data-footer="slim" data-base="/"></script>
+<script>
+/* The admin bar sits directly under the site header, whatever height that is. */
+(function(){function fit(){var n=document.getElementById('ac-nav');if(n&&n.offsetHeight)document.documentElement.style.setProperty('--hh',n.offsetHeight+'px');}
+fit();window.addEventListener('load',fit);window.addEventListener('resize',fit);})();
+</script>
+</body>
+</html>
