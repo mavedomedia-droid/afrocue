@@ -19,7 +19,7 @@ var AFROCUE_GUESTLIST_URL = 'https://script.google.com/macros/s/AKfycbw--OAhMb-K
    Pulls screen. This is the /exec address of the "Content Sheet AFROCUE"
    deployment. Left empty, the Pulls screen says so and the rest of the
    admin still works. */
-var AFROCUE_CONTENT_URL = 'https://script.google.com/macros/s/AKfycbyOT8ThqfohIPKFTQtUWUVoV5c67rxH6RIKWR3H9AVAHN1DbijesrlFfSPBHcpJevc/exec';
+var AFROCUE_CONTENT_URL = 'https://script.google.com/macros/s/AKfycbypXe1SwtPJdfEXst-EBUWWGlyJUgzt8_v_7rUDw4HDMxrtjkCJvo3Tn_7r5RqyFNwx/exec';
 
 // Expose it for pages that expect different names
 window.AFROCUE_SCRIPT_URL    = AFROCUE_SCRIPT_URL;
