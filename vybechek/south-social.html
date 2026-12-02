@@ -18,13 +18,13 @@
 
 <style>
   @font-face{font-family:'Aesthet Nova';font-weight:900;font-display:swap;
-    src:url('fonnts.com-Aesthet-Nova-Black.woff2') format('woff2'),
-        url('fonnts.com-Aesthet-Nova-Black.otf') format('opentype')}
+    src:url('/fonnts.com-Aesthet-Nova-Black.woff2') format('woff2'),
+        url('/fonnts.com-Aesthet-Nova-Black.otf') format('opentype')}
   @font-face{font-family:'Aesthet Nova';font-weight:500;font-display:swap;
-    src:url('fonnts.com-Aesthet-Nova-Medium.woff2') format('woff2'),
-        url('fonnts.com-Aesthet-Nova-Medium.otf') format('opentype')}
+    src:url('/fonnts.com-Aesthet-Nova-Medium.woff2') format('woff2'),
+        url('/fonnts.com-Aesthet-Nova-Medium.otf') format('opentype')}
   @font-face{font-family:'Aesthet Nova';font-weight:400;font-display:swap;
-    src:url('fonnts.com-Aesthet-Nova-.otf') format('opentype')}
+    src:url('/fonnts.com-Aesthet-Nova-.otf') format('opentype')}
 
   :root{
     --yellow:#dedc00;
@@ -128,7 +128,7 @@
   }
   .phone{flex:0 0 auto;width:190px;height:338px;border-radius:24px;background:#111;border:1.5px solid #3a3a33;padding:3px;
     box-shadow:0 30px 60px rgba(0,0,0,.55);transform:rotate(-3deg)}
-  .screen{position:relative;width:100%;height:100%;border-radius:21px;overflow:hidden;background:#151513 url('texture.jpg') center/cover}
+  .screen{position:relative;width:100%;height:100%;border-radius:21px;overflow:hidden;background:#151513 url('/texture.jpg') center/cover}
   .screen.has-photo{background-size:cover;background-position:center}
   /* Over a real photo the frame stays, quieter: it reads as "your photo goes here". */
   .screen.has-photo .ph-photo{z-index:1;color:rgba(255,255,255,.78);font-size:10px;font-weight:600}
@@ -285,7 +285,7 @@
     font-family:inherit;padding:0;transition:border-color .22s,transform .12s;
   }
   .vf::before{
-    content:'';position:absolute;inset:0;background:url('texture.jpg') center/cover;
+    content:'';position:absolute;inset:0;background:url('/texture.jpg') center/cover;
     opacity:.3;
   }
   .vf::after{
@@ -655,7 +655,7 @@
 <!-- End Google Tag Manager (noscript) -->
 <!-- SHARED NAV (rendered by js/afrocue-ui.js) -->
 <div id="ac-nav"></div>
-<div class="cob" id="cob"><img class="cob-p" id="cobLogo" alt=""><a class="cob-a" href="/" aria-label="VybeChek by AfroCue"><span>VybeChek by</span><img src="logo_afrocue.png" alt="AfroCue"></a></div>
+<div class="cob" id="cob"><img class="cob-p" id="cobLogo" alt=""><a class="cob-a" href="/" aria-label="VybeChek by AfroCue"><span>VybeChek by</span><img src="/logo_afrocue.png" alt="AfroCue"></a></div>
 <div class="testmode">Test mode: open any day</div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -675,7 +675,7 @@
       </div>
     </div>
     <h1><span class="do">Do a</span><span class="y">VybeChek.</span></h1>
-    <div class="byac"><span>by</span><img src="logo_afrocue.png" alt=""><span>AfroCue</span></div>
+    <div class="byac"><span>by</span><img src="/logo_afrocue.png" alt=""><span>AfroCue</span></div>
     <p class="sub" id="heroSub">A few taps to get your postcard and enter the draw.</p>
     <div class="pt"><span class="pt-v"><b id="evName">South Social</b><span id="dDate">Fri 27 Nov</span><span id="dVen">Shiro Lagos</span></span></div>
 
@@ -863,8 +863,8 @@
 
 <canvas id="cardCanvas" width="1080" height="1920"></canvas>
 
-<script src="js/afrocue-ui.js" data-nav="full"></script>
-<script src="js/afrocue.js"></script>
+<script src="/js/afrocue-ui.js" data-nav="full" data-base="/"></script>
+<script src="/js/afrocue.js"></script>
 <script>
 /* ══════════════════════════════════════════════════════════════
    VYBECHEK
@@ -882,12 +882,12 @@ var EVENT = {
   edition_time:    '8PM',
   edition_venue:   'Curate Lagos & Shiro Lagos',
   edition_date:    '2026-12-04',
-  logo_url:        'south_social_wordmark.png',
+  logo_url:        '/south_social_wordmark.png',
   /* Where the party's wordmark sits. Page bar: 1 = left, AfroCue small on the right. 2 = centred, AfroCue under the heading.
      Postcard: 1 = on the panel's last line, ahead of AfroCue. 2 = large at the top of the photo. */
   logo_bar:        1,
   logo_card:       1,
-  flyer_url:       'chibyverse_flyer.jpeg',
+  flyer_url:       '/chibyverse_flyer.jpeg',
   /* Until the sheet answers, the page names no prize at all. The sheet decides
      whether they are listed (prizes_shown yes) or kept back (prizes_shown no). */
   reward_name:     '',
@@ -1615,7 +1615,7 @@ function prewarm(){
       ])
     : Promise.resolve();
   assetsP = Promise.all([
-    loadImg('texture.jpg'), loadImg(EVENT.flyer_url), loadImg(EVENT.logo_url), loadImg('logo_afrocue.png'), fonts
+    loadImg('/texture.jpg'), loadImg(EVENT.flyer_url), loadImg(EVENT.logo_url), loadImg('/logo_afrocue.png'), fonts
   ]);
   return assetsP;
 }
