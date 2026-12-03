@@ -31,38 +31,29 @@
      party name, the prize and the entire colour scheme change under them
      a second after it loads. This covers that swap.
 
-     Waking the script takes a couple of seconds, which is the only moment
-     all night when somebody is looking at us and doing nothing else. So
-     it says what they are about to do rather than showing a bar: the three
-     steps land one after another, and by the time the page opens they
-     already know what it is.
-
      It lifts when the real thing is on screen, and it also lifts on a
      failed fetch and on a hard timeout, because a guest looking at a
      spinner forever is worse than a guest seeing the fallback. If
      JavaScript never runs at all, the noscript rule below removes it. */
   #veil{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;padding:40px 24px 0;background:var(--black);
+    align-items:center;justify-content:center;gap:16px;padding:40px 24px 0;background:var(--black);
     transition:opacity .4s ease,visibility .4s ease}
-  #veil .vsteps{display:flex;flex-direction:column;gap:10px;width:100%;max-width:340px}
-  #veil .vsteps span{display:block;font-family:var(--display);font-weight:900;
-    font-size:clamp(30px,8.6vw,40px);line-height:1.04;color:var(--white);
-    opacity:0;transform:translateY(9px);animation:vst .5s cubic-bezier(.2,.7,.3,1) forwards}
-  #veil .vsteps span:nth-child(1){animation-delay:.08s}
-  #veil .vsteps span:nth-child(2){animation-delay:.52s}
-  #veil .vsteps span:nth-child(3){animation-delay:.96s;color:var(--yellow)}
-  @keyframes vst{to{opacity:1;transform:none}}
+  #veil p{margin:0;font-family:var(--sans);font-size:13px;font-weight:600;
+    letter-spacing:.13em;text-transform:uppercase;color:var(--fine)}
+  #veil .vbar{width:132px;height:3px;border-radius:3px;background:var(--line-hi);overflow:hidden}
+  #veil .vbar i{display:block;width:40%;height:100%;border-radius:3px;background:var(--yellow);
+    animation:vsl 1.15s ease-in-out infinite}
+  @keyframes vsl{0%{transform:translateX(-110%)}100%{transform:translateX(330%)}}
+  /* The mark sits at the foot, small, rather than in the middle. */
   #veil .vfoot{position:absolute;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));
-    display:flex;align-items:center;justify-content:center;gap:8px;opacity:0;animation:vfi .5s ease 1.3s forwards}
+    display:flex;align-items:center;justify-content:center;gap:8px}
   #veil .vfoot img{height:15px;width:auto;opacity:.75}
   #veil .vfoot span{font-family:var(--sans);font-size:10.5px;font-weight:700;
     letter-spacing:.14em;text-transform:uppercase;color:var(--fine)}
-  @keyframes vfi{to{opacity:1}}
   body.ready #veil{opacity:0;visibility:hidden;pointer-events:none}
-  /* Nothing moves, and all three steps are simply there. */
   @media (prefers-reduced-motion:reduce){
     #veil{transition:none}
-    #veil .vsteps span,#veil .vfoot{animation:none;opacity:1;transform:none}
+    #veil .vbar i{animation:none;width:100%}
   }
 
   :root{
@@ -754,11 +745,8 @@
 <body class="lock">
 
 <div id="veil" role="status" aria-live="polite">
-  <div class="vsteps">
-    <span>Log your vybe.</span>
-    <span>Enter the draw.</span>
-    <span>Get your postcard.</span>
-  </div>
+  <p>Loading</p>
+  <span class="vbar"><i></i></span>
   <div class="vfoot"><img src="/logo_afrocue.png" alt=""><span>VybeChek by AfroCue</span></div>
 </div>
 
