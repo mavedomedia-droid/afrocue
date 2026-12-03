@@ -329,6 +329,9 @@
     #q6 .ig{margin-bottom:7px}
     #q6 .ig label{font-size:11px;margin-bottom:4px}
     #q6 .ig input{padding:12px 14px}
+    /* The shorthand above resets the left padding, and the @ then sits on
+       top of whatever they type. Put the room back. */
+    #q6 .at input{padding-left:30px}
     #q6 .cta{margin-top:9px}
     /* The small print is in the welcome email too, so the button wins the room. */
     #q6 .fine-note{display:none}
@@ -1804,8 +1807,13 @@ function finish(already, state){
   set('doneH','textContent', inDraw ? (already ? 'You are already in, ' : 'You are in, ') + vals.first_name + '.' : 'Thanks, ' + vals.first_name + '.');
   /* What happens next, said plainly under the heading. */
   var dt = EVENT.draw_time || 'the draw time';
+  /* Someone entering a second time with the same email still gets their
+     postcard, but nothing is added to the sheet and no second welcome
+     email goes out, so the page must not tell them they have just been
+     entered. It says what actually happened instead. */
   set('doneS','textContent',
-    inDraw ? 'You have been entered into the draw. Check your phone by ' + dt + ' to see if you won. We email everyone the result.'
+    inDraw && already ? 'You already did one tonight, so this does not add another entry. Your first one counts, and that email is already in your inbox. We email everyone the result by ' + dt + '.'
+    : inDraw ? 'You have been entered into the draw. Check your phone by ' + dt + ' to see if you won. We email everyone the result.'
     : state === 'early' || state === 'before' ? 'It is not party night yet, so this one is not in the draw. Do it again on the night.'
     : state === 'out' ? 'You are not in tonight\u2019s draw. Your postcard is still yours.'
     : state === 'drawn' || state === 'over' ? 'The draw has been held. Your postcard is still yours.'
