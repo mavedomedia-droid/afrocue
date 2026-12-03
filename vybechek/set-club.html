@@ -1,0 +1,2299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-WB5HQGFV');</script>
+  <!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Do a VybeChek™</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@300;400;500;600;700;800&display=swap">
+<meta name="description" content="A few taps to get your postcard and enter the draw.">
+
+<style>
+  @font-face{font-family:'Aesthet Nova';font-weight:900;font-display:swap;
+    src:url('/fonnts.com-Aesthet-Nova-Black.woff2') format('woff2'),
+        url('/fonnts.com-Aesthet-Nova-Black.otf') format('opentype')}
+  @font-face{font-family:'Aesthet Nova';font-weight:500;font-display:swap;
+    src:url('/fonnts.com-Aesthet-Nova-Medium.woff2') format('woff2'),
+        url('/fonnts.com-Aesthet-Nova-Medium.otf') format('opentype')}
+  @font-face{font-family:'Aesthet Nova';font-weight:400;font-display:swap;
+    src:url('/fonnts.com-Aesthet-Nova-.otf') format('opentype')}
+
+  :root{
+    --yellow:#dedc00;
+    --y-soft:rgba(222,220,0,0.12);
+    --on-acc:#0d0d0c;   /* text that sits on the accent */
+    --black:#0a0a0a;
+    --panel:#121212;
+    --white:#f0ede8;
+    --mute:rgba(240,237,232,0.62);
+    --fine:rgba(240,237,232,0.40);
+    --line:rgba(255,255,255,0.09);
+    --line-hi:rgba(255,255,255,0.18);
+    --display:'Aesthet Nova',Georgia,serif;
+    --name:'Anton',Impact,sans-serif;
+    --sans:'Figtree',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --r:14px;
+    /* A plain gutter. max-width does the centring; this only keeps
+       content off the edge on a phone. */
+    --pad:20px;
+  }
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:#0d0d0c url('/assets/texture.jpg') center top/100% auto repeat-y;color:var(--white);font-family:var(--sans);
+    font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    min-height:100vh;min-height:100dvh;
+  }
+  /* The shared nav is fixed and sets --ac-nav-h (76 desktop, 57
+     mobile), so the page clears it the same way every other AfroCue
+     page does. */
+  .wrap{max-width:660px;margin:0 auto;
+    padding:calc(var(--ac-nav-h,76px) + 26px) var(--pad) 48px}
+
+  /* ── hero ───────────────────────────────────────────────── */
+  .hero{text-align:center;padding:0 0 4px}
+  /* The party's own bar. Their wordmark comes first; AfroCue sits small beside it.
+     If the wordmark does not load, the AfroCue header stays as it was. */
+  .cob{display:none}
+  body.cob-on #ac-nav{display:none !important}
+  body.cob-on{--ac-nav-h:58px}
+  body.cob-on .cob{position:fixed;left:0;right:0;top:0;z-index:70;height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:0 18px;background:rgba(10,10,10,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .cob-p{height:40px;width:auto;display:block}
+  .cob-a{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--fine);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+  .cob-a img{height:22px;width:auto;display:block;border-radius:4px}
+  body.cob-on.cob-2{--ac-nav-h:76px}
+  body.cob-on.cob-2 .cob{height:76px;justify-content:center}
+  body.cob-on.cob-2 .cob-p{height:58px}
+  body.cob-on.cob-2 .cob-a{display:none}
+  .byac{display:none}
+  body.cob-on.cob-2 .byac{display:flex;align-items:center;justify-content:center;gap:6px;margin:-4px 0 10px;color:var(--fine);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  .byac img{height:18px;width:auto;border-radius:3px}
+  /* The party: plain text, no box. Name on top, date and venue under it. */
+  .pt{margin:12px auto 0;max-width:100%;text-align:center;line-height:1.3}
+  .pt-v b{display:block;font-family:var(--display);font-weight:900;font-size:16px;color:var(--white)}
+  .pt-v > span{font-size:13px;font-weight:600;color:var(--mute)}
+  .pt-v > span + span::before{content:'';display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--yellow);margin:0 7px;vertical-align:3px}
+  .pt-v > span:empty{display:none}
+
+  /* Variant B: a button, and under it the postcard they will get. */
+  .intro{display:none}
+  body.introOn .intro{display:block;margin-top:18px}
+  body.introOn:not(.started) main.card{display:none}
+  body.introOn.started .intro{display:none}
+  body.introOn.started .hero{display:none}
+  body.introOn.started .card{margin-top:0}
+  .start{display:inline-block;background:var(--yellow);color:var(--on-acc);border:0;border-radius:100px;padding:15px 44px;
+    font:800 16px var(--sans);cursor:pointer}
+  .start:active{transform:scale(.97)}
+  .ph-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px}
+  .ph-side{flex:1 1 0;min-width:0;font-size:12.5px;line-height:1.35;font-weight:600;color:var(--mute)}
+  .ph-side b{display:block;color:var(--white);font-weight:800;font-size:13.5px}
+  .ph-side.l{text-align:right}
+  .ph-side.r{text-align:left}
+  /* Squiggles above and below each side line: they draw in, hold, and
+     run off, on a loop, a beat apart. The words pop once on arrival. */
+  .ph-side .sq{display:block;width:46px;height:9px;overflow:visible;margin:0 0 6px}
+  .ph-side .sq.b{margin:6px 0 0}
+  .ph-side.l .sq{margin-left:auto}
+  .ph-side .sq path{fill:none;stroke:var(--yellow);stroke-width:2;stroke-linecap:round;
+    stroke-dasharray:60;stroke-dashoffset:60;opacity:0;animation:sqRun 3.6s ease-in-out infinite}
+  .ph-side.l .sq.b path{animation-delay:.25s}
+  .ph-side.r .sq path{animation-delay:.6s}
+  .ph-side.r .sq.b path{animation-delay:.85s}
+  @keyframes sqRun{
+    0%{stroke-dashoffset:60;opacity:0}
+    12%{opacity:.9}
+    40%{stroke-dashoffset:0;opacity:.9}
+    62%{stroke-dashoffset:0;opacity:.9}
+    90%{stroke-dashoffset:-60;opacity:0}
+    100%{stroke-dashoffset:-60;opacity:0}
+  }
+  .ph-side b{display:block;opacity:0;animation:sidePop .7s cubic-bezier(.2,1.5,.4,1) .45s forwards}
+  .ph-side.r b{animation-delay:.75s}
+  .ph-side.l b{transform-origin:right center}
+  .ph-side.r b{transform-origin:left center}
+  @keyframes sidePop{0%{opacity:0;transform:scale(.82)}60%{opacity:1;transform:scale(1.07)}100%{opacity:1;transform:scale(1)}}
+  @media (prefers-reduced-motion:reduce){
+    .ph-side .sq path{animation:none;stroke-dashoffset:0;opacity:.8}
+    .ph-side b{animation:none;opacity:1}
+  }
+  .phone{flex:0 0 auto;width:190px;height:338px;border-radius:24px;background:#111;border:1.5px solid #3a3a33;padding:3px;
+    box-shadow:0 30px 60px rgba(0,0,0,.55);transform:rotate(-3deg)}
+  .screen{position:relative;width:100%;height:100%;border-radius:21px;overflow:hidden;background:#151513 url('/texture.jpg') center/cover}
+  .screen.has-photo{background-size:cover;background-position:center}
+  /* Over a real photo the frame stays, quieter: it reads as "your photo goes here". */
+  .screen.has-photo .ph-photo{z-index:1;color:rgba(255,255,255,.78);font-size:10px;font-weight:600}
+  .screen.has-photo .ph-photo i{opacity:.75}
+  .screen.has-photo .ph-photo span{background:rgba(0,0,0,.35);padding:3px 8px;border-radius:20px;
+    -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+  .screen.has-photo::after{content:'';position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+  .screen.has-photo .ph-panel{z-index:1}
+  .ph-photo{position:absolute;left:18px;right:18px;top:26px;height:150px;display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:700;color:var(--fine);text-align:center}
+  .ph-photo i{position:absolute;width:16px;height:16px;border-color:var(--yellow);border-style:solid;border-width:0}
+  .ph-photo .c1{left:0;top:0;border-top-width:2px;border-left-width:2px}.ph-photo .c2{right:0;top:0;border-top-width:2px;border-right-width:2px}
+  .ph-photo .c3{left:0;bottom:0;border-bottom-width:2px;border-left-width:2px}.ph-photo .c4{right:0;bottom:0;border-bottom-width:2px;border-right-width:2px}
+  .ph-panel{position:absolute;left:8px;right:8px;bottom:22px;background:rgba(0,0,0,.86);border:1px solid rgba(255,255,255,.14);border-radius:10px;
+    padding:9px;display:flex;gap:8px;text-align:left}
+  .ph-t{flex:1;min-width:0}
+  .ph-nm{font-family:var(--display);font-weight:900;font-size:17px;line-height:1;color:var(--yellow)}
+  .ph-at{font-size:6.5px;font-weight:800;letter-spacing:.14em;margin-top:5px;color:var(--white)}
+  .ph-pt{font-family:var(--display);font-weight:900;font-size:13px;line-height:1.05;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ph-u{font-size:6.5px;font-weight:700;letter-spacing:.1em;color:var(--fine);margin-top:7px}
+  .ph-fl{flex:0 0 auto;align-self:center;width:46px;aspect-ratio:4/5;border-radius:5px;background:#222 center/cover}
+  .card-logo{display:none;margin-top:auto;padding-top:14px;text-align:center}
+  .card-logo.show{display:block}
+  .card-logo img{height:19px;width:auto;max-width:42%;opacity:.7}
+  h1{
+    font-family:var(--display);font-weight:900;
+    font-size:clamp(44px,12.6vw,68px);line-height:.95;letter-spacing:-0.5px;
+    margin:0 0 12px;white-space:nowrap;
+  }
+  h1 .y{color:var(--yellow)}
+  /* "Do a" is small and sits on the middle of VybeChek, like the table sign. */
+  h1 .do{display:inline-block;font-size:.5em;vertical-align:middle;margin-right:.35em;position:relative;top:-.08em;color:var(--white)}
+  .sub{font-size:17px;color:#d6d1c5;margin:0 auto;max-width:30ch;line-height:1.45}
+  .sub b{color:var(--white);font-weight:600}
+
+  /* The draw: a ticket. Prize on the left, how it works on the right. */
+  .win{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;
+    background:#f1ece1;color:#141412;border-radius:11px;padding:7px 13px;margin:0 auto 16px;max-width:262px;
+    box-shadow:0 14px 30px rgba(0,0,0,.35)}
+  .win::before,.win::after{content:'';position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--black)}
+  .win::before{left:-8px}.win::after{right:-8px}
+  .w-l{flex:1 1 auto;min-width:0}
+  .w-r{flex:0 0 auto}
+  .w-r{max-width:50%}
+  .w-cl{font-size:8.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8a877c}
+  .w-cd{font-family:var(--sans);font-size:17px;font-weight:800;line-height:1.1;color:#141412;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .w-cd{white-space:nowrap}
+  .w-cd.dd{font-size:14px}
+  .w-cd.names{font-size:13px;line-height:1.3;letter-spacing:0;white-space:pre-line}
+  .w-n{font-size:9.5px;font-weight:600;color:#8a877c;white-space:normal;margin-top:1px}
+  .w-k{font-size:8.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8a877c}
+  .w-s{font-size:10px;font-weight:600;color:#4a483f;margin-top:4px;line-height:1.1}
+  .w-t{font-family:var(--display);font-weight:900;font-size:13px;line-height:1.08;margin-top:1px}
+  .w-t.long{font-size:11.5px;line-height:1.15}
+  .w-r{border-left:2px dashed #c9c3b4;padding-left:14px;display:flex;flex-direction:column;gap:1px;
+    font-size:11px;font-weight:700;color:#4a483f;text-align:right;padding-left:12px}
+  .w-r b{color:#141412}
+  .win .state{margin:0;max-width:none;text-align:right;white-space:normal}
+  .win .state-t{font-size:12px;font-weight:700;line-height:1.35;color:#4a483f}
+  .win .state-c{margin-top:2px;font-size:15px;font-weight:800;letter-spacing:.04em;color:#141412;font-variant-numeric:tabular-nums}
+  .win .state-c.sm{font-size:12px;letter-spacing:0;font-weight:700;line-height:1.4}
+
+  .spons{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+  body.started .spons{display:none}
+  .s-k{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--fine);font-weight:700}
+  .s-l{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;font-size:12.5px;font-weight:700;color:var(--mute)}
+  .s-l img{height:18px;width:auto;max-width:70px;object-fit:contain;opacity:.85}
+
+  /* ── card + steps ───────────────────────────────────────── */
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:20px;
+    padding:24px 20px 26px;margin-top:26px;
+  }
+  .prog{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+  .ptrack{flex:1;height:4px;background:rgba(255,255,255,0.09);border-radius:4px;overflow:hidden}
+  .pfill{height:100%;width:25%;background:var(--yellow);border-radius:4px;transition:width .3s ease}
+  .plbl{font-size:12px;color:var(--fine);font-weight:600;font-variant-numeric:tabular-nums}
+
+  /* The party's own mark closes the card on every step: greyed right back,
+     so it reads as a stamp on the paper rather than a second logo. */
+  .cfoot{display:none;margin-top:auto;padding-top:14px;text-align:center}
+  body.cob-on .cfoot{display:block}
+  .cfoot img{height:26px;width:auto;display:inline-block;opacity:.3;
+    filter:grayscale(1) brightness(1.6) contrast(.8)}
+  body.lock .cfoot{flex:0 0 auto;padding-top:10px}
+  body.lock .cfoot img{height:22px}
+  @media (max-height:700px){.cfoot img{height:19px}body.lock .cfoot{padding-top:8px}}
+  /* The postcard screen already carries the mark on the card itself. */
+  body.done .cfoot{display:none}
+
+  .step{display:none}
+  .step.active{display:block;animation:in .26s ease}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .slabel{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--yellow);margin-bottom:10px}
+  .q{font-family:var(--display);font-weight:900;font-size:clamp(23px,6vw,30px);
+    line-height:1.14;margin:0 0 10px}
+  .hint{font-size:14px;color:var(--mute);margin:0 0 18px;line-height:1.5}
+
+  .opts{display:flex;flex-direction:column;gap:9px}
+  .opt{
+    display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;
+    background:rgba(255,255,255,0.03);border:1px solid var(--line-hi);border-radius:var(--r);
+    padding:16.5px 16px;color:var(--white);font-family:inherit;font-size:16px;
+    transition:border-color .16s,background .16s;
+  }
+  .opt:hover,.opt:focus-visible{border-color:var(--yellow);background:var(--y-soft);outline:none}
+  .opt-n{font-size:12px;color:var(--fine);font-weight:700;font-variant-numeric:tabular-nums;min-width:20px}
+  .opt-b{flex:1;min-width:0}
+  .opt-t{display:block;font-weight:600;font-size:16px;line-height:1.25}
+  .opt-s{display:block;font-size:13px;color:var(--fine);margin-top:2px}
+  .opt-a{color:var(--fine);font-size:17px}
+
+  /* You are in. It sits at the top like every other step, opens with a tick,
+     and carries one line about what happens next. */
+  .inwrap{padding-top:4px}
+  .intick{width:54px;height:54px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+    animation:tickIn .32s cubic-bezier(.2,.9,.3,1.3) both}
+  .intick svg{width:28px;height:28px;fill:none;stroke:var(--on-acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  @keyframes tickIn{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+  .inh{font-family:var(--display);font-weight:900;font-size:clamp(30px,8vw,40px);line-height:1.04;letter-spacing:-.01em;margin:0 0 10px}
+  .ins{font-size:16px;line-height:1.5;color:var(--mute);margin:0 0 22px;max-width:34ch}
+  .inft{display:flex;align-items:center;gap:12px;margin-top:26px;padding-top:16px;border-top:1px dashed var(--line-hi);
+    font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--fine)}
+  .inft-stub{flex:0 0 10px;height:26px;border-radius:3px;background:var(--line-hi)}
+  @media (prefers-reduced-motion:reduce){.intick{animation:none}}
+  /* The draw, as a thin ticket stub. It says what it is and gets out of the
+     way, so the postcard below it is what fills the screen. */
+  .tix{display:flex;align-items:center;margin:2px 0 8px;padding:0;cursor:pointer;
+    border:1px solid var(--line-hi);border-radius:var(--r);background:rgba(255,255,255,0.035);
+    min-height:58px;position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+  .tix-stub{flex:0 0 10px;align-self:stretch;background:var(--yellow);margin-right:14px}
+  .tix-mid{flex:1 1 auto;min-width:0;padding:9px 0;display:flex;flex-direction:column;gap:2px}
+  .tix-k{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow)}
+  .tix-t{font-size:15px;font-weight:700;line-height:1.25;color:var(--white)}
+  .tix input{position:absolute;opacity:0;width:0;height:0}
+  .tix .ck{flex:0 0 auto;width:26px;height:26px;margin:0 14px 0 12px;border-radius:8px;border:1.5px solid var(--line-hi);
+    display:flex;align-items:center;justify-content:center;background:transparent}
+  .tix input:checked + .ck{background:var(--yellow);border-color:var(--yellow)}
+  .tix input:checked + .ck::after{content:'';width:11px;height:6px;border-left:2.5px solid var(--on-acc);border-bottom:2.5px solid var(--on-acc);transform:rotate(-45deg) translate(1px,-1px)}
+  .tix input:focus-visible + .ck{outline:2px solid var(--yellow);outline-offset:2px}
+  .tix-note{font-size:11.5px;line-height:1.4;color:var(--fine);margin:0 0 12px}
+  .tix.off{opacity:.55}
+  .tix.off .tix-stub{background:var(--line-hi)}
+  #q6 .dlist{margin:-6px 0 12px}
+  /* Phone and Instagram share a row, since both are optional. */
+  .two-up{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .two-up .ig{margin-bottom:12px}
+  @media (max-width:360px){.two-up{grid-template-columns:1fr;gap:0}}
+  /* The postcard, filling in as they type. Shows the lower part of the real card. */
+  .pv{margin-bottom:12px}
+  /* On the draw step every part gives up a little so the button is in view
+     without scrolling. The postcard keeps the most, because it is the point. */
+  #q6 .tix-note{margin-bottom:10px}
+  #q6 .ig{margin-bottom:10px}
+  #q6 .ig label{margin-bottom:5px}
+  #q6 .cta{margin-top:12px}
+  #q6 .fine-note{font-size:11.5px;margin-top:9px}
+  @media (max-height:860px){
+    #q6 .pv-c{aspect-ratio:1080/430}
+    #q6 .tix{min-height:50px}
+    #q6 .tix-t{font-size:14px}
+    #q6 .tix-note{font-size:11px;margin-bottom:8px}
+    #q6 .pv{margin-bottom:10px}
+    #q6 .pv-k{margin-bottom:5px}
+    #q6 .ig{margin-bottom:7px}
+    #q6 .ig label{font-size:11px;margin-bottom:4px}
+    #q6 .ig input{padding:12px 14px}
+    #q6 .cta{margin-top:9px}
+    /* The small print is in the welcome email too, so the button wins the room. */
+    #q6 .fine-note{display:none}
+  }
+  .pv-k{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--fine);margin-bottom:8px}
+  .pv-c{position:relative;aspect-ratio:1080/440;border-radius:var(--r);overflow:hidden;border:1px solid var(--line-hi);background:#0d0d0c}
+  /* The window opens at y=1180 of the 1080x1920 card, so the whole floating
+     panel sits inside it with room above and below. */
+  .pv-c canvas{display:block;width:100%;margin-top:-109.3%}
+  /* The time: hour and minutes, each with an up and a down. */
+  .tm{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 16px}
+  .tm-col{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .tm-b{width:64px;height:44px;border-radius:var(--r);border:1px solid var(--line-hi);background:rgba(255,255,255,0.03);color:var(--white);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;font-family:inherit}
+  .tm-b:active{background:rgba(255,255,255,0.1)}
+  .tm-b svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .tm-v{font-family:var(--display);font-weight:900;font-size:46px;line-height:1;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+  .tm-c{font-family:var(--display);font-weight:900;font-size:40px;line-height:1;color:var(--fine)}
+  .tm-ap{font-size:16px;font-weight:800;letter-spacing:.08em;color:var(--mute);min-width:34px}
+  .stampbox{display:flex;justify-content:center;margin:0 0 4px}
+  .stamp{display:inline-flex;flex-direction:column;align-items:center;gap:3px;padding:10px 22px;border:2.5px solid var(--white);border-radius:var(--r);
+    outline:1px solid var(--white);outline-offset:-7px;transform:rotate(-4deg);color:var(--white)}
+  .stamp span{font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+  .stamp b{font-family:var(--display);font-weight:900;font-size:30px;line-height:1;letter-spacing:.02em}
+  .stamp.pop{animation:stampIn .22s ease}
+  @keyframes stampIn{from{transform:rotate(-4deg) scale(1.12);opacity:.5}to{transform:rotate(-4deg) scale(1);opacity:1}}
+  @media (prefers-reduced-motion:reduce){.stamp.pop{animation:none}}
+  @media (max-height:700px){.tm{margin-bottom:10px}.tm-b{height:36px}.tm-v{font-size:38px}.stamp{padding:7px 18px}.stamp b{font-size:24px}#q7 .hint{margin-bottom:10px}}
+
+  .cta{
+    display:block;width:100%;margin-top:16px;padding:16px;border:0;border-radius:var(--r);
+    background:var(--yellow);color:var(--on-acc);font-family:inherit;font-weight:800;font-size:16px;
+    cursor:pointer;transition:filter .16s;
+  }
+  .cta:hover{filter:brightness(1.07)}
+  .cta:disabled{opacity:.55;cursor:default}
+  .cta.ghost{background:transparent;border:1px solid var(--line-hi);color:var(--mute);font-weight:600}
+
+  /* ── photo step ─────────────────────────────────────────── */
+  /* A viewfinder, not a form control. The frame, the brackets and
+     the slow pulse are doing one job: making the next tap feel like
+     taking a picture rather than filling a field. */
+  .vf{
+    position:relative;width:100%;aspect-ratio:4/5;border-radius:18px;overflow:hidden;
+    background:#0c0c0c;border:1px solid var(--line-hi);cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    font-family:inherit;padding:0;transition:border-color .22s,transform .12s;
+  }
+  .vf::before{
+    content:'';position:absolute;inset:0;background:url('/texture.jpg') center/cover;
+    opacity:.3;
+  }
+  .vf::after{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse at 50% 45%,rgba(222,220,0,0.11),transparent 62%);
+  }
+  .vf:hover{border-color:rgba(222,220,0,0.55)}
+  .vf:active{transform:scale(.993)}
+  .vf-c{position:absolute;width:30px;height:30px;border:2.5px solid var(--yellow);opacity:.85}
+  .vf-c.tl{top:16px;left:16px;border-right:0;border-bottom:0;border-radius:7px 0 0 0}
+  .vf-c.tr{top:16px;right:16px;border-left:0;border-bottom:0;border-radius:0 7px 0 0}
+  .vf-c.bl{bottom:16px;left:16px;border-right:0;border-top:0;border-radius:0 0 0 7px}
+  .vf-c.br{bottom:16px;right:16px;border-left:0;border-top:0;border-radius:0 0 7px 0}
+  .vf-ring{
+    position:relative;z-index:1;width:74px;height:74px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--yellow);box-shadow:0 0 0 0 rgba(222,220,0,0.45);
+    animation:pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(222,220,0,0.4)}
+    70%{box-shadow:0 0 0 20px rgba(222,220,0,0)}
+  }
+  @media (prefers-reduced-motion:reduce){ .vf-ring{animation:none} }
+  .vf-ring svg{width:31px;height:31px;stroke:#121200;stroke-width:2;fill:none}
+  .vf-t{position:relative;z-index:1;font-size:16px;font-weight:700;color:var(--white)}
+  .vf-s{position:relative;z-index:1;font-size:13px;color:var(--mute);margin-top:-7px}
+
+  .gal{
+    display:block;width:100%;margin-top:10px;padding:14px;border-radius:var(--r);
+    border:1px solid var(--line-hi);background:transparent;color:var(--mute);
+    font-family:inherit;font-weight:600;font-size:14.5px;cursor:pointer;text-align:center;
+    transition:border-color .18s,color .18s;
+  }
+  .gal:hover{border-color:var(--yellow);color:var(--yellow)}
+  #shotCam,#shotLib{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+
+  .ideas{display:flex;flex-wrap:nowrap;gap:4px;margin:0 0 12px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .ideas::-webkit-scrollbar{display:none}
+  .idea{display:inline-flex;align-items:center;white-space:nowrap;flex:0 0 auto;
+    font-size:10.5px;font-weight:600;color:var(--fine);background:rgba(255,255,255,0.03);
+    border:1px solid var(--line);border-radius:100px;padding:4px 7px}
+  .thumbs{display:none;gap:7px;margin:0 0 10px;overflow-x:auto;scrollbar-width:none}
+  .thumbs.show{display:flex}
+  .thumbs::-webkit-scrollbar{display:none}
+  .thumb{position:relative;flex:0 0 auto;width:46px;height:58px;border-radius:8px;overflow:hidden;padding:0;
+    border:2px solid transparent;background:#000;cursor:pointer}
+  .thumb.on{border-color:var(--yellow)}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb i{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);color:var(--yellow);
+    font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:2px 0}
+  .addmore{margin-top:0;margin-bottom:8px;padding:11px}
+  .idea svg{width:13px;height:13px;stroke:var(--yellow);stroke-width:2;fill:none;flex-shrink:0}
+
+  .live{position:relative;border-radius:var(--r);overflow:hidden;background:#000;
+    aspect-ratio:3/4;display:none;margin-bottom:12px}
+  .live.show{display:block}
+  .live video{width:100%;height:100%;object-fit:cover;display:block}
+  .shutter{
+    position:absolute;left:50%;bottom:16px;transform:translateX(-50%);
+    width:62px;height:62px;border-radius:50%;border:4px solid rgba(255,255,255,0.9);
+    background:rgba(255,255,255,0.25);cursor:pointer;backdrop-filter:blur(4px);
+  }
+  .shutter:active{transform:translateX(-50%) scale(.94)}
+
+  .shot-prev{display:none;position:relative;margin-bottom:12px}
+  .shot-prev.show{display:block}
+  .shot-prev img{width:100%;border-radius:var(--r);display:block}
+  .retake{
+    position:absolute;right:10px;top:10px;padding:8px 13px;border-radius:100px;border:0;
+    background:rgba(10,10,10,0.78);color:var(--white);font-family:inherit;font-size:12.5px;
+    font-weight:700;cursor:pointer;backdrop-filter:blur(6px);
+  }
+
+
+  /* ── shot mode ──────────────────────────────────────────────
+     The photo step takes the whole screen. Hero and partner list
+     step aside, and the viewfinder grows into whatever is left, so
+     the frame sits in view the moment you land on it and nothing
+     runs off the bottom. */
+  body.shot .hero,
+  body.shot .partners,
+  body.shot #ac-footer{display:none}   /* the shared footer too, or the page still scrolls */
+  body.shot .wrap{
+    min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
+    padding-top:calc(var(--ac-nav-h,76px) + 14px);padding-bottom:16px;
+  }
+  body.shot .card{flex:1;display:flex;flex-direction:column;margin-top:0;padding-bottom:20px}
+  body.shot .step.active{flex:1;display:flex;flex-direction:column;min-height:0}
+  body.shot .hint{margin-bottom:12px}
+  body.shot .ideas{margin-bottom:12px}
+  body.shot #shootRow{flex:1;display:flex;flex-direction:column;min-height:0}
+  body.shot .vf{flex:1;aspect-ratio:auto;min-height:190px}
+  body.shot .shot-prev.show{flex:1;display:flex;align-items:center;min-height:0}
+  body.shot .shot-prev img{max-height:100%;object-fit:contain}
+  body.shot .live.show{flex:1;aspect-ratio:auto;min-height:0;display:flex;align-items:center;justify-content:center;container-type:size}
+  /* The viewfinder is 3:4, the shape of the photo on the card, as large as the space allows */
+  body.shot .live.show video{width:100%;height:100%;width:min(100cqw,75cqh);height:min(100cqh,133.34cqw)}
+
+  /* Short screens (SE and friends): the frame matters more than the
+     supporting copy, so the copy goes rather than the frame. */
+  @media (max-height:700px){
+    body.shot .hint{display:none}
+    body.shot .q{font-size:22px;margin-bottom:8px}
+    body.shot .slabel{margin-bottom:6px}
+    body.shot .ideas{margin-bottom:8px}
+    body.shot .card{padding:18px 18px 16px}
+    body.shot .prog{margin-bottom:16px}
+    body.shot .vf{min-height:150px}
+    body.shot .gal{padding:12px;margin-top:8px}
+  }
+
+  /* ── one screen on a phone ──────────────────────────────────
+     Every step fits the screen and the page itself never scrolls.
+     The one exception is the form step, which scrolls inside its own
+     card so the keyboard can never hide the button. Steps 2 onward
+     drop the hero to give the question the room. */
+  @media (max-width:700px){
+    body.lock{overflow:hidden;overscroll-behavior:none}
+    body.lock .wrap{height:100vh;height:100dvh;display:flex;flex-direction:column;
+      padding:calc(var(--ac-nav-h,57px) + 10px) var(--pad) 12px}
+    body.lock #ac-footer,body.lock .partners{display:none}
+    body.lock .hero{padding:0;flex:0 0 auto}
+    body.lock h1{font-size:clamp(36px,10.9vw,44px);margin:0 0 6px}
+    body.lock .sub{font-size:15px;line-height:1.4}
+    body.lock .win{margin-bottom:12px;padding:7px 13px}
+    body.lock .spons{margin-top:10px}
+    body.lock .pt{margin-top:10px}
+    body.lock.later .hero{display:none}
+    body.lock .card{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:14px;padding:16px 16px 14px}
+    body.lock.later .card{margin-top:0}
+    body.lock .prog{margin-bottom:14px;flex:0 0 auto}
+    body.lock .step.active{flex:1;min-height:0;display:flex;flex-direction:column}
+    body.lock .q{font-size:clamp(21px,5.6vw,26px);margin-bottom:8px}
+    body.lock .hint{margin-bottom:12px;font-size:13.5px}
+    body.lock .opts{flex:1;min-height:0;overflow-y:auto;gap:8px}
+    body.lock .opt{padding:13.5px 14px}
+    /* the form step is the one place that scrolls */
+    body.lock #q1.active,body.lock #q2.active,body.lock #q6.active{overflow-y:auto;-webkit-overflow-scrolling:touch}
+    body.lock .ig{margin-bottom:10px}
+    body.lock .ig input{padding:13px 14px}
+    /* the result */
+    body.lock #q5.active{overflow:hidden}
+    body.lock .done-h{font-size:clamp(24px,6.5vw,30px);margin-bottom:6px}
+    body.lock .done-s{display:none}
+    body.lock .cardwrap.show{flex:1;min-height:0;display:flex;flex-direction:column;margin-bottom:10px}
+    body.lock .cardwrap img{flex:1;min-height:0;width:auto;max-width:100%;margin:0 auto;object-fit:contain}
+    body.lock .cardnote{margin-top:6px}
+    body.lock .in-strip{display:none}
+    body.lock .cta{flex:0 0 auto}
+    body.lock .at input{padding-left:32px}
+    body.lock .btnrow .cta{flex:1 1 0;width:auto;min-width:0}
+    body.lock.isclosed .prog{display:none}
+    body.lock .cardnote{display:none}
+
+    /* done screen: the card is the page */
+    body.lock.done .prog{display:none}
+    body.lock.done .wrap{padding-left:12px;padding-right:12px}
+    body.lock.done .card{padding:12px 12px 12px}
+    body.lock.done .done-h{font-size:21px;margin:2px 4px 8px}
+    body.lock.done #q5.active{justify-content:center}
+    body.lock .cardwrap.show{flex:0 1 auto}
+    body.lock .imgbox{min-height:0;flex:1;display:flex;flex-direction:column}
+    body.lock .slides{flex:1;min-height:0}
+    body.lock .slide img{height:100%;width:auto;max-width:100%}
+    body.lock .imgbox img{width:100%;height:auto;max-height:100%;object-fit:contain}
+  }
+  @media (max-width:700px) and (max-height:700px){
+    body.lock .tags{display:none}
+    body.lock .sub{font-size:13px}
+    body.lock .opt{padding:11px 12px}
+    body.lock .opt-s{display:none}
+  }
+
+  /* ── details ────────────────────────────────────────────── */
+  .ig{margin-bottom:13px}
+  .ig label{display:block;font-size:12px;font-weight:700;letter-spacing:.09em;
+    text-transform:uppercase;color:var(--fine);margin-bottom:7px}
+  .ig input{
+    width:100%;padding:15px 15px;border-radius:var(--r);border:1px solid var(--line-hi);
+    background:rgba(255,255,255,0.03);color:var(--white);font-family:inherit;
+    font-size:16px; /* never below 16, or Safari zooms the page on focus */
+  }
+  .ig input:focus{outline:none;border-color:var(--yellow)}
+  .ig input::placeholder{color:rgba(240,237,232,0.3)}
+  .at{position:relative}
+  .at span{position:absolute;left:15px;top:50%;transform:translateY(-50%);
+    color:var(--fine);font-size:16px;pointer-events:none}
+  .at input{padding-left:32px}
+
+  .err{font-size:13.5px;color:#ff8c6b;margin-top:11px;display:none;line-height:1.45}
+  .err.show{display:block}
+
+  /* ── done ───────────────────────────────────────────────── */
+  .done-h{font-family:var(--display);font-weight:900;font-size:clamp(28px,7vw,36px);
+    line-height:1.08;margin:0 0 10px}
+  .done-s{font-size:15px;color:var(--mute);margin:0 0 20px;line-height:1.55}
+  .in-strip{border:1px solid rgba(222,220,0,0.3);background:var(--y-soft);border-radius:var(--r);
+    padding:14px 16px;margin-bottom:20px;font-size:14px;color:var(--white);line-height:1.5}
+  .in-strip b{color:var(--yellow)}
+
+  .cardwrap{display:none;margin-bottom:18px}
+  .cardwrap.show{display:block}
+  .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:0}
+  .slides::-webkit-scrollbar{display:none}
+  .slide{flex:0 0 100%;scroll-snap-align:center;display:flex;justify-content:center;min-height:0}
+  .cstat{font-size:13px;color:var(--mute);text-align:center;margin:10px 0}
+  .dots{display:none;justify-content:center;gap:6px;margin-top:8px}
+  .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25)}
+  .dots i.on{background:var(--yellow)}
+  .cardwrap img{width:100%;border-radius:var(--r);display:block;border:1px solid var(--line-hi)}
+  .cardnote{font-size:12.5px;color:var(--fine);text-align:center;margin-top:10px}
+
+  .partners{border-top:1px solid var(--line);margin-top:34px;padding-top:20px;text-align:center}
+  .partners-l{font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--fine);
+    font-weight:700;margin-bottom:9px}
+  .partners-n{font-size:12.5px;color:var(--mute);line-height:1.9}
+  .foot{text-align:center;font-size:12px;color:var(--fine);margin-top:18px}
+
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .fine-note{font-size:12.5px;color:var(--fine);text-align:center;margin:12px 0 0;line-height:1.4}
+  canvas#cardCanvas{display:none}
+
+  .testmode{position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--ac-nav-h,57px) + 4px);z-index:60;
+    background:#dedc00;color:#121200;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    padding:5px 11px;border-radius:100px;display:none;white-space:nowrap}
+  body.testing .testmode{display:block}
+  .imgbox{position:relative}
+  /* Card style picker: small see-through previews floating on the top of the card,
+     where the photo matters least. Tap one and the card switches. */
+  .pickrow{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:8px;padding:7px 8px;
+    border-radius:var(--r);background:rgba(10,10,10,.34);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .pk{background:none;border:0;padding:0;margin:0;cursor:pointer;display:block;line-height:0;-webkit-tap-highlight-color:transparent}
+  .pk i{display:block;width:37px;height:66px;border-radius:6px;background:#1c1c1a center/cover;opacity:.7;outline:2px solid transparent;outline-offset:1px}
+  .pk.on i{opacity:1;outline-color:var(--yellow)}
+  /* Share: one compact row, our radius, no yellow */
+  /* Badge on the card: yes or no. */
+  .bt{display:none;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex:0 0 auto;font-size:13px;font-weight:700;color:var(--white)}
+  .bt.show{display:flex}
+  .bt>span{flex:1 1 auto;min-width:0;line-height:1.3}
+  .bt-o{display:flex;flex:0 0 auto;border:1px solid var(--line-hi);border-radius:var(--r);overflow:hidden}
+  .bt-o button{min-width:54px;padding:9px 12px;border:0;background:transparent;color:var(--mute);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+  .bt-o button.on{background:var(--white);color:#0d0d0c}
+  .sharebar{display:flex;align-items:center;gap:10px;margin-top:10px;flex:0 0 auto}
+  .sb-ask{flex:1 1 auto;min-width:0;text-align:left;font-size:11.5px;font-weight:600;line-height:1.3;color:var(--mute)}
+  .sb-ask b{display:block;color:var(--white);font-weight:800;overflow-wrap:anywhere}
+  .sb-btns{flex:0 0 auto;display:flex;gap:6px}
+  .sb{width:40px;height:40px;border-radius:var(--r);border:1px solid var(--line-hi);background:rgba(255,255,255,.04);color:var(--white);
+    font:800 12px var(--sans);display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+  .sb:active{background:rgba(255,255,255,.14)}
+  .sb img{width:20px;height:20px;display:block}
+  .sb img + span{display:none}
+  .sb .dot{width:3.5px;height:3.5px;border-radius:50%;background:currentColor;display:block}
+  /* What to tap next, at the top of the screen so the share sheet does not cover it */
+  .toast{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:99999;background:#161614;color:var(--white);
+    border:1px solid var(--line-hi);border-left:3px solid var(--yellow);font-size:14.5px;font-weight:700;line-height:1.35;padding:12px 14px;
+    border-radius:var(--r);box-shadow:0 10px 28px rgba(0,0,0,.6);transform:translateY(-170%);transition:transform .25s;text-align:left}
+  .toast.show{transform:none}
+
+  /* Check your vybe: a round dot on a line, one per row. Each starts high and drifts
+     between 8 and 9 until it is touched. The whole strip beside the name takes the
+     finger, so there is nothing small to aim at. */
+  .vy-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .vy-head .q{margin-bottom:4px}
+  .vy-head .hint{margin-bottom:8px;font-size:13px}
+  .vy-mini{flex:0 0 auto;width:60px;height:60px;margin:-6px -2px 0 0}
+  .vy{display:grid;grid-template-columns:94px minmax(0,1fr) 20px;column-gap:10px;align-items:start;padding:8px 0 7px;border-top:1px solid var(--line)}
+  .vy-n{font-size:13.5px;font-weight:700;line-height:1.15;min-height:30px;display:flex;align-items:center}
+  .vy-v{font-size:14px;font-weight:800;line-height:30px;text-align:right;font-variant-numeric:tabular-nums;color:var(--fine)}
+  .vy.set .vy-v{color:var(--white)}
+  .vy-mid{touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+  .vy-s{position:relative;height:30px}
+  .vy-ticks{position:absolute;left:14px;right:14px;top:50%;height:8px;margin-top:-4px;display:flex;justify-content:space-between;pointer-events:none}
+  .vy-ticks i{width:2px;height:8px;border-radius:2px;background:rgba(255,255,255,.2)}
+  .vy-r{-webkit-appearance:none;appearance:none;position:relative;width:100%;height:30px;margin:0;display:block;background:transparent;--f:0;pointer-events:none}
+  .vy-r::-webkit-slider-runnable-track{height:5px;border-radius:5px;
+    background:linear-gradient(90deg,var(--white) calc(14px + (100% - 28px) * var(--f)),rgba(255,255,255,.14) 0)}
+  .vy-r::-moz-range-track{height:5px;border-radius:5px;background:rgba(255,255,255,.14)}
+  .vy-r::-moz-range-progress{height:5px;border-radius:5px;background:var(--white)}
+  .vy-r::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--white);border:0;margin-top:-11.5px;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+  .vy-r::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--white);border:0}
+  .vy-ends{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;font-weight:600;color:var(--fine);line-height:1.15;padding:0 2px}
+  .vy-ends span:last-child{text-align:right}
+  #vyRows{border-bottom:1px solid var(--line);margin-bottom:10px}
+  @media (max-width:350px){.vy{grid-template-columns:84px minmax(0,1fr) 18px;column-gap:8px}.vy-n{font-size:12.5px}}
+  @media (max-height:600px){.vy{padding:5px 0 4px}.vy-mini{display:none}.vy-head .hint{display:none}}
+  /* Next is a quiet outline. Only the last button of the quiz is solid yellow. */
+  .cta.quiet{background:transparent;color:var(--white);border:1px solid var(--white);padding:13px;font-size:15px;margin-top:10px}
+  .cta.quiet:disabled{border-color:var(--line-hi);color:var(--fine);opacity:1}
+  /* The DJ question: a dot on each name shows several can be picked */
+  .djgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+  .dj{display:flex;align-items:center;gap:10px;border:1px solid var(--line-hi);border-radius:var(--r);padding:13px 12px;background:rgba(255,255,255,0.03);
+    color:var(--white);font:700 14.5px var(--sans);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;min-width:0}
+  .dj i{flex:0 0 auto;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--fine);display:block}
+  .dj span{min-width:0;overflow-wrap:anywhere}
+  .dj.on{border-color:var(--white);background:rgba(255,255,255,0.09)}
+  .dj.on i{border-color:var(--white);background:radial-gradient(circle,var(--white) 0 45%,transparent 50%)}
+  /* The draw step */
+  .dlist{list-style:none;margin:0 0 16px;padding:0}
+  .dlist li{position:relative;padding:6px 0 6px 16px;font-size:15px;font-weight:600;color:var(--white);border-bottom:1px solid var(--line)}
+  .dlist li::before{content:'';position:absolute;left:2px;top:14px;width:5px;height:5px;border-radius:50%;background:var(--fine)}
+  .optin{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line-hi);border-radius:var(--r);background:rgba(255,255,255,0.03);
+    font-size:16px;font-weight:700;cursor:pointer;margin-bottom:12px}
+  .optin input{position:absolute;opacity:0;width:0;height:0}
+  .optin .ck{flex:0 0 auto;width:24px;height:24px;border-radius:7px;border:1.5px solid var(--line-hi);display:flex;align-items:center;justify-content:center}
+  .optin input:checked + .ck{background:var(--white);border-color:var(--white)}
+  .optin input:checked + .ck::after{content:'';width:11px;height:6px;border-left:2.5px solid #0d0d0c;border-bottom:2.5px solid #0d0d0c;transform:rotate(-45deg) translate(1px,-1px)}
+  /* Several prizes on the opening ticket: one bold line, then quiet bullets */
+  .win.multi{max-width:306px}
+  .win.multi .w-r{max-width:40%}
+  .w-s.lead{font-family:var(--display);font-weight:900;font-size:13px;color:#141412;margin-top:3px}
+  .w-t.list{font-family:var(--sans);font-weight:600;font-size:10px;line-height:1.4;color:#5a584f;margin-top:3px}
+  .w-t.list span{display:block;position:relative;padding-left:9px}
+  .w-t.list span::before{content:'';position:absolute;left:0;top:.55em;width:3.5px;height:3.5px;border-radius:50%;background:#9a978c}
+  /* After the draw: the ticket goes quiet */
+  .win.done{max-width:230px;justify-content:center;text-align:center}
+  .win.done .w-r{display:none}
+  .win.done .w-s{font-family:var(--display);font-weight:900;font-size:13.5px;color:#141412}
+  .win.done .w-t{font-family:var(--sans);font-weight:600;font-size:10.5px;color:#6a685f;margin-top:2px}
+  /* The instruction bar, laid across the card like a Snapchat caption.
+     It types itself in, and goes on a tap or after a few seconds. */
+  .coach{position:absolute;left:0;right:0;top:46%;transform:translateY(-50%);
+    background:rgba(0,0,0,0.78);padding:12px 16px;font-size:14px;line-height:1.45;
+    color:#fff;font-weight:600;text-align:left;cursor:pointer;transition:opacity .5s;
+    border-top:1px solid rgba(255,255,255,0.12);border-bottom:1px solid rgba(255,255,255,0.12)}
+  .coach.hide{opacity:0;pointer-events:none}
+  .coach u{text-decoration-thickness:2px;text-underline-offset:4px;font-weight:700}
+  .coach .caret{display:inline-block;width:2px;height:1em;background:var(--yellow);
+    margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .state{margin:12px auto 0;max-width:24em;text-align:center}
+  .state-t{font-size:12.5px;font-weight:500;line-height:1.45;color:var(--fine)}
+  .state-c{margin-top:3px;font-size:12.5px;font-weight:600;letter-spacing:.05em;color:var(--mute);
+    font-variant-numeric:tabular-nums}
+  .state-c.sm{letter-spacing:0;font-weight:500;line-height:1.5}
+  body.lock .state{margin-top:8px}
+  body.lock .win .state{margin:0}
+  .closed-h{font-family:var(--display);font-weight:900;font-size:clamp(24px,6.5vw,30px);line-height:1.1;margin:0 0 10px}
+
+  /* Start sits on the top edge of the phone, like its island, so the
+     phone and the sponsors under it come up the page. */
+  .phone.isl{position:relative;margin-top:14px}
+  .start.island{position:absolute;left:50%;top:-16px;transform:translateX(-50%);z-index:3;padding:11px 26px 11px 20px;font-size:15px;
+    display:flex;align-items:center;gap:9px;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.55),0 0 0 4px #0d0d0c;animation:islPulse 2.2s ease-in-out infinite}
+  .start.island i{width:9px;height:9px;border-radius:50%;background:#0d0d0c;display:block}
+  .start.island:active{transform:translateX(-50%) scale(.97)}
+  @keyframes islPulse{0%,100%{box-shadow:0 8px 22px rgba(0,0,0,.55),0 0 0 4px #0d0d0c,0 0 0 4px rgba(222,220,0,0)}50%{box-shadow:0 8px 22px rgba(0,0,0,.55),0 0 0 4px #0d0d0c,0 0 0 9px rgba(222,220,0,.28)}}
+  @media (prefers-reduced-motion:reduce){.start.island{animation:none}}
+  body.introOn .intro{margin-top:6px}
+
+  /* Opening screen on a phone: tighter above the phone so the phone gets the room. */
+  @media (max-width:700px){
+    body.lock:not(.started) .win{margin-bottom:8px;padding:5px 12px}
+    body.lock:not(.started) h1{margin:0 0 3px}
+    body.lock:not(.started) .sub{font-size:14px;line-height:1.3}
+    body.lock:not(.started) .pt{margin-top:5px;line-height:1.2}
+    body.lock:not(.started) .ph-row{margin-top:8px}
+    body.lock:not(.started) .spons{margin-top:12px;position:relative;z-index:2}
+    body.lock:not(.started) .wrap{padding-top:calc(var(--ac-nav-h,57px) + 6px);padding-bottom:6px}
+  }
+</style>
+</head>
+<body class="lock">
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WB5HQGFV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- SHARED NAV (rendered by js/afrocue-ui.js) -->
+<div id="ac-nav"></div>
+<div class="cob" id="cob"><img class="cob-p" id="cobLogo" alt=""><a class="cob-a" href="/" aria-label="VybeChek by AfroCue"><span>VybeChek by</span><img src="/logo_afrocue.png" alt="AfroCue"></a></div>
+<div class="testmode">Test mode: open any day</div>
+<div class="toast" id="toast" role="status"></div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="win" id="winTile">
+      <div class="w-l">
+        <div class="w-k" id="wKick">Enter the draw</div>
+        <div class="w-s" id="wLead"></div>
+        <div class="w-t" id="wPrize">Various prizes to be won</div>
+      </div>
+      <div class="w-r">
+        <span class="w-cl" id="wCdL">Draw in</span>
+        <span class="w-cd" id="wCd">--:--:--</span>
+        <span class="w-n" id="wNote">Free to enter</span>
+      </div>
+    </div>
+    <h1><span class="do">Do a</span><span class="y">VybeChek.</span></h1>
+    <div class="byac"><span>by</span><img src="/logo_afrocue.png" alt=""><span>AfroCue</span></div>
+    <p class="sub" id="heroSub">A few taps to get your postcard and enter the draw.</p>
+    <div class="pt"><span class="pt-v"><b id="evName">South Social</b><span id="dDate">Fri 27 Nov</span><span id="dVen">Shiro Lagos</span></span></div>
+
+    <div class="intro" id="intro">
+      <div class="ph-row">
+      <div class="ph-side l"><svg class="sq" viewBox="0 0 54 10" aria-hidden="true"><path pathLength="60" d="M2 5 Q 8.5 0.5 15 5 T 28 5 T 41 5 T 52 5"/></svg><b>This is what you get.</b><svg class="sq b" viewBox="0 0 54 10" aria-hidden="true"><path pathLength="60" d="M2 5 Q 8.5 0.5 15 5 T 28 5 T 41 5 T 52 5"/></svg></div>
+      <div class="phone isl"><button class="start island" id="startBtn" type="button"><i></i>Start</button><div class="screen" id="phScreen">
+        <div class="ph-photo"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><span>Your view of the night</span></div>
+        <div class="ph-panel">
+          <div class="ph-t"><div class="ph-nm">Your postcard</div><div class="ph-at">FROM</div><div class="ph-pt" id="phParty">South Social</div><div class="ph-u">afrocue.xyz</div></div>
+          <div class="ph-fl" id="phFlyer"></div>
+        </div>
+      </div></div>
+      <div class="ph-side r"><svg class="sq" viewBox="0 0 54 10" aria-hidden="true"><path pathLength="60" d="M2 5 Q 8.5 0.5 15 5 T 28 5 T 41 5 T 52 5"/></svg><b>Share it on your story.</b><svg class="sq b" viewBox="0 0 54 10" aria-hidden="true"><path pathLength="60" d="M2 5 Q 8.5 0.5 15 5 T 28 5 T 41 5 T 52 5"/></svg></div>
+      </div>
+    </div>
+    <div class="spons" id="spons" style="display:none"><span class="s-k">Sponsored by</span><span class="s-l" id="sList"></span></div>
+  </header>
+
+  <main class="card">
+    <div class="prog">
+      <div class="ptrack"><div class="pfill" id="pfill"></div></div>
+      <div class="plbl" id="plbl">1 / 4</div>
+    </div>
+
+    <!-- 1 ── how they got in ─────────────────────────────
+         One tap and it moves on. -->
+    <section class="step active" id="q1">
+      <div class="slabel">First</div>
+      <h2 class="q">How did you get in?</h2>
+      <div class="opts">
+        <button class="opt" type="button" onclick="pickIn('Online ticket')"><span class="opt-b"><span class="opt-t">Online ticket</span></span><span class="opt-a">&rarr;</span></button>
+        <button class="opt" type="button" onclick="pickIn('At the door')"><span class="opt-b"><span class="opt-t">At the door</span></span><span class="opt-a">&rarr;</span></button>
+        <button class="opt" type="button" onclick="pickIn('Guest list')"><span class="opt-b"><span class="opt-t">Guest list</span></span><span class="opt-a">&rarr;</span></button>
+      </div>
+    </section>
+
+    <!-- 2 ── the DJs ────────────────────────────────────── -->
+    <section class="step" id="q2">
+      <div class="slabel">AfroCue documents DJs</div>
+      <h2 class="q">Which DJ&rsquo;s set are you looking forward to the most?</h2>
+      <p class="hint">You can pick multiple.</p>
+      <div class="djgrid" id="djGrid"></div>
+      <button class="cta quiet" id="djNextBtn" onclick="djNext()" disabled>Next &rarr;</button>
+      <button class="gal" onclick="djSkip()">Not sure yet</button>
+    </section>
+
+    <!-- 6 ── the draw, and who they are ──────────────────
+         The draw sits in its own box. Under it, their name and email, with
+         the postcard filling in as they type. -->
+    <section class="step" id="q6">
+      <label class="tix" id="drawTix">
+        <span class="tix-stub" aria-hidden="true"></span>
+        <span class="tix-mid">
+          <span class="tix-k" id="drawK">Tonight&rsquo;s draw</span>
+          <span class="tix-t" id="drawQ">A pool of prizes tonight</span>
+        </span>
+        <input type="checkbox" id="drawOpt" checked onchange="drawTick()">
+        <span class="ck" aria-hidden="true"></span>
+      </label>
+      <p class="tix-note" id="drawHint">Winners are drawn automatically and everyone is emailed the result.</p>
+      <ul class="dlist" id="drawList"></ul>
+
+      <div class="pv">
+        <div class="pv-k">We are going to generate your postcard</div>
+        <div class="pv-c"><canvas id="pvCanvas" width="1080" height="1920"></canvas></div>
+      </div>
+
+      <div class="ig">
+        <label for="fname">What should we call you?</label>
+        <input type="text" id="fname" placeholder="Femi" autocomplete="given-name" oninput="typedName()">
+      </div>
+      <div class="ig">
+        <label for="email">Your email</label>
+        <input type="email" id="email" placeholder="you@email.com" autocomplete="email"
+               inputmode="email" autocapitalize="off" spellcheck="false">
+      </div>
+      <div class="two-up">
+        <div class="ig">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" placeholder="0801 234 5678" autocomplete="tel"
+                 inputmode="tel" autocapitalize="off" spellcheck="false">
+        </div>
+        <div class="ig">
+          <label for="ig">Instagram</label>
+          <div class="at">
+            <span>@</span>
+            <input type="text" id="ig" placeholder="yourhandle" autocomplete="off"
+                   autocapitalize="off" spellcheck="false" oninput="stripAt(this)">
+          </div>
+        </div>
+      </div>
+      <p class="tix-note" style="margin:-4px 0 0">Phone and Instagram are optional.</p>
+
+      <div class="hp" aria-hidden="true"><label for="hpWeb">Website</label><input type="text" id="hpWeb" tabindex="-1" autocomplete="off"></div>
+      <button class="cta" id="detNext" onclick="detailsNext()">Next, your photo &rarr;</button>
+      <p class="fine-note" id="fineNote">We email you now, and again after the draw.</p>
+      <div class="err" id="errBox"></div>
+    </section>
+
+    <!-- 3 ── the photo ──────────────────────────────────── -->
+    <section class="step" id="q3">
+      <div class="slabel">My party view</div>
+      <h2 class="q">Show us your view of the party.</h2>
+      <p class="hint">It becomes the picture on your postcard.</p>
+
+      <div class="live" id="live">
+        <video id="vid" playsinline muted autoplay></video>
+        <button class="shutter" id="shutter" onclick="snap()" aria-label="Take photo"></button>
+      </div>
+
+      <div id="shotPrev" class="shot-prev">
+        <img id="shotImg" alt="">
+        <button class="retake" onclick="removeShot()">Remove</button>
+      </div>
+      <div id="thumbs" class="thumbs"></div>
+
+      <div id="shootRow">
+        <button class="vf" onclick="openCamera()">
+          <span class="vf-c tl"></span><span class="vf-c tr"></span>
+          <span class="vf-c bl"></span><span class="vf-c br"></span>
+          <span class="vf-ring">
+            <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </span>
+          <span class="vf-t">Tap to shoot</span>
+          <span class="vf-s">Your view of the party</span>
+        </button>
+        <label class="gal" for="shotLib">or choose one from your gallery</label>
+      </div>
+
+      <input type="file" id="shotCam" accept="image/*" capture="environment" onchange="gotShot(this)">
+      <input type="file" id="shotLib" accept="image/*" multiple onchange="gotShot(this)">
+
+      <button class="gal addmore" id="addMore" onclick="addMore()" style="display:none">+ Add another photo</button>
+      <button class="cta quiet" id="shotNext" onclick="submitAll()" style="display:none">Use this &rarr;</button>
+      <div class="err" id="shotErr"></div>
+    </section>
+
+    <!-- 8 ── entered ─────────────────────────────────────
+         The word that they are in, and what happens at the draw, before the postcard. -->
+    <section class="step" id="q8">
+      <div class="inwrap">
+        <div class="intick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></div>
+        <div class="slabel" id="inK">Tonight&rsquo;s draw</div>
+        <h2 class="inh" id="inH">You are in.</h2>
+        <p class="ins" id="inS"></p>
+        <button class="cta" id="inNext" onclick="showCard()">See my postcard &rarr;</button>
+        <div class="inft"><span class="inft-stub" aria-hidden="true"></span><span id="inFoot"></span></div>
+      </div>
+    </section>
+
+    <!-- 5 ── done ───────────────────────────────────────── -->
+    <section class="step" id="q5">
+      <h2 class="done-h" id="doneH">You are in.</h2>
+      <p class="done-s" id="doneS"></p>
+
+      <div class="cardwrap" id="cardWrap">
+        <div class="imgbox">
+          <div class="slides" id="slides"></div>
+          <div class="pickrow" id="pickRow" style="display:none"></div>
+          <div class="dots" id="dots"></div>
+          <div class="coach hide" id="coach" onclick="hideCoach()"><span id="coachTxt"></span><span class="caret"></span></div>
+        </div>
+        <div class="cardnote" id="cardNote">Hold the image to save it, then post it.</div>
+      </div>
+      <p class="cstat" id="cardStat" style="display:none"></p>
+      <button class="cta ghost" id="retryBtn" onclick="cardsP=null;resetCards();buildCard()" style="display:none">Try again</button>
+
+      <div class="bt" id="badgeRow"><span id="badgeAsk">Add your badge to your card</span>
+        <div class="bt-o" role="group" aria-label="Badge on your card"><button type="button" id="badgeYes" class="on" onclick="setBadge(true)">Yes</button><button type="button" id="badgeNo" onclick="setBadge(false)">No</button></div></div>
+      <div class="in-strip" id="inStrip"></div>
+      <!-- Share: one small row. Each button opens the phone's share sheet with the card and
+           the right caption. Drop the three official logo files in /assets/icons/ and they
+           replace the short text. -->
+      <div class="sharebar" id="shareBar" style="display:none">
+        <div class="sb-ask" id="sbAsk"></div>
+        <div class="sb-btns">
+          <button type="button" class="sb" onclick="shareTo('instagram')" aria-label="Share to your Instagram story"><img src="/assets/icons/instagram.svg" alt="" onerror="this.remove()"><span>IG</span></button>
+          <button type="button" class="sb" onclick="shareTo('x')" aria-label="Share on X"><img src="/assets/icons/x.svg" alt="" onerror="this.remove()"><span>X</span></button>
+          <button type="button" class="sb" onclick="shareTo('whatsapp')" aria-label="Share on WhatsApp"><img src="/assets/icons/whatsapp.svg" alt="" onerror="this.remove()"><span>WA</span></button>
+          <button type="button" class="sb" onclick="shareTo('more')" aria-label="More ways to share, or save"><i class="dot"></i><i class="dot"></i><i class="dot"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- closed: not a party day ─────────────────────────── -->
+    <section class="step" id="qc">
+      <div class="slabel">VybeChek</div>
+      <h2 class="closed-h" id="closedH">Not open yet.</h2>
+      <p class="hint" id="closedS"></p>
+    </section>
+
+    <!-- The party's mark, grey and quiet, at the foot of every step. -->
+    <div class="cfoot" id="cFoot"><img id="cFootLogo" alt=""></div>
+  </main>
+
+  <div class="partners">
+    <div class="partners-l">Tonight</div>
+    <div class="partners-n" id="partnerLine"></div>
+  </div>
+</div>
+
+<canvas id="cardCanvas" width="1080" height="1920"></canvas>
+
+<script src="/js/afrocue-ui.js" data-nav="full" data-base="/"></script>
+<script src="/js/afrocue.js"></script>
+<script>
+/* ══════════════════════════════════════════════════════════════
+   VYBECHEK
+   Config comes from the sheet when a ?party= is present and
+   afrocue.js has loaded. Otherwise it falls back to the block
+   below, so the page still works standalone while the Apps
+   Script is being deployed.
+   ══════════════════════════════════════════════════════════════ */
+
+var EVENT = {
+  party_id:        'south-social',
+  party_name:      'South Social',
+  organizer_handle:'@thechibyverse',
+  edition_name:    'South Social',
+  edition_time:    '8PM',
+  edition_venue:   'Curate Lagos & Shiro Lagos',
+  edition_date:    '2026-12-04',
+  logo_url:        '/south_social_wordmark.png',
+  /* Where the party's wordmark sits. Page bar: 1 = left, AfroCue small on the right. 2 = centred, AfroCue under the heading.
+     Postcard: 1 = on the panel's last line, ahead of AfroCue. 2 = large at the top of the photo. */
+  logo_bar:        1,
+  logo_card:       1,
+  flyer_url:       '/chibyverse_flyer.jpeg',
+  /* Until the sheet answers, the page names no prize at all. The sheet decides
+     whether they are listed (prizes_shown yes) or kept back (prizes_shown no). */
+  reward_name:     '',
+  reward_count:    0,
+  reward_line:     'Various prizes to be won',
+  prizes:          [],
+  prizes_hidden:   true,
+  state:           'live',
+  draw_time:       '2AM',
+  djs:             ['DJ 1','DJ 2','DJ 3'],   /* stand-ins until the lineup is typed in the djs row of the sheet; with none, the DJ question is skipped */
+  sponsors:        [{name:'Pepsi'},{name:'Smirnoff Ice'},{name:'Chowdeck'},{name:'Nonii'}],
+  share_url:       'afrocue.xyz/parties',
+  partners:        ['South','Curate','The Observatory','Pepsi','Smirnoff Ice',
+                    'Chowdeck','Vybz 94.5 FM','Nonii']
+};
+
+
+var GAS_URL = (typeof AFROCUE_SCRIPT_URL !== 'undefined') ? AFROCUE_SCRIPT_URL : '';
+if (!GAS_URL) console.warn('[vybechek] No AFROCUE_SCRIPT_URL yet. Expected if afrocue.js is not beside this file.');
+
+var current = 1, SKEW = 0;
+/* Steps on screen: how they got in (1), the DJs (2, only with a lineup in the
+   sheet), the draw with their name and email (6), the photo (3). */
+function drawOpen(){ return (EVENT.state || 'live') === 'live' || !!EVENT.test_mode; }
+function flow(){ var f = [1]; if (djList().length) f.push(2); f.push(6, 3); return f; }
+function nextStep(n){ var f = flow(), i = f.indexOf(n); return (i > -1 && i < f.length - 1) ? f[i + 1] : 3; }
+var vals = {};
+var shots = [], cur = 0, stream = null, MAXSHOTS = 5;
+var cards = [], cardBlob = null;
+
+/* One file serves every party. At /vybechek/<party> the folder names the party,
+   so /vybechek/set-club loads Set Club and /vybechek/south-social loads South
+   Social. Anywhere else the page falls back to its own party_id, and ?party=
+   still wins over both. */
+/* ── the party's own colour ─────────────────────────────────────
+   The page wears the party's colour, the postcard stays AfroCue's. The
+   colour is read off the flyer: the most vivid thing on it, then pushed
+   to a fixed lightness so a button is always readable. The sheet can
+   override it with a hex in `accent`, or turn it off with `accent: off`.
+
+   accent_from: flyer (the default) or logo. */
+function rgbToHsl_(r, g, b){
+  r/=255; g/=255; b/=255;
+  var mx = Math.max(r,g,b), mn = Math.min(r,g,b), h = 0, sat = 0, l = (mx+mn)/2, d = mx-mn;
+  if (d) {
+    sat = l > .5 ? d/(2-mx-mn) : d/(mx+mn);
+    h = mx === r ? ((g-b)/d + (g<b?6:0)) : mx === g ? ((b-r)/d + 2) : ((r-g)/d + 4);
+    h *= 60;
+  }
+  return [h, sat, l];
+}
+function hslToHex_(h, sat, l){
+  h = ((h % 360) + 360) % 360;
+  var c = (1 - Math.abs(2*l - 1)) * sat, x = c * (1 - Math.abs((h/60) % 2 - 1)), m = l - c/2;
+  var t = h < 60 ? [c,x,0] : h < 120 ? [x,c,0] : h < 180 ? [0,c,x] : h < 240 ? [0,x,c] : h < 300 ? [x,0,c] : [c,0,x];
+  return '#' + t.map(function(v){ return ('0' + Math.round((v+m)*255).toString(16)).slice(-2); }).join('');
+}
+/* The most vivid colour that covers a real part of the picture, not the one
+   single brightest pixel. Returns a hex, or '' when the picture is too drab
+   to take a colour from. */
+function pickAccent(img){
+  try {
+    var N = 48, cv = document.createElement('canvas'); cv.width = N; cv.height = N;
+    var g = cv.getContext('2d', { willReadFrequently: true });
+    g.drawImage(img, 0, 0, N, N);
+    var d = g.getImageData(0, 0, N, N).data, bins = {}, best = null;
+    for (var i = 0; i < d.length; i += 4) {
+      if (d[i+3] < 200) continue;
+      var hsl = rgbToHsl_(d[i], d[i+1], d[i+2]);
+      if (hsl[1] < .35 || hsl[2] < .18 || hsl[2] > .9) continue;   /* grey, near-black or near-white */
+      var k = Math.round(hsl[0] / 18);                              /* 20 hue buckets */
+      var b = bins[k] || (bins[k] = { n: 0, h: 0, s: 0 });
+      b.n++; b.h += hsl[0]; b.s += hsl[1];
+    }
+    Object.keys(bins).forEach(function(k){
+      var b = bins[k];
+      if (b.n < N * N * 0.02) return;                               /* under 2% of the picture */
+      var score = b.n * (b.s / b.n);
+      if (!best || score > best.score) best = { score: score, h: b.h / b.n, s: b.s / b.n };
+    });
+    if (!best) return '';
+    /* One fixed lightness, so every party's colour is equally readable. */
+    return hslToHex_(best.h, Math.min(Math.max(best.s, .72), .95), .62);
+  } catch (e) { return ''; }       /* a picture from another site with no CORS */
+}
+function applyAccent(hex){
+  if (!/^#[0-9a-f]{6}$/i.test(hex)) return;
+  var r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+  var lum = (0.2126*r + 0.7152*g + 0.0722*b) / 255;
+  var st = document.documentElement.style;
+  st.setProperty('--yellow', hex);
+  st.setProperty('--y-soft', 'rgba(' + r + ',' + g + ',' + b + ',0.14)');
+  st.setProperty('--on-acc', lum > 0.55 ? '#0d0d0c' : '#ffffff');
+}
+var accentDone = false;
+function accentFrom(img, which){
+  if (accentDone) return;
+  var want = String(EVENT.accent_from || 'flyer').toLowerCase();
+  if (want !== which) return;
+  var hex = pickAccent(img);
+  if (hex) { accentDone = true; applyAccent(hex); }
+}
+function accentSetup(){
+  var a = String(EVENT.accent || '').trim();
+  if (/^(off|none|no)$/i.test(a)) { accentDone = true; return; }
+  if (/^#?[0-9a-f]{6}$/i.test(a)) { accentDone = true; applyAccent(a.charAt(0) === '#' ? a : '#' + a); return; }
+  var which = String(EVENT.accent_from || 'flyer').toLowerCase();
+  var src = which === 'logo' ? EVENT.logo_url : EVENT.flyer_url;
+  if (src) loadImg(src).then(function(img){ if (img) accentFrom(img, which); }).catch(function(){});
+}
+function partyFromPath(){
+  var path = (location.pathname || '').replace(/\/index\.html?$/i, '/');
+  var m = /\/vybechek\/([a-z0-9][a-z0-9-]{1,40}?)(?:\.html?)?\/?$/i.exec(path);
+  return m ? m[1].toLowerCase() : '';
+}
+function qs(k){ try { return new URLSearchParams(location.search).get(k); } catch(e){ return null; } }
+
+/* Every write goes through here so one missing element can never
+   kill the rest of boot(). */
+function set(id, prop, value){
+  var el = document.getElementById(id);
+  if (!el) { console.warn('[vybechek] no #' + id); return; }
+  el[prop] = value;
+}
+
+/* ── boot ──────────────────────────────────────────────────── */
+
+function boot(){
+  /* Variant B (?v=b): a Do a VybeChek button, with the postcard preview under it.
+     The quiz opens when they tap. */
+  if (qs('v') !== 'a') {
+    document.body.classList.add('introOn');
+    var sb = document.getElementById('startBtn');
+    if (sb) sb.addEventListener('click', function(){
+      document.body.classList.add('started');
+      try { (window.dataLayer = window.dataLayer || []).push({event:'vybechek_start'}); } catch(e){}
+    });
+  }
+  paintConfig();
+
+  loadConfig();
+  /* The party moves through its states by the clock (live, closing, drawn),
+     so the page asks again every minute. */
+  setInterval(loadConfig, 60000);
+  setInterval(tickCountdown, 1000);
+
+  paint();
+  retryPending();
+  window.addEventListener('online', retryPending);
+}
+
+function loadConfig(){
+  var party = qs('party') || partyFromPath() || EVENT.party_id;
+  if (!GAS_URL || !party) return;
+  fetch(GAS_URL + '?action=vybechek_config&party=' + encodeURIComponent(party))
+    .then(function(r){ return r.json(); })
+    .then(function(cfg){
+      if (!cfg || cfg.ok === false) throw new Error(cfg && cfg.error || 'no config');
+      Object.keys(cfg).forEach(function(k){ if (cfg[k] !== '' && cfg[k] != null) EVENT[k] = cfg[k]; });
+      EVENT.winners = cfg.winners || [];
+      /* The script's clock decides the stamp, not the phone's. */
+      if (cfg.now_ms) SKEW = cfg.now_ms - Date.now();
+      accentSetup();
+      paintConfig();
+    })
+    .catch(function(e){ console.warn('[vybechek] config fetch failed, using local block:', e.message); });
+}
+
+/* "24 June 2026" style dates on a card read badly, and the sheet gives
+   2026-11-27. Turn it into Friday 27 November, in Lagos time. */
+function singular(w){
+  w = String(w || '');
+  if (/ies$/i.test(w)) return w.replace(/ies$/i, 'y');
+  if (/(ch|sh|ss|x)es$/i.test(w)) return w.replace(/es$/i, '');
+  if (/[^s]s$/i.test(w)) return w.replace(/s$/i, '');
+  return w;
+}
+
+function shortDate(iso){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+  if (!m) return String(iso || '');
+  try {
+    return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)).toLocaleDateString('en-GB',
+      { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).replace(',', '');
+  } catch (e) { return String(iso); }
+}
+
+function dateLabel(iso){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+  if (!m) return String(iso || '');
+  try {
+    return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)).toLocaleDateString('en-GB',
+      { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  } catch (e) { return String(iso); }
+}
+
+function paintConfig(){
+  EVENT.date_label = dateLabel(EVENT.edition_date);
+  document.title = 'Do a VybeChek™ · ' + EVENT.party_name;
+  var st = EVENT.state || 'live', rl = EVENT.reward_line || '5 cocktails', n = +EVENT.reward_count || 1;
+
+  set('evName','textContent', EVENT.party_name);
+  /* The prize as a sentence. reward_name is the plural ("cocktails"), reward_unit is
+     one of them ("cocktail"). With one prize it reads "Win a cocktail". */
+  var unit = EVENT.reward_unit || singular(EVENT.reward_name || '');
+  var aU = function(u){ return (/^[aeiou]/i.test(u) ? 'an ' : 'a ') + u; };
+  var ps = (EVENT.prizes || []).filter(function(p){ return p && p.name; });
+  var wp = document.getElementById('wPrize'), wl = document.getElementById('wLead'), tile = document.getElementById('winTile');
+  var over = (st === 'drawn' || st === 'over');
+  if (wp) wp.classList.remove('long', 'list');
+  if (wl) wl.classList.remove('lead');
+  if (tile) { tile.classList.remove('multi'); tile.classList.toggle('done', over); }
+  if (over) {
+    /* After the draw the ticket goes quiet. They can still do a VybeChek and get the card. */
+    set('wLead','textContent', 'The draw is over.');
+    set('wPrize','textContent', 'Catch us next time.');
+  } else if (EVENT.prizes_hidden) {
+    /* The prizes are being kept back: say there are prizes, and nothing more. */
+    set('wLead','textContent', '');
+    set('wPrize','textContent', 'Various prizes to be won');
+  } else if (ps.length > 1) {
+    /* Several prizes: one bold line, then each prize as a quiet bullet. */
+    set('wLead','textContent', 'Win one of ' + n + ' prizes');
+    if (wl) wl.classList.add('lead');
+    if (wp) { wp.textContent = ''; wp.classList.add('list'); prizeLines().forEach(function(t){ var sp = document.createElement('span'); sp.textContent = t; wp.appendChild(sp); }); }
+    if (tile) tile.classList.add('multi');
+  } else if (n > 1) { set('wLead','textContent', 'Win one of'); set('wPrize','textContent', n + ' ' + (EVENT.reward_name || 'gifts')); }
+  else { set('wLead','textContent', 'Win'); set('wPrize','textContent', aU(unit)); }
+  /* The party line: name, short date, time. A blank one drops out. */
+  set('dDate','textContent', shortDate(EVENT.edition_date));
+  set('dVen','textContent', EVENT.edition_venue || EVENT.home_venue || '');
+  set('phParty','textContent', EVENT.party_name);
+  /* The phone shows a photo from the party itself (party_photo in the
+     sheet). Without one it shows the empty frame. */
+  var scr = document.getElementById('phScreen');
+  if (scr) {
+    if (EVENT.party_photo) { scr.style.backgroundImage = 'url("' + EVENT.party_photo + '")'; scr.classList.add('has-photo'); }
+    else { scr.style.backgroundImage = ''; scr.classList.remove('has-photo'); }
+  }
+  var pf = document.getElementById('phFlyer');
+  if (pf) pf.style.backgroundImage = EVENT.flyer_url ? 'url("' + EVENT.flyer_url + '")' : '';
+  /* Sponsored by: only when the sheet has sponsors. A logo if there is one, the name if not. */
+  var sp = (EVENT.sponsors || []).filter(function(x){ return x && (x.name || x.logo); });
+  var sbox = document.getElementById('spons'), sl = document.getElementById('sList');
+  if (sbox && sl) {
+    sl.innerHTML = '';
+    sp.forEach(function(x){
+      if (x.logo) { var im = document.createElement('img'); im.src = x.logo; im.alt = x.name || 'Sponsor';
+        im.onerror = function(){ var t = document.createElement('span'); t.textContent = x.name || ''; im.replaceWith(t); }; sl.appendChild(im); }
+      else { var t = document.createElement('span'); t.textContent = x.name; sl.appendChild(t); }
+    });
+    sbox.style.display = sp.length ? '' : 'none';
+  }
+  /* The party's logo sits in the card, at the foot of the first step. */
+  /* The party's bar: their wordmark first, AfroCue beside it. */
+  var cl = document.getElementById('cobLogo');
+  if (cl) {
+    var lb = +(qs('bar') || EVENT.logo_bar || 1);
+    if (EVENT.logo_url) {
+      cl.onload = function(){
+        document.body.classList.add('cob-on');
+        document.body.classList.toggle('cob-2', lb === 2);
+        accentFrom(cl, 'logo');
+        var cf = document.getElementById('cFootLogo');
+        if (cf && cf.getAttribute('src') !== EVENT.logo_url) { cf.src = EVENT.logo_url; cf.alt = EVENT.party_name || ''; }
+      };
+      cl.onerror = function(){ document.body.classList.remove('cob-on', 'cob-2'); };
+      cl.alt = EVENT.party_name || '';
+      if (cl.getAttribute('src') !== EVENT.logo_url) cl.src = EVENT.logo_url; else if (cl.complete && cl.naturalWidth) cl.onload();
+    } else document.body.classList.remove('cob-on', 'cob-2');
+  }
+  var logo = document.getElementById('evLogo'), box0 = document.getElementById('cardLogo');
+  if (logo && box0) {
+    if (EVENT.logo_url) {
+      logo.onerror = function(){ box0.classList.remove('show'); };
+      logo.onload = function(){ box0.classList.add('show'); };
+      if (logo.getAttribute('src') !== EVENT.logo_url) logo.src = EVENT.logo_url;
+    } else { box0.classList.remove('show'); }
+  }
+
+  /* The hero line stays the same. Where the party is by the clock lives on the draw ticket:
+     a countdown to the draw (1AM the morning after), and before the party opens, the time
+     entries start counting from. */
+  set('heroSub','innerHTML', over ? 'A few taps to get your postcard.' : 'A few taps to get your postcard and enter the draw.');
+  var nW = n + (n === 1 ? ' winner' : ' winners'), cd = document.getElementById('wCd');
+  if (cd) cd.classList.remove('names');
+  if (st === 'live') {
+    set('wKick','textContent', 'Enter the draw');
+    set('wCdL','textContent', 'Draw in');
+    set('wNote','textContent', (ps.length > 1 || EVENT.prizes_hidden) ? 'Free to enter' : nW + '. Free to enter');
+    set('fineNote','textContent', 'We email you now, and again when the draw is done at ' + EVENT.draw_time + '. We keep your details and photo to run it.');
+  } else if (st === 'before') {
+    set('wKick','textContent', 'Enter the draw');
+    set('wCdL','textContent', 'Draw in');
+    set('wNote','textContent', 'Entries count from ' + (EVENT.start_time || 'party time'));
+    set('fineNote','textContent', 'We email you now. We keep your details and photo to make your card.');
+  } else if (st === 'closing') {
+    set('wKick','textContent', 'Entries closed');
+    set('wCdL','textContent', 'Draw in');
+    set('wNote','textContent', (EVENT.prizes_hidden ? 'Draw' : nW) + ' at ' + EVENT.draw_time);
+    set('fineNote','textContent', 'We email you now. We keep your details and photo to make your card.');
+  } else {
+    set('wKick','textContent', 'The draw');
+    set('wCdL','textContent', ''); set('wCd','textContent', ''); set('wNote','textContent', '');
+    set('fineNote','textContent', 'We email you now. We keep your details and photo to make your card.');
+  }
+  tickCountdown();
+  set('partnerLine','textContent', (EVENT.partners || []).join('  ·  '));
+  document.body.classList.toggle('testing', !!EVENT.test_mode);
+  buildDjs(); buildDraw(); paint();
+}
+
+/* Counts down to the draw, which is the morning after the party
+   (1AM on the 28th for a party on the 27th). The sheet sends the
+   exact moment as draw_ms; without it, it is worked out here. */
+function drawMs(){
+  if (EVENT.draw_ms) return EVENT.draw_ms;
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(EVENT.edition_date || ''));
+  var t = /^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)$/i.exec(String(EVENT.draw_time || '').trim());
+  if (!m || !t) return 0;
+  var h = (+t[1]) % 12 + (/pm/i.test(t[3]) ? 12 : 0);
+  /* Lagos is UTC+1. A draw before noon belongs to the next morning. */
+  return Date.UTC(+m[1], +m[2] - 1, +m[3] + (h < 12 ? 1 : 0), h - 1, +(t[2] || 0));
+}
+function tickCountdown(){
+  var st = EVENT.state || 'live';
+  if (st !== 'before' && st !== 'live' && st !== 'closing') return;
+  var at = drawMs();
+  if (!at) { set('wCd','textContent', EVENT.draw_time || ''); set('wCdL','textContent', 'Drawn at'); return; }
+  var ms = at - Date.now();
+  if (EVENT.start_ms && st === 'before' && EVENT.start_ms <= Date.now()) { EVENT.start_ms = 0; loadConfig(); }
+  if (ms <= 0) { set('wCd','textContent', '00:00:00'); if (!EVENT._asked) { EVENT._asked = true; loadConfig(); } return; }
+  var t = Math.floor(ms / 1000), d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600),
+      mi = Math.floor(t % 3600 / 60), sec = t % 60, p = function(x){ return (x < 10 ? '0' : '') + x; };
+  set('wCd','textContent', (d ? d + 'd ' : '') + p(h) + ':' + p(mi) + ':' + p(sec));
+  var cdEl = document.getElementById('wCd'); if (cdEl) cdEl.classList.toggle('dd', d > 0);
+}
+
+/* ── steps ─────────────────────────────────────────────────── */
+
+function go(n){
+  document.querySelectorAll('.step').forEach(function(s){ s.classList.remove('active'); });
+  var el = document.getElementById('q' + n);
+  if (el) el.classList.add('active');
+  current = n;
+  if (n === 2) buildDjs();
+  if (n === 6) buildDraw();
+  if (n === 6) { try { prewarm().then(paintPreview); } catch(e){} }
+  paint();
+  document.body.classList.toggle('shot', n === 3);
+  document.body.classList.toggle('later', n >= 2 || document.body.classList.contains('started'));
+  document.body.classList.toggle('done', n === 5);
+  if (n !== 3) stopCamera();      /* camera is opt-in; see openCamera */
+  if (n >= 2 && n < 5) { try { prewarm(); } catch(e){} }
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+function paint(){
+  var fl = flow(), i = fl.indexOf(current), at = i > -1 ? i + 1 : fl.length;
+  var f = document.getElementById('pfill');
+  if (f) f.style.width = Math.round((at / fl.length) * 100) + '%';
+  set('plbl','textContent', at + ' / ' + fl.length);
+}
+
+/* ── 1. how they got in ────────────────────────────────────── */
+function pickIn(v){ vals.entry_route = v; go(nextStep(1)); }
+
+/* ── the stamp ─────────────────────────────────────────────────
+   Nobody is asked a time. The night, from when it opens to when it ends, is
+   cut into ten equal parts, and the part they did their VybeChek in is their
+   stamp. It is not shown until the finished postcard, and no time is printed
+   on it. Change the ten names here, first to last. */
+var BADGES = ['OPENER','EARLYGANZA','WARMER UP','PUNCTUALITY PREFECT','PRIME TIMER','PEAK VULTURE','DRAW DODGER','ENCORE CHASER','NIGHT SHIFT','LIGHTS ON'];
+function badgeList(){
+  var b = EVENT.badges;
+  if (typeof b === 'string') b = b.split(',');
+  b = (b || []).map(function(x){ return String(x || '').trim().toUpperCase(); }).filter(String);
+  return b.length === 10 ? b : BADGES;
+}
+function nightSpan(){
+  var d = drawMs(), s = +EVENT.start_ms || (d ? d - 6 * 3600000 : 0), e = +EVENT.end_ms || (d ? d + 4 * 3600000 : 0);
+  return (s && e > s) ? [s, e] : null;
+}
+function badgeAt(ms){
+  var sp = nightSpan(), list = badgeList(); if (!sp) return { i: 0, name: list[0] };
+  var i = Math.floor((ms - sp[0]) / (sp[1] - sp[0]) * 10); i = Math.max(0, Math.min(9, i));
+  return { i: i, name: list[i] };
+}
+
+/* ── 2. the DJs ────────────────────────────────────────────────
+   Tonight's lineup, from the djs row in the sheet. As many as they like. */
+var djSel = [], djSig = null;
+function djList(){ return (EVENT.djs || []).map(function(x){ return String(x || '').trim(); }).filter(String).slice(0, 12); }
+function buildDjs(){
+  var list = djList(), sig = list.join('|');
+  if (sig === djSig) return;
+  djSig = sig; djSel = [];
+  var g = document.getElementById('djGrid'); if (!g) return;
+  g.innerHTML = '';
+  list.forEach(function(name){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'dj'; b.setAttribute('data-n', name);
+    b.appendChild(document.createElement('i'));
+    var lab = document.createElement('span'); lab.textContent = name; b.appendChild(lab);
+    b.onclick = function(){
+      var k = djSel.indexOf(name);
+      if (k > -1) djSel.splice(k, 1); else djSel.push(name);
+      paintDjs();
+    };
+    g.appendChild(b);
+  });
+  paintDjs();
+}
+function paintDjs(){
+  Array.prototype.forEach.call(document.querySelectorAll('#djGrid .dj'), function(b){ b.classList.toggle('on', djSel.indexOf(b.getAttribute('data-n')) > -1); });
+  var nx = document.getElementById('djNextBtn'); if (nx) nx.disabled = !djSel.length;
+}
+function djNext(){ vals.dj_picks = djSel.join(', '); go(nextStep(2)); }
+function djSkip(){ djSel = []; paintDjs(); vals.dj_picks = ''; go(nextStep(2)); }
+
+/* ── 6. the draw ───────────────────────────────────────────────
+   The prizes, and a box that is already ticked. */
+function prizeLines(){
+  return (EVENT.prizes || []).filter(function(p){ return p && p.name; }).map(function(p){
+    return (+p.count === 1) ? '1 ' + (p.unit || singular(p.name)) : p.count + ' ' + p.name;
+  });
+}
+function buildDraw(){
+  var ul = document.getElementById('drawList'); if (!ul) return;
+  var st = EVENT.state || 'live', open = drawOpen(), done = (st === 'drawn' || st === 'over') && !open;
+  var at = EVENT.draw_time || 'the end of the night';
+  var lines = prizeLines(); if (!lines.length && EVENT.reward_line) lines = [EVENT.reward_line];
+  if (EVENT.prizes_hidden) lines = [];
+  if (done) {
+    /* After the draw: say it happened, show who won, and carry on to the postcard. */
+    lines = (EVENT.winners || []).map(function(w){
+      if (typeof w === 'string') return w;
+      return [(w && (w.name || w.first_name)) || '', (w && w.prize) || ''].filter(String).join(', ');
+    }).filter(String);
+    set('drawK','textContent', 'The draw');
+    set('drawQ','textContent', 'The draw was held at ' + at);
+    set('drawHint','textContent', (lines.length ? 'These are the winners. ' : '') + 'You can still get your postcard.');
+  } else if (st === 'closing' && !open) {
+    lines = [];
+    set('drawK','textContent', 'Tonight\u2019s draw');
+    set('drawQ','textContent', 'Entries have closed');
+    set('drawHint','textContent', 'The draw is at ' + at + '. You can still get your postcard.');
+  } else if (st === 'before' && !open) {
+    set('drawK','textContent', 'The draw');
+    set('drawQ','textContent', 'A pool of prizes on the night');
+    set('drawHint','textContent', 'Entries count from ' + (EVENT.start_label || EVENT.start_time || 'party time') + '. You can get a postcard now.');
+  } else {
+    set('drawK','textContent', 'Tonight\u2019s draw');
+    set('drawQ','textContent', 'A pool of prizes tonight');
+    set('drawHint','textContent', 'At ' + at + ' the winners are emailed automatically and everybody sees the result. It is a transparent process.');
+  }
+  var tix = document.getElementById('drawTix'), box = document.getElementById('drawOpt');
+  if (tix) { tix.style.display = open ? '' : 'none'; if (box) box.disabled = !open; }
+  drawTick();
+  ul.style.display = lines.length ? '' : 'none';
+  ul.innerHTML = '';
+  lines.forEach(function(t){ var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+}
+/* The postcard under the draw box, drawn again as they type their name. */
+var pvT = null;
+function paintPreview(){
+  var cv = document.getElementById('pvCanvas'); if (!cv || !assetsP) return;
+  assetsP.then(function(a){
+    try { if (a[1]) accentFrom(a[1], 'flyer'); } catch(e){}
+    try { draw(cv.getContext('2d'), cv, null, a[0], a[1], a[3], styleNow, true, a[2]); } catch(e){ console.warn('[vybechek] preview:', e); }
+  }).catch(function(){});
+}
+function typedName(){
+  vals.first_name = document.getElementById('fname').value.trim();
+  var eb = document.getElementById('errBox'); if (eb) eb.classList.remove('show');
+  clearTimeout(pvT); pvT = setTimeout(paintPreview, 120);
+}
+function detailsOk(){
+  var fname = document.getElementById('fname').value.trim();
+  var email = document.getElementById('email').value.trim();
+  var err   = document.getElementById('errBox');
+  err.classList.remove('show');
+  if (!fname) { err.textContent = 'We need a name. It goes on your postcard.'; err.classList.add('show'); return false; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    err.textContent = 'That email does not look right. We send the result to everyone, so we need it.';
+    err.classList.add('show'); return false;
+  }
+  return true;
+}
+function detailsNext(){
+  if (!detailsOk()) return;
+  vals.first_name = document.getElementById('fname').value.trim();
+  vals.phone = document.getElementById('phone').value.trim();
+  go(nextStep(6));
+}
+function useLabel(){ return (shots.length > 1 ? 'Use these ' + shots.length : 'Use this') + ' \u2192'; }
+function drawTick(){
+  var tix = document.getElementById('drawTix'), box = document.getElementById('drawOpt');
+  if (tix && box) tix.classList.toggle('off', !box.checked);
+}
+function wantsDraw(){ var c = document.getElementById('drawOpt'); return drawOpen() && (!c || c.checked); }
+
+function pick(key, value, next){
+  vals[key] = value;
+  go(next);
+}
+
+/* ── 3. the photo ──────────────────────────────────────────── */
+
+/* A live preview needs camera permission, so it is opt-in rather
+   than fired on arrival: a prompt that appears before anyone asked
+   for it mostly gets denied, and a denial is sticky. If getUserMedia
+   is unavailable or refused we fall back to the capture input, which
+   opens the phone's own camera app and needs no permission here. */
+function openCamera(){
+  var err = document.getElementById('shotErr');
+  err.classList.remove('show');
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    document.getElementById('shotCam').click();
+    return;
+  }
+  /* Ask for a sharp 4:3 frame. Phones that cannot give it fall back to what they have. */
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1440 } }, audio: false })
+    .then(function(s){
+      stream = s;
+      var v = document.getElementById('vid');
+      v.srcObject = s;
+      v.play().catch(function(){});
+      document.getElementById('live').classList.add('show');
+      document.getElementById('shootRow').style.display = 'none';
+    })
+    .catch(function(e){
+      console.warn('[vybechek] camera denied or unavailable:', e.name);
+      document.getElementById('shotCam').click();
+    });
+}
+
+function stopCamera(){
+  if (stream) { stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; }
+  var l = document.getElementById('live');
+  if (l) l.classList.remove('show');
+}
+
+function snap(){
+  var v = document.getElementById('vid');
+  if (!v || !v.videoWidth) return;
+  /* Keep exactly what the viewfinder showed: the middle of the frame, 3:4 upright,
+     which is the shape of the photo on the card. Nothing is blown up or cut later. */
+  var vw = v.videoWidth, vh = v.videoHeight, cw = vw, ch = vh;
+  if (vw / vh > 3 / 4) cw = Math.round(vh * 3 / 4); else ch = Math.round(vw * 4 / 3);
+  var c = document.createElement('canvas');
+  c.width = cw; c.height = ch;
+  c.getContext('2d').drawImage(v, Math.round((vw - cw) / 2), Math.round((vh - ch) / 2), cw, ch, 0, 0, cw, ch);
+  c.toBlob(function(b){
+    if (!b) return;
+    addShot(new File([b], 'vybechek.jpg', { type: 'image/jpeg' }));
+    stopCamera();
+    showShots();
+  }, 'image/jpeg', 0.92);
+}
+
+function addShot(f){
+  if (shots.length >= MAXSHOTS) return;
+  shots.push({ file: f, url: URL.createObjectURL(f) });
+  cur = shots.length - 1;
+}
+
+function gotShot(input){
+  var list = input.files ? Array.prototype.slice.call(input.files) : [];
+  if (!list.length) return;
+  list.slice(0, MAXSHOTS - shots.length).forEach(addShot);
+  try { input.value = ''; } catch(e){}
+  stopCamera();
+  showShots();
+}
+
+function showShots(){
+  var n = shots.length;
+  if (!n) { retake(); return; }
+  if (cur >= n) cur = n - 1;
+  document.getElementById('shotImg').src = shots[cur].url;
+  document.getElementById('shotPrev').classList.add('show');
+  document.getElementById('shootRow').style.display = 'none';
+  document.getElementById('shotNext').style.display = 'block';
+  document.getElementById('shotNext').innerHTML = (n > 1 ? 'Use these ' + n : 'Use this') + ' &rarr;';
+  document.getElementById('addMore').style.display = n < MAXSHOTS ? 'block' : 'none';
+  var t = document.getElementById('thumbs');
+  t.innerHTML = '';
+  if (n > 1) {
+    shots.forEach(function(sh, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'thumb' + (i === cur ? ' on' : '');
+      b.innerHTML = '<img alt="" src="' + sh.url + '">' + (i === 0 ? '<i>Main</i>' : '');
+      b.onclick = function(){ cur = i; showShots(); };
+      t.appendChild(b);
+    });
+    t.classList.add('show');
+  } else { t.classList.remove('show'); }
+}
+
+function addMore(){
+  document.getElementById('addMore').style.display = 'none';
+  document.getElementById('shotNext').style.display = 'none';
+  document.getElementById('shootRow').style.display = 'block';
+}
+
+function removeShot(){
+  if (!shots.length) return;
+  try { URL.revokeObjectURL(shots[cur].url); } catch(e){}
+  shots.splice(cur, 1);
+  showShots();
+}
+
+function retake(){
+  ['shotCam','shotLib'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) { try { el.value = ''; } catch(e){} }
+  });
+  document.getElementById('shotPrev').classList.remove('show');
+  document.getElementById('thumbs').classList.remove('show');
+  document.getElementById('shootRow').style.display = 'block';
+  document.getElementById('shotNext').style.display = 'none';
+  document.getElementById('addMore').style.display = 'none';
+}
+
+/* ── 4. details ────────────────────────────────────────────── */
+
+function stripAt(i){ i.value = i.value.replace(/^@+/, '').replace(/\s/g, ''); }
+
+function submitAll(){
+  var fname = document.getElementById('fname').value.trim();
+  var email = document.getElementById('email').value.trim();
+  var ig    = document.getElementById('ig').value.trim().replace(/^@+/, '');
+  var err   = document.getElementById('shotErr');
+  var btn   = document.getElementById('shotNext');
+  if (!detailsOk()) { go(6); return; }
+  err.classList.remove('show');
+  vals.badge = badgeAt(Date.now() + SKEW).name;
+  vals.answers = ['Got in: ' + (vals.entry_route || ''), 'Badge: ' + vals.badge].join(' | ');
+  vals.vybe_score = '';
+
+  vals.party_id   = EVENT.party_id;
+  vals.first_name = fname;
+  vals.email      = email;
+  vals.instagram  = ig ? '@' + ig : '';
+  vals.phone      = document.getElementById('phone').value.trim();
+  vals.website    = document.getElementById('hpWeb').value;   /* bots only */
+  vals.source     = 'vybechek';
+  vals.draw_optin = wantsDraw() ? 'yes' : (drawOpen() ? 'no' : '');
+
+  btn.disabled = true;
+  btn.textContent = 'Entering…';
+  resetCards(); cardsP = makeCards(); cardsP.catch(function(){});
+
+  sendEntry(vals).then(function(res){
+    if (res && res.ok) {
+      try { localStorage.removeItem('vybechek_pending'); } catch(e){}
+      entryId = res.entry_id || null;
+      /* The lead: their email is in. Not counted twice for someone already entered. */
+      if (!res.duplicate) { try { (window.dataLayer = window.dataLayer || []).push({event:'vybechek_lead', party_id: EVENT.party_id}); } catch(e){} }
+      finish(res.duplicate, vals.draw_optin === 'no' ? 'out' : res.state);
+    } else {
+      btn.disabled = false;
+      btn.textContent = useLabel();
+      err.textContent = (res && res.error) ? res.error : 'That did not go through. Tap again.';
+      err.classList.add('show');
+    }
+  }).catch(function(e){
+    console.error('[vybechek] submit failed:', e);
+    try { localStorage.setItem('vybechek_pending', JSON.stringify(vals)); } catch(e2){}
+    btn.disabled = false;
+    btn.textContent = 'Try again →';
+    err.textContent = 'That did not go through. Check your connection and tap again. Your answers are saved on this phone.';
+    err.classList.add('show');
+  });
+}
+
+/* text/plain is a "simple" request, so the browser sends it without a
+   preflight, and the reply stays readable. That is what lets the page
+   know the row really landed, which the old no-cors post could not.
+   The server keeps one entry per email per edition, so sending twice
+   after a dropped connection is safe. */
+function sendEntry(payload){
+  if (!GAS_URL) return Promise.reject(new Error('no script url'));
+  return fetch(GAS_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  }).then(function(r){ return r.json(); });
+}
+
+var entryId = null;
+
+/* Anything that failed to send on the last visit goes now, quietly. */
+function retryPending(){
+  var raw = null;
+  try { raw = localStorage.getItem('vybechek_pending'); } catch(e){}
+  if (!raw || !GAS_URL) return;
+  var p; try { p = JSON.parse(raw); } catch(e){ return; }
+  sendEntry(p).then(function(res){
+    if (res && (res.ok || /closed|unknown/i.test(res.error || ''))) {
+      try { localStorage.removeItem('vybechek_pending'); } catch(e){}
+    }
+  }).catch(function(){});
+}
+
+/* The photo goes second and on its own. The card is already on screen,
+   so a slow club connection never holds anyone up, and a failure here
+   costs nothing. Shrunk first: a phone photo is 4 to 8 MB, the card
+   and the draw need about 200 KB. */
+function uploadPhoto(){
+  if (!shots.length || !entryId || !GAS_URL) return;
+  var url = URL.createObjectURL(shots[0].file), img = new Image();
+  img.onload = function(){
+    try {
+      var long = 1080, k = Math.min(1, long / Math.max(img.width, img.height));
+      var c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      var data = c.toDataURL('image/jpeg', 0.8);
+      URL.revokeObjectURL(url);
+      sendEntry({ source: 'vybechek_photo', party_id: EVENT.party_id, entry_id: entryId, image: data })
+        .catch(function(){});
+    } catch(e){ console.warn('[vybechek] photo skipped:', e.message); }
+  };
+  img.onerror = function(){ URL.revokeObjectURL(url); };
+  img.src = url;
+}
+
+/* The finished card goes up on its own once it is drawn. The server
+   keeps it in Drive and sends the welcome email with it. */
+function uploadCards(){
+  if (!entryId || !GAS_URL || !cards.length) return;
+  var total = cards.length, i = 0;
+  (function next(){
+    if (i >= total) return;
+    var idx = i++, fr = new FileReader();
+    fr.onload = function(){
+      sendEntry({ source: 'vybechek_photo', kind: 'card', party_id: EVENT.party_id, entry_id: entryId,
+                  image: fr.result, idx: idx, total: total })
+        .then(next, next);
+    };
+    fr.onerror = next;
+    fr.readAsDataURL(cards[idx]);
+  })();
+}
+
+/* ── 5. done ───────────────────────────────────────────────── */
+
+var coachArgs = null;
+function showCard(){
+  go(5); current = 5; paint();
+  /* The pointer on the card starts now, when they can see it. */
+  if (coachArgs) { try { startCoach(coachArgs[0]); } catch(e){} coachArgs = null; }
+}
+function finish(already, state){
+  /* First the word that they are in. The postcard is drawn and saved behind it. */
+  go(8);
+
+  var inDraw = !state || state === 'live';
+  set('doneH','textContent', inDraw ? (already ? 'You are already in, ' : 'You are in, ') + vals.first_name + '.' : 'Thanks, ' + vals.first_name + '.');
+  /* What happens next, said plainly under the heading. */
+  var dt = EVENT.draw_time || 'the draw time';
+  set('doneS','textContent',
+    inDraw ? 'You have been entered into the draw. Check your phone by ' + dt + ' to see if you won. We email everyone the result.'
+    : state === 'early' || state === 'before' ? 'It is not party night yet, so this one is not in the draw. Do it again on the night.'
+    : state === 'out' ? 'You are not in tonight\u2019s draw. Your postcard is still yours.'
+    : state === 'drawn' || state === 'over' ? 'The draw has been held. Your postcard is still yours.'
+    : 'Entries had closed, so this one is not in the draw. Your postcard is still yours.');
+  set('inH','textContent', document.getElementById('doneH').textContent);
+  set('inS','textContent', document.getElementById('doneS').textContent);
+  set('inK','textContent', inDraw ? 'Tonight\u2019s draw' : 'VybeChek');
+  set('inFoot','textContent', [EVENT.party_name || '', cardDate()].filter(String).join(' \u00b7 '));
+  var strip = document.getElementById('inStrip');
+  if (strip) {
+    var rl = EVENT.reward_line || '5 cocktails';
+    strip.innerHTML = inDraw
+      ? (EVENT.prizes_hidden ? 'Winners are' : '<b>' + rl + '</b>,') + ' pulled at random at <b>' + EVENT.draw_time + '</b>. Everyone gets the result by email, win or lose.'
+      : state === 'early'  || state === 'before'
+        ? 'It is not a party night yet. <b>' + EVENT.party_name + '</b> goes live ' + (EVENT.start_label || 'on the night') + '. Do it again then to be in the draw.'
+      : state === 'out'  ? 'You are not in tonight\u2019s draw. Your card is still yours.'
+      : state === 'over' ? 'This one has ended. Your card is still yours.'
+      : 'Entries had closed, so this one was not in the draw. Your card is still yours. Do it earlier next time.';
+  }
+  buildCard();
+  uploadPhoto();
+}
+
+/* ══════════════════════════════════════════════════════════════
+   THE CARD
+   Their photo full bleed, one floating panel over it carrying the
+   flyer, their name, the lineup and the sponsors.
+   ══════════════════════════════════════════════════════════════ */
+
+var M = 40, CW = 1080, CH = 1920, YEL = '#dedc00';
+
+function loadImg(src){
+  return new Promise(function(res){
+    if (!src) { res(null); return; }
+    var i = new Image();
+    /* Never let a third-party image taint the canvas: without CORS
+       headers it fails here instead of breaking the export. */
+    if (/^https?:\/\//i.test(src) && src.indexOf(location.origin) !== 0) i.crossOrigin = 'anonymous';
+    var done = false, tm = setTimeout(function(){ if (!done) { done = true; console.warn('[vybechek] image timed out:', src); res(null); } }, 5000);
+    i.onload = function(){ if (!done) { done = true; clearTimeout(tm); res(i); } };
+    i.onerror = function(){ if (!done) { done = true; clearTimeout(tm); console.warn('[vybechek] image failed:', src); res(null); } };
+    i.src = src;
+  });
+}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+function cover(g,i,x,y,w,h){var s=Math.max(w/i.width,h/i.height),dw=i.width*s,dh=i.height*s;g.drawImage(i,x+(w-dw)/2,y+(h-dh)/2,dw,dh);}
+function sp(s){ return String(s).split('').join(' '); }
+function rule(g,x1,x2,y){g.strokeStyle='rgba(255,255,255,0.14)';g.lineWidth=2;g.beginPath();g.moveTo(x1,y);g.lineTo(x2,y);g.stroke();}
+
+/* The shared pieces (texture, flyer, logos, fonts) start loading as soon
+   as the details step opens, so they are ready by the time someone taps
+   Enter. The drawing itself starts on that tap, alongside the entry
+   request, instead of waiting for the server to answer. */
+var assetsP = null, cardsP = null;
+
+function prewarm(){
+  if (assetsP) return assetsP;
+  var fonts = (document.fonts && document.fonts.load)
+    ? Promise.race([
+        Promise.all([document.fonts.load('900 100px "Aesthet Nova"'), document.fonts.load('700 30px Figtree')]).catch(function(){}),
+        new Promise(function(r){ setTimeout(r, 3000); })
+      ])
+    : Promise.resolve();
+  assetsP = Promise.all([
+    loadImg('/texture.jpg'), loadImg(EVENT.flyer_url), loadImg(EVENT.logo_url), loadImg('/logo_afrocue.png'), fonts
+  ]);
+  return assetsP;
+}
+
+/* Four card styles. One is drawn for every photo up front; the others
+   are drawn when their preview is needed or tapped, and kept. */
+var STYLES = [['dark','Black'],['ticket','Ticket'],['print','Print'],['yellow','Yellow']];
+var styleNow = 'dark', cardSets = {}, photosP = null, drawQ = Promise.resolve();
+
+function resetCards(){ cardSets = {}; photosP = null; drawQ = Promise.resolve(); }
+
+function loadPhotos(){
+  if (!photosP) photosP = Promise.all((shots.length ? shots.map(function(sh){ return sh.url; }) : [null]).map(loadImg));
+  return photosP;
+}
+
+/* One card: this style, this photo. Draws share one canvas, so they queue. */
+function cardFor(style, i){
+  var set0 = cardSets;
+  var job = drawQ.catch(function(){}).then(function(){ return Promise.all([prewarm(), loadPhotos()]); }).then(function(r){
+    var have = set0[style] && set0[style][i];
+    if (have) return have;
+    var cv = document.getElementById('cardCanvas'), g = cv.getContext('2d');
+    return draw(g, cv, r[1][i], r[0][0], r[0][1], r[0][3], style, false, r[0][2]).then(function(b){
+      (set0[style] = set0[style] || [])[i] = b; return b;
+    });
+  });
+  drawQ = job;
+  return job;
+}
+
+function makeCards(style){
+  style = style || styleNow;
+  return loadPhotos().then(function(ph){
+    var out = [], p = Promise.resolve();
+    ph.forEach(function(_, i){
+      p = p.then(function(){ return cardFor(style, i); }).then(function(b){ out.push(b); });
+    });
+    return p.then(function(){ return out; });
+  });
+}
+
+/* Badge on the card: yes or no. The cards are drawn again either way, in the style
+   they have picked. */
+var badgeOn = true;
+function setBadge(on){
+  on = !!on; if (on === badgeOn) return;
+  badgeOn = on;
+  var y = document.getElementById('badgeYes'), n = document.getElementById('badgeNo');
+  if (y) y.classList.toggle('on', on); if (n) n.classList.toggle('on', !on);
+  hideCoach(); resetCards();
+  try { (window.dataLayer = window.dataLayer || []).push({event:'vybechek_badge', badge_on: on ? 'yes' : 'no', party_id: EVENT.party_id}); } catch(e){}
+  var style = styleNow;
+  makeCards(style).then(function(out){
+    if (styleNow !== style || badgeOn !== on) return;
+    cards = out; cardBlob = out[0];
+    showCards(true); buildPicker();
+  }).catch(function(e){ console.warn('[vybechek] badge redraw failed:', e); });
+}
+function buildPicker(){
+  var row = document.getElementById('pickRow'); if (!row) return;
+  row.innerHTML = '';
+  STYLES.forEach(function(st){
+    var b = document.createElement('button'); b.type = 'button';
+    b.className = 'pk' + (st[0] === styleNow ? ' on' : ''); b.setAttribute('data-s', st[0]);
+    var t = document.createElement('i'); b.appendChild(t); b.setAttribute('aria-label', st[1] + ' card');
+    b.onclick = function(){ pickStyle(st[0]); };
+    row.appendChild(b);
+    cardFor(st[0], 0).then(function(bl){ t.style.backgroundImage = 'url("' + URL.createObjectURL(bl) + '")'; }).catch(function(){});
+  });
+  row.style.display = 'flex';
+}
+
+function pickStyle(style){
+  if (style === styleNow) return;
+  styleNow = style;
+  Array.prototype.forEach.call(document.querySelectorAll('.pk'), function(b){ b.classList.toggle('on', b.getAttribute('data-s') === style); });
+  hideCoach();
+  try { (window.dataLayer = window.dataLayer || []).push({event:'vybechek_style', card_style: style, party_id: EVENT.party_id}); } catch(e){}
+  makeCards(style).then(function(out){
+    if (styleNow !== style) return;
+    cards = out; cardBlob = out[0];
+    showCards(true);
+  }).catch(function(e){ console.warn('[vybechek] style failed:', e); });
+}
+
+function buildCard(){
+  setCardState('busy');
+  if (!cardsP) cardsP = makeCards();
+  cardsP.then(function(out){
+    cards = out; cardBlob = out[0];
+    showCards();
+    uploadCards();
+    buildPicker();
+    var br = document.getElementById('badgeRow'); if (br) br.classList.toggle('show', !!vals.badge);
+    set('badgeAsk','textContent', 'Add your ' + (vals.badge || '') + ' badge to your card');
+  }).catch(function(e){
+    console.error('[vybechek] card failed:', e);
+    cardsP = null;
+    setCardState('fail', e && e.message ? e.message : String(e));
+  });
+}
+
+function setCardState(st, msg){
+  var n = document.getElementById('cardStat'), b = document.getElementById('retryBtn');
+  if (!n) return;
+  if (st === 'busy') { document.getElementById('cardWrap').classList.remove('show'); n.style.display = 'block'; n.textContent = 'Making your card...'; b.style.display = 'none'; }
+  if (st === 'fail') { n.style.display = 'block'; n.textContent = 'Your card did not build on this phone. ' + (msg || ''); b.style.display = 'block'; }
+  if (st === 'ok') { n.style.display = 'none'; b.style.display = 'none'; }
+}
+
+function showCards(quiet){
+  var box = document.getElementById('slides'), dots = document.getElementById('dots');
+  box.innerHTML = ''; dots.innerHTML = '';
+  cards.forEach(function(b, i){
+    var d = document.createElement('div'); d.className = 'slide';
+    var im = document.createElement('img'); im.alt = 'Your card ' + (i + 1); im.src = URL.createObjectURL(b);
+    d.appendChild(im); box.appendChild(d);
+    var dt = document.createElement('i'); if (i === 0) dt.className = 'on'; dots.appendChild(dt);
+  });
+  dots.style.display = cards.length > 1 ? 'flex' : 'none';
+  box.onscroll = function(){
+    var k = Math.round(box.scrollLeft / Math.max(box.clientWidth, 1));
+    Array.prototype.forEach.call(dots.children, function(d, i){ d.className = i === k ? 'on' : ''; });
+  };
+  document.getElementById('cardWrap').classList.add('show');
+  setCardState('ok');
+  var file = new File([cards[0]], 'vybechek.jpg', { type: 'image/jpeg' });
+  var canShare = false;
+  try { canShare = !!(navigator.canShare && navigator.share && navigator.canShare({ files: [file] })); } catch(e){}
+  var bar = document.getElementById('shareBar'); if (bar) bar.style.display = 'flex';
+  var ask = document.getElementById('sbAsk');
+  if (ask) {
+    ask.textContent = 'Post it and tag';
+    var tg = document.createElement('b'); tg.textContent = shareTags('instagram').join(' '); ask.appendChild(tg);
+  }
+  set('cardNote','textContent', '');
+  if (!quiet) { if (current === 5) startCoach(canShare); else coachArgs = [canShare]; }
+}
+
+/* Text with letter spacing, and its width */
+function csp(g,t,x,y,ls){ t = String(t); for (var k=0;k<t.length;k++){ g.fillText(t[k],x,y); x += g.measureText(t[k]).width + ls; } }
+function cspw(g,t,ls){ t = String(t); var w=0; for (var k=0;k<t.length;k++) w += g.measureText(t[k]).width + ls; return w - ls; }
+function cardDate(){
+  var d = shortDate(EVENT.edition_date);
+  var m = /^([A-Za-z]+) (\d{1,2}) ([A-Za-z]+)$/.exec(d);
+  return m ? m[1].slice(0,3) + ' ' + m[2] + ' ' + m[3].slice(0,3) : d;
+}
+
+/* A photo close to the window's shape fills it. Any other shape (a tall 9:16 shot, a
+   wide one) is shown whole over a soft blurred copy of itself, so nothing is cut off
+   or blown up. */
+function fitPhoto(g, im, x, y, w, h){
+  var ar = im.width / im.height, win = w / h;
+  if (Math.abs(ar / win - 1) < 0.07) { cover(g, im, x, y, w, h); return; }
+  var t = document.createElement('canvas'); t.width = 40; t.height = Math.max(2, Math.round(40 * h / w));
+  cover(t.getContext('2d'), im, 0, 0, t.width, t.height);
+  g.save();
+  g.imageSmoothingEnabled = true; try { g.imageSmoothingQuality = 'high'; } catch(e){}
+  g.drawImage(t, 2, 2, t.width - 4, t.height - 4, x, y, w, h);
+  g.fillStyle = 'rgba(0,0,0,.4)'; g.fillRect(x, y, w, h);
+  g.restore();
+  var k = Math.min(w / im.width, h / im.height), dw = im.width * k, dh = im.height * k;
+  g.drawImage(im, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+}
+
+function party0(){ return EVENT.party_name || ''; }
+function draw(g, cv, photo, tex, flyer, acue, style, quiet, logo){
+  /* Story size, 9:16 (1080 x 1920). The photo runs edge to edge. Everything written
+     sits on ONE floating see-through panel near the bottom, with the party's flyer
+     standing on it, whole, in its own shape.
+     Three cuts have to keep the whole panel: Instagram's feed shows the middle 4:5
+     (y 285 to 1635), X shows the middle 3:4 (y 240 to 1680), and a story's reply bar
+     covers the last strip. So the panel ends at y 1600, 35 above the tightest cut,
+     and the flyer and the stamp stay well under the top of it. */
+  var SANS = 'Figtree, Helvetica, Arial, sans-serif', DISP = '"Aesthet Nova", Georgia, serif';
+  var T = style === 'dark'   ? {tint:'rgba(13,13,12,.62)',   edge:'rgba(255,255,255,.22)', nm:YEL,       tx:'#f1ece1', lo:'rgba(241,236,225,.72)', lb:'#f1ece1', dash:'rgba(241,236,225,.24)'}
+        : style === 'yellow' ? {tint:'rgba(222,220,0,.90)',  edge:'rgba(13,13,12,.18)',    nm:'#0d0d0c', tx:'#0d0d0c', lo:'#3a3a00',               lb:'#1f1f00', dash:'rgba(13,13,12,.26)'}
+        :                      {tint:'rgba(241,236,225,.88)',edge:'rgba(13,13,12,.14)',    nm:'#0d0d0c', tx:'#0d0d0c', lo:'#5f5c53',               lb:'#3d3b35', dash:'rgba(13,13,12,.24)'};
+  g.setTransform(1,0,0,1,0,0); g.globalAlpha = 1; g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetY = 0;
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.setLineDash([]);
+
+  /* The photo. "print" keeps a thin paper border round it; the others bleed. */
+  var px = style === 'print' ? 30 : 0, pw = CW - px*2, phh = CH - px*2;
+  g.fillStyle = style === 'print' ? '#f1ece1' : '#0d0d0c'; g.fillRect(0,0,CW,CH);
+  g.save(); g.beginPath(); g.rect(px, px, pw, phh); g.clip();
+  if (photo) {
+    /* A portrait photo fills the card. A wide one is shown whole over a soft copy of itself. */
+    if (photo.width / photo.height <= 0.9) cover(g, photo, px, px, pw, phh); else fitPhoto(g, photo, px, px, pw, phh);
+  } else { g.fillStyle = '#0f0f0f'; g.fillRect(px,px,pw,phh); if (tex) cover(g,tex,px,px,pw,phh); }
+  g.restore();
+
+  /* The panel */
+  var PX = 44, PW = CW - PX*2, PB = 1600, PHt = 372, PY = PB - PHt, PR = 40;
+  var L = PX + 44, R = PX + PW - 40;
+  /* Frost: the photo under the panel, softened, so words read on any picture. */
+  try {
+    var bw = 64, bh = Math.max(2, Math.round(bw * PHt / PW)), tcv = document.createElement('canvas');
+    tcv.width = bw; tcv.height = bh;
+    var tg = tcv.getContext('2d'); tg.drawImage(cv, PX, PY, PW, PHt, 0, 0, bw, bh);
+    g.save(); rr(g,PX,PY,PW,PHt,PR); g.clip();
+    g.imageSmoothingEnabled = true; try { g.imageSmoothingQuality = 'high'; } catch(e){}
+    g.drawImage(tcv, 1, 1, bw - 2, bh - 2, PX, PY, PW, PHt); g.restore();
+  } catch(e){}
+  g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 40; g.shadowOffsetY = 14; rr(g,PX,PY,PW,PHt,PR); g.fillStyle = T.tint; g.fill(); g.restore();
+  g.save(); rr(g,PX+1.5,PY+1.5,PW-3,PHt-3,PR-1); g.lineWidth = 3; g.strokeStyle = T.edge; g.stroke(); g.restore();
+
+  /* The party's flyer, standing on the panel. The box takes the flyer's OWN shape
+     (4:5, square, a tall story flyer) so the whole flyer shows and nothing is squeezed
+     or cut. Its bottom edge is fixed; a taller flyer grows upward over the photo. */
+  var fw = 300, far = (flyer && flyer.width && flyer.height) ? flyer.width / flyer.height : 0.8;
+  var fh = Math.round(fw / far);
+  if (fh > 470) { fh = 470; fw = Math.round(fh * far); }      /* very tall: keep the shape, narrow the box */
+  if (fh < 240) { fh = 240; fw = Math.min(360, Math.round(fh * far)); }   /* very wide: same, the other way */
+  var fx = R - fw, fy = (PB - 36) - fh, fr = 22;
+  var tw = (flyer ? fx - 30 : R) - L;
+  if (flyer) {
+    g.save(); g.shadowColor='rgba(0,0,0,.5)'; g.shadowBlur=30; g.shadowOffsetY=10; rr(g,fx,fy,fw,fh,fr); g.fillStyle='#0d0d0c'; g.fill(); g.restore();
+    g.save(); rr(g,fx,fy,fw,fh,fr); g.clip(); g.drawImage(flyer, fx, fy, fw, fh); g.restore();
+    g.save(); rr(g,fx,fy,fw,fh,fr); g.lineWidth=4; g.strokeStyle='rgba(241,236,225,.92)'; g.stroke(); g.restore();
+  }
+
+  /* Their stamp, pressed straight on the photo above the panel's left: the party,
+     the word for when they walked in, and the time. A soft shadow under every line
+     keeps it readable on any picture. */
+  var bd = (quiet || !badgeOn) ? '' : (vals.badge || '');
+  if (bd) {
+    g.save();
+    /* Two words go on two lines when one line would run wide. */
+    var fs = 62, lines = [bd]; g.font = '900 ' + fs + 'px ' + DISP;
+    if (bd.indexOf(' ') > -1 && g.measureText(bd).width > 400) {
+      var ws = bd.split(' '), cutAt = Math.ceil(ws.length / 2); lines = [ws.slice(0, cutAt).join(' '), ws.slice(cutAt).join(' ')]; fs = 50; g.font = '900 ' + fs + 'px ' + DISP;
+    }
+    var bw2 = Math.max.apply(null, lines.map(function(t){ return g.measureText(t).width; }));
+    var top = sp((party0() || 'VYBECHEK').toUpperCase());
+    var sw = Math.max(bw2 + 80, 300), shh = lines.length > 1 ? 196 : 150;
+    g.translate(L + sw / 2 + 8, PY - 44 - shh / 2); g.rotate(-0.1);
+    g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = 14; g.shadowOffsetY = 2;
+    g.strokeStyle = '#ffffff'; g.lineWidth = 6; rr(g, -sw/2, -shh/2, sw, shh, 20); g.stroke();
+    g.lineWidth = 2; rr(g, -sw/2 + 12, -shh/2 + 12, sw - 24, shh - 24, 11); g.stroke();
+    g.fillStyle = '#ffffff'; g.textAlign = 'center';
+    var tsz = 16; g.font = '800 16px ' + SANS; while (tsz > 11 && g.measureText(top).width > sw - 56) { tsz--; g.font = '800 ' + tsz + 'px ' + SANS; }
+    g.fillText(top, 0, -shh/2 + 46);
+    g.font = '900 ' + fs + 'px ' + DISP;
+    if (lines.length > 1) { g.fillText(lines[0], 0, 2); g.fillText(lines[1], 0, 2 + fs + 2); }
+    else g.fillText(bd, 0, 38);
+    g.restore(); g.textAlign = 'left';
+  }
+
+  var who = (vals.first_name || '').trim(), party = EVENT.party_name || '', date = cardDate();
+  var hs = (EVENT.organizer_handle ? EVENT.organizer_handle + ' · ' : '') + '@afro.cue';
+  /* Name big, "postcard" small beside it. A long name shrinks to fit. */
+  function nameLine(y){
+    var n = who ? who + '’s' : (quiet ? 'Your' : ''), big = 72, small = 38, gap = 14, w;
+    for (;;) {
+      g.font = '900 ' + big + 'px ' + DISP; w = n ? g.measureText(n).width + gap : 0;
+      g.font = '900 ' + small + 'px ' + DISP; w += g.measureText('postcard').width;
+      if (w <= tw || big <= 40) break;
+      big -= 4; small = Math.max(28, small - 1);
+    }
+    g.fillStyle = T.nm; var x = L;
+    if (n) { g.font = '900 ' + big + 'px ' + DISP; g.fillText(n, x, y); x += g.measureText(n).width + gap; }
+    g.font = '900 ' + small + 'px ' + DISP; g.fillText('postcard', x, y);
+  }
+  function fitText(t, weight, size, x, y, min){
+    g.font = weight + ' ' + size + 'px ' + SANS;
+    while (size > (min || 22) && g.measureText(t).width > tw) { size -= 1; g.font = weight + ' ' + size + 'px ' + SANS; }
+    g.fillText(t, x, y);
+  }
+
+  /* "Femi's postcard / from South Social". VybeChek is named only on the bottom line. */
+  nameLine(PY + 108);
+  g.fillStyle = T.tx; fitText('from ' + party + ' · ' + date, 700, 35, L, PY + 166);
+  g.fillStyle = T.lo; fitText(hs, 700, 27, L, PY + 216, 20);
+
+  /* A faint dashed rule, like the tear on a stub. "ticket" also gets the two notches. */
+  var dy = PY + 256;
+  g.save(); g.strokeStyle = T.dash; g.lineWidth = 3; g.setLineDash([10,12]);
+  g.beginPath(); g.moveTo(L, dy); g.lineTo(flyer ? fx - 30 : R, dy); g.stroke(); g.restore();
+  if (style === 'ticket') {
+    g.save(); g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(PX, dy, 22, 0, 7); g.fill(); g.restore();
+    /* the notch shows the photo through it */
+    g.save(); g.beginPath(); g.arc(PX, dy, 22, 0, 7); g.clip();
+    if (photo) { if (photo.width / photo.height <= 0.9) cover(g, photo, px, px, pw, phh); else fitPhoto(g, photo, px, px, pw, phh); } else { g.fillStyle = '#0d0d0c'; g.fillRect(PX-24, dy-24, 48, 48); }
+    g.restore();
+  }
+
+  /* The panel's last line. The party's wordmark comes first; AfroCue follows, smaller.
+     With no wordmark (or with it placed at the top of the photo) the line is AfroCue's
+     alone, as before. No full stop anywhere near a handle. */
+  var z = 50, by = PB - 46, lx = L, lim = (flyer ? fx - 30 : R), place = +(qs('card') || EVENT.logo_card || 1);
+  var mark = 'VybeChek by AfroCue';
+  if (logo && place === 2) {
+    /* Large, at the top of the photo, inside every crop (Instagram's feed starts at y 285). */
+    var tw2 = 520, th2 = Math.round(tw2 * logo.height / logo.width);
+    g.save(); g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = 26; g.shadowOffsetY = 6; g.drawImage(logo, (CW - tw2) / 2, 318, tw2, th2); g.restore();
+  }
+  if (logo && place !== 2) {
+    var lh = 62, lw = Math.round(lh * logo.width / logo.height); if (lw > 210) { lw = 210; lh = Math.round(lw * logo.height / logo.width); }
+    var ly = by - 18 - lh / 2;
+    if (style !== 'dark') { g.save(); rr(g, lx - 10, ly - 8, lw + 20, lh + 16, 12); g.fillStyle = '#0d0d0c'; g.fill(); g.restore(); }
+    g.drawImage(logo, lx, ly, lw, lh); lx += lw + (style !== 'dark' ? 26 : 18);
+    g.save(); g.strokeStyle = T.dash; g.lineWidth = 2; g.beginPath(); g.moveTo(lx, by - 44); g.lineTo(lx, by + 8); g.stroke(); g.restore(); lx += 16;
+    var zs = 32; if (acue) { g.save(); rr(g, lx, by - 34, zs, zs, 6); g.fillStyle = '#0d0d0c'; g.fill(); g.drawImage(acue, lx + 2, by - 32, zs - 4, zs - 4); g.restore(); lx += zs + 10; }
+    g.fillStyle = T.lo; var ms = 22; g.font = '900 ' + ms + 'px ' + DISP;
+    while (ms > 15 && g.measureText(mark).width > lim - lx) { ms--; g.font = '900 ' + ms + 'px ' + DISP; }
+    g.fillText(mark, lx, by - 10);
+  } else {
+    if (acue) { g.save(); rr(g,lx,by-38,z,z,9); g.fillStyle = '#0d0d0c'; g.fill(); g.drawImage(acue, lx+3, by-35, z-6, z-6); g.restore(); lx += z + 14; }
+    g.fillStyle = T.lb; g.font = '900 30px ' + DISP;
+    if (g.measureText(mark).width > lim - lx) { g.font = '900 26px ' + DISP; }
+    g.fillText(mark, lx, by);
+  }
+
+  if (quiet) return Promise.resolve(null);
+  return new Promise(function(res, rej){
+    cv.toBlob(function(blob){
+      if (blob) res(blob); else rej(new Error('image export failed'));
+    }, 'image/jpeg', 0.92);
+  });
+}
+
+/* The instruction bar. Types itself across the card so the next three
+   taps are clear, then leaves on a tap or after a few seconds. */
+var coachTimer = null, coachHide = null;
+function hideCoach(){
+  var c = document.getElementById('coach'); if (c) c.classList.add('hide');
+  clearInterval(coachTimer); clearTimeout(coachHide);
+}
+function startCoach(canShare){
+  var c = document.getElementById('coach'), t = document.getElementById('coachTxt');
+  if (!c || !t) return;
+  /* The line is built from pieces so the two handles can be underlined. No full stop
+     at the end: a dot after @afro.cue reads as part of the handle. */
+  var parts = [[canShare ? 'Post this on your TL or story and tag ' : 'Hold the image to save it, then post it on your TL or story and tag ', false]];
+  if (EVENT.organizer_handle) { parts.push([EVENT.organizer_handle, true]); parts.push([' and ', false]); }
+  parts.push(['@afro.cue', true]);
+  var total = parts.reduce(function(n, x){ return n + x[0].length; }, 0);
+  var show = function(n){
+    t.textContent = '';
+    parts.forEach(function(x){
+      if (n <= 0) return;
+      var txt = x[0].slice(0, n); n -= x[0].length;
+      if (x[1]) { var u = document.createElement('u'); u.textContent = txt; t.appendChild(u); }
+      else t.appendChild(document.createTextNode(txt));
+    });
+  };
+  c.classList.remove('hide'); t.textContent = '';
+  var reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
+  if (reduce) { show(total); }
+  else {
+    var i = 0; clearInterval(coachTimer);
+    coachTimer = setInterval(function(){
+      i++; show(i);
+      if (i >= total) clearInterval(coachTimer);
+    }, 32);
+  }
+  clearTimeout(coachHide); coachHide = setTimeout(hideCoach, 20000);
+}
+
+/* A sponsor with a logo file is drawn; one without is set as a
+   wordmark in the same row. */
+function sponsorRow(g, imgs, cx, y, maxW){
+  var list = EVENT.sponsors || [];
+  var Hh = 46, items = [], total = 0, gap = 46;
+  list.forEach(function(s, i){
+    var im = imgs && imgs[i];
+    if (im) { var w = im.width*(Hh/im.height); items.push({im:im,w:w,h:Hh}); total += w; }
+    else {
+      g.font = '700 31px Figtree, Helvetica, Arial, sans-serif';
+      var w2 = g.measureText(s.name).width; items.push({txt:s.name,w:w2}); total += w2;
+    }
+  });
+  if (!items.length) return;
+  total += gap*(items.length-1);
+  var s = Math.min(1, maxW/total);
+  if (s < 1) { items.forEach(function(it){ it.w *= s; if (it.h) it.h *= s; }); gap *= s; total = maxW; }
+  var x = cx - total/2;
+  items.forEach(function(it){
+    if (it.im) g.drawImage(it.im, x, y-it.h/2, it.w, it.h);
+    else {
+      g.textAlign = 'left'; g.fillStyle = '#f0ede8';
+      g.font = '700 ' + Math.round(31*s) + 'px Figtree, Helvetica, Arial, sans-serif';
+      g.fillText(it.txt, x, y+10);
+    }
+    x += it.w + gap;
+  });
+  g.textAlign = 'center';
+}
+
+function cardFiles(){
+  return cards.map(function(b, i){ return new File([b], 'vybechek' + (cards.length > 1 ? '-' + (i + 1) : '') + '.jpg', { type: 'image/jpeg' }); });
+}
+
+/* Who gets tagged, per app. Handles differ between apps: organizer_x in the sheet
+   is the party's X handle, when it has one. */
+function shareTags(p){
+  if (p === 'x') return [EVENT.organizer_x, '@afrocue_'].filter(Boolean);
+  if (p === 'whatsapp') return [];
+  return [EVENT.organizer_handle, '@afro.cue'].filter(Boolean);
+}
+var SHARE_NEXT = {
+  instagram: 'Tags copied. Tap Instagram, then Story, then paste the tags.',
+  x:         'Tap X. Your caption is already written.',
+  whatsapp:  'Tap WhatsApp, then My status.',
+  more:      'Tags copied. Paste them when you post.'
+};
+var SHARE_SAVED = {
+  instagram: 'Image saved. Open Instagram and add it to your story.',
+  x:         'Image saved. Attach it to the post that just opened.',
+  whatsapp:  'Image saved. Attach it in WhatsApp.',
+  more:      'Image saved.'
+};
+var toastT = null;
+function toast(msg){
+  var t = document.getElementById('toast'); if (!t) return;
+  clearTimeout(toastT);
+  if (!msg) { t.classList.remove('show'); return; }
+  t.textContent = msg; t.classList.add('show');
+  toastT = setTimeout(function(){ t.classList.remove('show'); }, 9000);
+}
+/* The sheet is told which button they tapped and which card they had up.
+   Nothing waits on it. */
+function logShare(p){
+  if (!entryId || !GAS_URL) return;
+  try {
+    sendEntry({ source: 'vybechek_photo', kind: 'share', party_id: EVENT.party_id, entry_id: entryId, platform: p, card_style: styleNow })
+      .catch(function(){});
+  } catch(e){}
+}
+function shareTo(p){
+  if (!cards.length) return;
+  try { (window.dataLayer = window.dataLayer || []).push({event:'vybechek_share', party_id: EVENT.party_id, platform: p, card_style: styleNow}); } catch(e){}
+  logShare(p);
+  hideCoach();
+  var files = cardFiles(), tags = shareTags(p).join(' ');
+  var text = (vals.first_name || '') + '\u2019s postcard from ' + EVENT.party_name + '.' + (tags ? ' ' + tags : '');
+  var data = { files: files, text: text }, can = false;
+  try { can = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [files[0]] })); } catch(e){}
+  if (can) {
+    /* A web page cannot open one app with an image attached. It opens the phone's
+       share sheet, and the line at the top says which app to tap. Instagram drops
+       any caption, so the tags go on the clipboard on the same tap. */
+    try { if (!navigator.canShare(data)) data.files = [files[0]]; } catch(e){}
+    if (tags && p !== 'x' && p !== 'whatsapp') {
+      try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tags).catch(function(){}); } catch(e){}
+    }
+    toast(SHARE_NEXT[p]);
+    navigator.share(data).catch(function(e){ if (e && e.name !== 'AbortError') console.warn('[vybechek] share:', e); });
+    return;
+  }
+  /* No share sheet (a laptop, an old browser): save the image, and open the app's own compose page where it has one. */
+  downloadCard();
+  if (p === 'x') window.open('https://x.com/intent/post?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  if (p === 'whatsapp') window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  toast(SHARE_SAVED[p]);
+}
+
+function downloadCard(){
+  try { (window.dataLayer = window.dataLayer || []).push({event:'vybechek_save', party_id: EVENT.party_id}); } catch(e){}
+  cards.forEach(function(b, i){
+    setTimeout(function(){
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(b);
+      a.download = 'vybechek-' + (vals.first_name||'card').toLowerCase() + (cards.length > 1 ? '-' + (i + 1) : '') + '.jpg';
+      document.body.appendChild(a); a.click(); a.remove();
+    }, i * 350);
+  });
+}
+
+['fname','email','ig'].forEach(function(id){
+  var el = document.getElementById(id);
+  if (el) el.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); submitAll(); } });
+});
+window.addEventListener('pagehide', stopCamera);
+boot();
+</script>
+<script>
+/* On a phone the opening screen does not scroll, so the phone preview
+   shrinks to whatever room is left. Start stays full size. */
+(function(){
+  function fit(){
+    var ph = document.querySelector('.phone.isl'), hero = document.querySelector('.hero'), btn = document.getElementById('startBtn');
+    if (!ph || !hero) return;
+    ph.style.zoom = ''; if (btn) btn.style.zoom = '';
+    if (!document.body.classList.contains('lock') || document.body.classList.contains('started')) return;
+    var over = hero.getBoundingClientRect().bottom + 6 - window.innerHeight;
+    if (over <= 0) return;
+    var h = ph.getBoundingClientRect().height, s = Math.max(0.6, Math.min(1, (h - over) / h));
+    ph.style.zoom = s; if (btn) btn.style.zoom = 1 / s;
+  }
+  window.vcFitIntro = fit;
+  window.addEventListener('load', fit); window.addEventListener('resize', fit);
+  [300, 900, 2000, 4000].forEach(function(t){ setTimeout(fit, t); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+</script>
+</body>
+</html>
