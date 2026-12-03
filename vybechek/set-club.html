@@ -26,6 +26,36 @@
   @font-face{font-family:'Aesthet Nova';font-weight:400;font-display:swap;
     src:url('/fonnts.com-Aesthet-Nova-.otf') format('opentype')}
 
+  /* The veil. The page paints its own built-in defaults first and the
+     sheet's real ones a moment later, so without this a guest watches the
+     party name, the prize and the entire colour scheme change under them
+     a second after it loads. This covers that swap.
+
+     It lifts when the real thing is on screen, and it also lifts on a
+     failed fetch and on a hard timeout, because a guest looking at a
+     spinner forever is worse than a guest seeing the fallback. If
+     JavaScript never runs at all, the noscript rule below removes it. */
+  #veil{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:16px;padding:40px 24px 0;background:var(--black);
+    transition:opacity .4s ease,visibility .4s ease}
+  #veil p{margin:0;font-family:var(--sans);font-size:13px;font-weight:600;
+    letter-spacing:.13em;text-transform:uppercase;color:var(--fine)}
+  #veil .vbar{width:132px;height:3px;border-radius:3px;background:var(--line-hi);overflow:hidden}
+  #veil .vbar i{display:block;width:40%;height:100%;border-radius:3px;background:var(--yellow);
+    animation:vsl 1.15s ease-in-out infinite}
+  @keyframes vsl{0%{transform:translateX(-110%)}100%{transform:translateX(330%)}}
+  /* The mark sits at the foot, small, rather than in the middle. */
+  #veil .vfoot{position:absolute;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));
+    display:flex;align-items:center;justify-content:center;gap:8px}
+  #veil .vfoot img{height:15px;width:auto;opacity:.75}
+  #veil .vfoot span{font-family:var(--sans);font-size:10.5px;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--fine)}
+  body.ready #veil{opacity:0;visibility:hidden;pointer-events:none}
+  @media (prefers-reduced-motion:reduce){
+    #veil{transition:none}
+    #veil .vbar i{animation:none;width:100%}
+  }
+
   :root{
     --yellow:#dedc00;
     --y-soft:rgba(222,220,0,0.12);
@@ -710,8 +740,16 @@
     body.lock:not(.started) .wrap{padding-top:calc(var(--ac-nav-h,57px) + 6px);padding-bottom:6px}
   }
 </style>
+<noscript><style>#veil{display:none}</style></noscript>
 </head>
 <body class="lock">
+
+<div id="veil" role="status" aria-live="polite">
+  <p>Loading</p>
+  <span class="vbar"><i></i></span>
+  <div class="vfoot"><img src="/logo_afrocue.png" alt=""><span>VybeChek by AfroCue</span></div>
+</div>
+
 
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WB5HQGFV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -1062,7 +1100,31 @@ function applyAccent(hex){
   st.setProperty('--y-soft', 'rgba(' + r + ',' + g + ',' + b + ',0.14)');
   st.setProperty('--on-acc', lum > 0.55 ? '#0d0d0c' : '#ffffff');
 }
-var accentDone = false;
+var accentDone = false, accentSettled = false;
+
+/* Lifting the veil. Idempotent, because the config is asked for again
+   every minute and every one of those answers calls this. */
+var veilGone = false;
+function lift(){
+  if (veilGone) return;
+  veilGone = true;
+  document.body.classList.add('ready');
+  setTimeout(function(){
+    var v = document.getElementById('veil');
+    if (v && v.parentNode) v.parentNode.removeChild(v);
+  }, 600);
+}
+/* The accent is read off the flyer, so it lands a beat after the config.
+   Waiting for it means the colours are right the first time anyone sees
+   them, and the wait is capped so a slow or missing image cannot hold the
+   page shut. */
+function liftWhenPainted(cap){
+  var started = Date.now(), limit = cap || 1500;
+  (function poll(){
+    if (accentSettled || accentDone || Date.now() - started > limit) return lift();
+    setTimeout(poll, 70);
+  })();
+}
 function accentFrom(img, which){
   if (accentDone) return;
   var want = String(EVENT.accent_from || 'flyer').toLowerCase();
@@ -1072,11 +1134,14 @@ function accentFrom(img, which){
 }
 function accentSetup(){
   var a = String(EVENT.accent || '').trim();
-  if (/^(off|none|no)$/i.test(a)) { accentDone = true; return; }
-  if (/^#?[0-9a-f]{6}$/i.test(a)) { accentDone = true; applyAccent(a.charAt(0) === '#' ? a : '#' + a); return; }
+  if (/^(off|none|no)$/i.test(a)) { accentDone = accentSettled = true; return; }
+  if (/^#?[0-9a-f]{6}$/i.test(a)) { accentDone = accentSettled = true; applyAccent(a.charAt(0) === '#' ? a : '#' + a); return; }
   var which = String(EVENT.accent_from || 'flyer').toLowerCase();
   var src = which === 'logo' ? EVENT.logo_url : EVENT.flyer_url;
-  if (src) loadImg(src).then(function(img){ if (img) accentFrom(img, which); }).catch(function(){});
+  if (!src) { accentSettled = true; return; }
+  /* Settled either way: a flyer that will not load must not hold the veil. */
+  loadImg(src).then(function(img){ if (img) accentFrom(img, which); accentSettled = true; })
+              .catch(function(){ accentSettled = true; });
 }
 function partyFromPath(){
   var path = (location.pathname || '').replace(/\/index\.html?$/i, '/');
@@ -1109,6 +1174,10 @@ function boot(){
   paintConfig();
 
   loadConfig();
+  /* Whatever happens, the veil is gone in six seconds. A hung request, an
+     unreachable script, a promise that never settles: none of them get to
+     leave somebody looking at a loading bar. */
+  setTimeout(lift, 6000);
   /* The party moves through its states by the clock (live, closing, drawn),
      so the page asks again every minute. */
   setInterval(loadConfig, 60000);
@@ -1121,7 +1190,7 @@ function boot(){
 
 function loadConfig(){
   var party = qs('party') || partyFromPath() || EVENT.party_id;
-  if (!GAS_URL || !party) return;
+  if (!GAS_URL || !party) { lift(); return; }
   fetch(GAS_URL + '?action=vybechek_config&party=' + encodeURIComponent(party))
     .then(function(r){ return r.json(); })
     .then(function(cfg){
@@ -1132,8 +1201,12 @@ function loadConfig(){
       if (cfg.now_ms) SKEW = cfg.now_ms - Date.now();
       accentSetup();
       paintConfig();
+      liftWhenPainted();
     })
-    .catch(function(e){ console.warn('[vybechek] config fetch failed, using local block:', e.message); });
+    .catch(function(e){
+      console.warn('[vybechek] config fetch failed, using local block:', e.message);
+      lift();   /* the built-in block is still a working page */
+    });
 }
 
 /* "24 June 2026" style dates on a card read badly, and the sheet gives
