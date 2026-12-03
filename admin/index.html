@@ -112,6 +112,35 @@ h1.t{font-family:var(--display);font-weight:900;font-size:clamp(46px,8vw,92px);l
 .load{color:var(--mute);padding:48px var(--pad)}
 .grid .load{padding:20px 0;grid-column:1/-1}
 
+/* vybechek */
+.pick{display:flex;gap:6px;flex-wrap:wrap}
+.pick button,.pick select{width:auto;background:transparent;color:var(--silver);border:1px solid var(--line-hi);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:9px 13px}
+.pick select{font-size:16px;letter-spacing:0;text-transform:none;color:var(--fg);padding:6px 10px}
+.pick button:hover{background:transparent;color:var(--fg)}
+.pick button.on{background:var(--fg);color:var(--black);border-color:var(--fg)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0;font-size:14px}
+.kv dt{color:var(--mute);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding-top:2px}
+.kv dd{margin:0;overflow-wrap:anywhere}
+.big{display:flex;align-items:baseline;gap:10px;margin-bottom:16px}
+.big b{font-family:var(--display);font-weight:900;font-size:64px;line-height:.85}
+.big span{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;margin-bottom:10px;font-size:14px}
+.hb span{color:var(--mute);font-variant-numeric:tabular-nums;font-size:13px}
+.hb .track{grid-column:1/-1;margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.cards a{display:block;position:relative;border-radius:var(--r);overflow:hidden;background:var(--panel2);aspect-ratio:9/16;text-decoration:none}
+.cards img{width:100%;height:100%;object-fit:cover;display:block}
+.cards span{position:absolute;left:0;right:0;bottom:0;padding:18px 9px 8px;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.85));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ent{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:13px 0;border-top:1px solid var(--line)}
+.ent:first-child{border-top:0}
+.ent strong{font-size:15px;overflow-wrap:anywhere}.ent strong small{font-weight:500;color:var(--mute);font-size:13px}
+.ent small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.ent .side{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.ent .sc{font-family:var(--display);font-weight:900;font-size:24px;line-height:1}
+.tb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.tb input{flex:1;min-width:180px}
+.tb button{flex:none}
+
 /* pulls */
 .find{display:flex;gap:0;margin-top:14px}
 .find input{border-right:0}
@@ -152,11 +181,44 @@ h1.t{font-family:var(--display);font-weight:900;font-size:clamp(46px,8vw,92px);l
 @media (max-width:768px){
   .rail{gap:20px}
   .rail .foot span{display:none}
+  /* Pinned right inside a strip that scrolls sideways, the buttons sit on
+     top of the tabs and hide whichever one you are trying to reach. On a
+     phone they travel with the strip instead. */
+  .rail .foot{position:static;background:none;padding-left:10px}
   .hero{padding:32px var(--pad) 24px}
   .grid{padding:20px var(--pad) 56px;gap:12px}
   .p{padding:18px}
   .stats{gap:16px 28px}.stats b{font-size:36px}
 }
+  .cdn{margin-top:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel2);padding:14px 16px}
+  .cdn em{display:block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+  .cdn b{display:block;margin-top:4px;font-family:var(--display);font-weight:900;font-size:clamp(38px,11vw,54px);line-height:1;color:var(--y);font-variant-numeric:tabular-nums}
+  .cdn.over b{color:var(--mute)}
+  .lv{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+  .lv i{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:lvp 2s ease-in-out infinite}
+  @keyframes lvp{0%,100%{opacity:1}50%{opacity:.25}}
+  @media (prefers-reduced-motion:reduce){.lv i{animation:none}}
+  .now{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:14px}
+  .now div{background:var(--panel);padding:14px 12px;display:flex;flex-direction:column;gap:3px}
+  .now b{font-family:var(--display);font-weight:900;font-size:34px;line-height:.9;font-variant-numeric:tabular-nums}
+  .now span{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+  .now div.hi b{color:var(--y)}
+  .nowh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .nowh strong{flex:1;min-width:180px;font-size:17px;line-height:1.35;font-weight:700}
+  @media (max-width:420px){.now b{font-size:29px}.now div{padding:12px 10px}}
+  .vlk{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .vlk a{display:inline-block;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;font-size:14px;font-weight:600;color:var(--fg);background:var(--panel2)}
+  .vlk a:hover{border-color:var(--line-hi);color:var(--y)}
+  .vlk .note{margin:0}
+  .nst{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .nst strong{flex:1;min-width:220px;font-size:16px;line-height:1.4}
+  .nph{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .nph li{border:1px solid var(--line);border-radius:14px;padding:10px 12px;opacity:.55}
+  .nph li.on{opacity:1;border-color:var(--yellow)}
+  .nph b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+  .nph span{font-size:13px}
+  .nph u{text-decoration:none;font-weight:800;color:var(--yellow)}
+  @media (max-width:560px){.nph{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -423,8 +485,164 @@ function pullsOpen(h){
   PP=null;PF='all';var g=view.querySelector('.grid');if(g)g.innerHTML='<p class="load">Reading @'+esc(h)+'…</p>';
   call('pulls_party',{h:h},CURL).then(function(d){if(!d||!d.ok)throw new Error((d&&d.error)||'No data.');PP=d;pullsPaint();window.scrollTo(0,0);}).catch(pullsFail);
 }
+/* ── VybeChek: one party's night in full, read from the website script ── */
+var VY=null, VYID='', VYED='', VYQ='', VYO=null, VYRUN='', VYARM='', VYARMT=0, VYERR='';
+var vyOn=function(){return (location.hash||'').slice(1)==='vybe'};
+var HB=function(label,n,max,right){return '<div class="hb"><b>'+esc(label)+'</b><span>'+esc(right)+'</span><div class="track"><i style="width:'+Math.min(100,Math.round(n/Math.max(max,1e-9)*100))+'%"></i></div></div>'};
+var VST={live:['Live now','ok'],before:['Not started','mute'],closing:['Entries closed, draw soon','warn'],drawn:['Draw done','info'],over:['Over','mute']};
+var EST={won:['Won','ok'],'in':['In the draw','info'],out:['Chose not to enter','mute'],early:['Before the window','mute'],late:['After entries closed','mute'],over:['After the night','mute']};
+function vyParties(){return (D&&D.vybechek&&D.vybechek.parties||[]).filter(function(p){return !p.error})}
+function vyBtn(id,label,note){
+  var x=(D.actions||[]).filter(function(a){return a.id===id})[0]; if(!x) return '';
+  var arm=VYARM===id;
+  return '<button type="button" data-vrun="'+id+'" class="'+(arm?'arm':'')+'" title="'+esc(note)+'"'+(VYRUN?' disabled':'')+'>'+esc(arm?'Tap again to confirm':label)+'<small>'+esc(note)+'</small></button>';
+}
+function vyOut(){
+  if(VYRUN) return '<div class="out" role="status"><b>Running: '+esc(VYRUN)+'</b><pre>Working. Keep this page open.</pre></div>';
+  if(!VYO) return '';
+  return '<div class="out" role="status"><b class="'+(VYO.ok?'ok':'bad')+'">'+esc(VYO.label)+(VYO.ok?' · done':' · did not finish')+'</b><pre>'+esc(VYO.ok?(VYO.message||'Done.'):(VYO.error||'No answer.'))+'</pre></div>';
+}
+function vyHome(){
+  var ps=vyParties();
+  var pick='<div class="pick">'+ps.map(function(p){return '<button type="button" data-vp="'+esc(p.id)+'"'+(p.id===VYID?' class="on"':'')+'>'+esc(p.name||p.id)+'</button>'}).join('')
+    +(VY&&VY.nights.length>1?'<select id="vnight" aria-label="Which night">'+VY.nights.map(function(n){return '<option value="'+esc(n.date)+'"'+(n.date===VY.edition?' selected':'')+'>'+esc(n.date)+' · '+n.n+(n.date===VY.party.edition_date?' · current':'')+'</option>'}).join('')+'</select>':'')+'</div>';
+  if(!ps.length) return P('VybeChek','<p class="note">No VybeChek party is set up in the sheet yet.</p>',true);
+  if(VYERR) return '<section class="p wide"><h2>Party</h2>'+pick+'<p class="note bad" style="margin-top:14px">'+esc(VYERR)+'</p></section>';
+  if(!VY) return '<section class="p wide"><h2>Party</h2>'+pick+'<p class="note" style="margin-top:14px">Reading the night…</p></section>';
+  var v=VY, p=v.party, t=v.tally, st=VST[p.state]||[p.state||'','mute'];
+  var mx=function(a){return a.reduce(function(m,x){return Math.max(m,x.n)},0)};
+  var q=VYQ.toLowerCase(), list=v.entries.filter(function(e){return !q||(e.name+' '+e.email+' '+e.instagram+' '+e.djs+' '+e.prize).toLowerCase().indexOf(q)>-1});
+  var cards=v.entries.filter(function(e){return e.card});
+  var ns=v.status, PH={'Setting up':'bad','Ready':'ok','Live':'ok','Entries closed':'warn','Drawn':'info','Closed':'mute'};
+  var statusP=ns?'<section class="p wide"><h2>Status</h2><div class="nst"><span class="chip '+(PH[ns.phase]||'mute')+'">'+esc(ns.phase)+'</span><strong>'+esc(ns.next)+'</strong></div>'
+      +'<ol class="nph">'+[['Before',['Setting up','Ready']],['During',['Live','Entries closed']],['After',['Drawn','Closed']]].map(function(x){return '<li'+(x[1].indexOf(ns.phase)>-1?' class="on"':'')+'><b>'+x[0]+'</b><span>'+x[1].map(function(n){return n===ns.phase?'<u>'+esc(n)+'</u>':esc(n)}).join(' · ')+'</span></li>'}).join('')+'</ol>'
+      +(ns.fixes.length?'<h2 style="margin-top:18px">Missing · '+ns.fixes.length+'</h2>'+R(ns.fixes.map(function(f){return [f,'','Fix','bad']})):'')
+      +(ns.notes.length?'<h2 style="margin-top:18px">Worth knowing</h2>'+R(ns.notes.map(function(f){return [f,'','Note','mute']})):'')
+      +'<p class="note" style="margin-top:12px">'+(ns.opens?'Opens '+at(ns.opens):'')+(ns.draws?' · draw '+at(ns.draws):'')+(ns.ends?' · closes '+at(ns.ends):'')+(ns.state==='over'?(ns.logged?' · on the night log':' · NOT on the night log yet'):'')+'</p></section>':'';
+  /* Somewhere to go. The page as a guest sees it, the sheet, and the
+     night's postcards in Drive, so none of them has to be hunted for. */
+  var lk=v.links||{}, pageUrl='https://afrocue.xyz/vybechek/'+encodeURIComponent(v.id||'');
+  var linksP='<section class="p wide"><h2>Open</h2><div class="vlk">'
+    +'<a href="'+esc(pageUrl)+'" target="_blank" rel="noopener">The live page</a>'
+    +(lk.sheet?'<a href="'+esc(lk.sheet)+'" target="_blank" rel="noopener">The sheet</a>':'')
+    +(lk.folder?'<a href="'+esc(lk.folder)+'" target="_blank" rel="noopener">Postcards in Drive · '+t.cards+'</a>'
+               :'<span class="note">Postcards show up in Drive once the first one is made.</span>')
+    +'</div></section>';
+  /* First thing on the screen, because this gets read on a phone in a dark
+     room: where the night is, what happens next, and the six numbers. Every
+     one of these used to sit four panels down. */
+  /* The next thing that happens, counting down by the second. The numbers
+     beside it already reload themselves every 30 seconds while a live night
+     is on screen, so the dot says so rather than leaving him refreshing. */
+  var cd='';
+  if(v.is_tonight){
+    var marks=[[p.closes,'Entries close in'],[ns&&ns.draws,'Draw in'],[ns&&ns.ends,'Night closes in']]
+      .filter(function(x){return x[0]&&new Date(x[0]).getTime()>Date.now()});
+    cd=marks.length
+      ? '<div class="cdn" id="vyCd" data-to="'+esc(marks[0][0])+'"><em>'+esc(marks[0][1])+'</em><b>--:--</b></div>'
+      : '<div class="cdn over"><em>'+(ns&&ns.state==='over'?'The night is over':'Nothing scheduled')+'</em><b>'+esc(ns?ns.phase:'')+'</b></div>';
+  }
+  var nowP='<section class="p wide"><h2>'+(v.is_tonight?'Right now':esc(v.edition))+' · '
+    +(v.is_tonight?'<span class="lv"><i></i>live</span> ':'')+new Date(v.at).toLocaleTimeString('en-GB')+'</h2>'
+    +(ns?'<div class="nowh"><span class="chip '+(PH[ns.phase]||'mute')+'">'+esc(ns.phase)+'</span><strong>'+esc(ns.next)+'</strong></div>':'')
+    +cd
+    +'<div class="now">'
+    +[[t.entries,'vybecheks',1],[t.in_draw,'in the draw',1],[t.cards,'postcards',0],
+      [t.won,'winners',1],[t.notified,'emailed',0],[t.shared,'shared',0]]
+      .map(function(x){return '<div'+(x[2]?' class="hi"':'')+'><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'}).join('')
+    +'</div>'
+    +(ns&&ns.fixes.length?'<p class="note" style="margin-top:12px;color:var(--bad)">'+ns.fixes.length+' thing'+(ns.fixes.length>1?'s':'')+' still missing. See Status below.</p>':'')
+    +(t.test?'<p class="note" style="margin-top:12px">'+t.test+' test row'+(t.test>1?'s':'')+' left out of every number here.</p>':'')
+    +'</section>';
+  return nowP+linksP+'<section class="p wide"><h2>Party</h2>'+pick+'</section>'+statusP
+   +P('The night','<dl class="kv"><dt>Night</dt><dd>'+esc(p.edition_name||p.name)+' · '+esc(p.edition_date)+' <span class="chip '+st[1]+'" style="margin-left:6px">'+esc(st[0])+'</span></dd>'
+      +(p.venue?'<dt>Venue</dt><dd>'+esc(p.venue)+'</dd>':'')
+      +'<dt>Draw</dt><dd>'+esc(p.draw_time||'Not set')+(p.closes?' · entries close '+new Date(p.closes).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'')+'</dd>'
+      +'<dt>Prizes</dt><dd>'+(p.prizes.length?p.prizes.map(function(z){return esc((z.count?z.count+' x ':'')+z.name)}).join('<br>'):esc(p.reward||'None set'))+'</dd>'
+      +(p.djs.length?'<dt>Lineup</dt><dd>'+esc(p.djs.join(', '))+'</dd>':'')
+      +(p.note?'<dt>Note</dt><dd class="warn">'+esc(p.note)+'</dd>':'')+'</dl>')
+   +'<section class="p tools"><h2>Do</h2><div class="tg" style="grid-template-columns:1fr">'
+      +vyBtn('vc_pending','Send waiting welcome emails','For entries whose postcard never arrived.')
+      +vyBtn('vc_draw','Run the draw now','The timer does this at the draw time. Only use it if the timer missed.')
+      +vyBtn('vc_notify','Send the results emails','Only to people not yet emailed. Safe to run twice.')
+      +'</div>'+vyOut()+'</section>'
+   +P('How they got in',(v.routes&&v.routes.length)?v.routes.map(function(d){return HB(d.name,d.n,mx(v.routes),String(d.n))}).join(''):'<p class="note">No answers on this night.</p>')
+   +P('Stamps',(v.stamps&&v.stamps.length)?v.stamps.map(function(d){return HB(d.name,d.n,mx(v.stamps),String(d.n))}).join(''):'<p class="note">No stamps on this night.</p>')
+   +(!v.vybe.n?'':P('Crowd vybe',(v.vybe.n?'<div class="big"><b>'+v.vybe.score+'</b><span>average of '+v.vybe.n+'</span></div>'+v.vybe.items.map(function(i){return HB(i.name,i.avg,10,i.avg+' / 10')}).join(''):'<p class="note">No vybe answers on this night.</p>')))
+   +P('Which DJ set they came for',v.djs.length?v.djs.map(function(d){return HB(d.name,d.n,mx(v.djs),d.n+(d.n===1?' pick':' picks'))}).join(''):'<p class="note">No DJ picks on this night.</p>')
+   +P('Shared on',(v.apps.length?v.apps.map(function(a){return HB(a.name,a.n,mx(v.apps),String(a.n))}).join(''):'<p class="note">Nobody has tapped share yet.</p>')
+      +(v.styles.length?'<h2 style="margin-top:20px">Postcard style</h2>'+v.styles.map(function(a){return HB(a.name,a.n,mx(v.styles),String(a.n))}).join(''):''))
+   +P('When they came in',v.hours.length?v.hours.map(function(h){return HB(h.label,h.n,mx(v.hours),String(h.n))}).join(''):'<p class="note">No entries yet.</p>')
+   +P('Winners · '+v.winners.length,v.winners.length?R(v.winners.map(function(w){return [w.name+(w.instagram?' '+w.instagram:''),w.email+(w.prize?' · '+w.prize:''),w.notified?'Emailed':'Not emailed yet',w.notified?'ok':'warn']})):'<p class="note">No draw has run for this night.</p>',true)
+   +P('Postcards · '+cards.length,cards.length?'<div class="cards">'+cards.slice(0,120).map(function(e){return '<a href="'+esc(e.card)+'" target="_blank" rel="noopener"><img src="'+esc(e.card)+'" alt="Postcard by '+esc(e.name)+'" loading="lazy" referrerpolicy="no-referrer"><span>'+esc(e.name)+(e.shared?' · shared':'')+'</span></a>'}).join('')+'</div>'+(cards.length>120?'<p class="note" style="margin-top:12px">Showing the newest 120.</p>':''):'<p class="note">No postcards yet.</p>',true)
+   +'<section class="p wide"><h2>Entries · '+(q?list.length+' of ':'')+v.total+'</h2><div class="tb"><input id="vq" value="'+esc(VYQ)+'" placeholder="Search name, email, Instagram, DJ" aria-label="Search entries" autocapitalize="off" autocomplete="off"><button type="button" class="ghost" id="vcsv">Download CSV</button></div><div id="vlist">'+vyList(list)+'</div></section>';
+}
+function vyList(list){
+  if(!list.length) return '<p class="note" style="padding:14px 0">Nobody matches.</p>';
+  return list.slice(0,250).map(function(e){
+    var st=EST[e.state]||[e.state||'No state','mute'];
+    return '<div class="ent"><div><strong>'+esc(e.name||'(no name)')+(e.instagram?' <small>'+esc(e.instagram)+'</small>':'')+'</strong><small>'+esc(e.email)+' · '+(e.at?at(e.at):'no time')+'</small>'
+      +(e.djs?'<small>Came for: '+esc(e.djs)+'</small>':'')+(e.answers?'<small>'+esc(e.answers.replace(/\s*\|\s*/g,' · '))+'</small>':'')
+      +'<small>'+(e.card?'Postcard made':'No postcard')+(e.shared?' · shared on '+esc(e.shared):'')+(e.welcomed?' · welcome sent':' · no welcome yet')+(e.prize?' · '+esc(e.prize):'')+'</small></div>'
+      +'<div class="side"><span class="chip '+st[1]+'">'+esc(st[0])+'</span>'+(e.score!==''?'<span class="sc">'+e.score+'</span>':'')+'</div></div>';
+  }).join('')+(list.length>250?'<p class="note" style="padding:14px 0">Showing 250. Search to narrow, or download the CSV for all of them.</p>':'');
+}
+function vyPaint(){
+  if(!vyOn()) return; var g=view.querySelector('.grid'); if(!g) return;
+  var a=document.activeElement, keep=a&&a.id==='vq', pos=keep?a.selectionStart:0;
+  g.innerHTML=vyHome();
+  if(keep){var n=$('vq');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}
+}
+function vyLoad(quiet){
+  var ps=vyParties(); if(!ps.length){vyPaint();return;}
+  if(!VYID){var live=ps.filter(function(p){return p.state==='live'})[0];VYID=(live||ps[0]).id;}
+  if(!quiet){VY=null;VYERR='';vyPaint();}
+  var id=VYID, ed=VYED, q={vybe:id}; if(ed) q.edition=ed;
+  call('hub_data',q).then(function(d){
+    if(id!==VYID||ed!==VYED) return;
+    if(!d||!d.ok) throw new Error((d&&d.error)||'No data.');
+    if(!d.tally) throw new Error('The website script is an older version without the VybeChek read. Paste the new AdminHub.gs and deploy a new version.');
+    VY=d;VYERR='';vyPaint();
+  }).catch(function(e){if(id!==VYID||ed!==VYED)return;if(!quiet||!VY){VYERR=e.message;VY=null;vyPaint();}});
+}
+function vyRun(id){
+  var x=(D.actions||[]).filter(function(a){return a.id===id})[0]; if(!x||VYRUN) return;
+  if(VYARM!==id){VYARM=id;clearTimeout(VYARMT);VYARMT=setTimeout(function(){VYARM='';if(!VYRUN)vyPaint();},6000);vyPaint();return;}
+  VYARM='';clearTimeout(VYARMT);VYRUN=x.label;VYO=null;vyPaint();
+  var q={id:id,party:VYID}; if(x.danger) q.confirm=x.danger;
+  call('hub_do',q,null,330000).then(function(d){VYO=d||{ok:false,error:'No answer.'};}).catch(function(e){VYO={ok:false,error:e.message};})
+   .then(function(){VYO.label=VYRUN;VYRUN='';vyPaint();var o=view.querySelector('.out');if(o&&o.scrollIntoView)o.scrollIntoView({behavior:'smooth',block:'nearest'});vyLoad(true);});
+}
+function vyCsv(){
+  if(!VY) return;
+  var H=['time','first_name','email','instagram','draw_state','prize_won','vybe_score','answers','dj_picks','shared_on','card_style','card_url','photo_url','welcome_sent','result_sent'];
+  var cell=function(v){v=String(v===undefined||v===null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+  var rows=VY.entries.map(function(e){return [e.at,e.name,e.email,e.instagram,e.state,e.prize,e.score,e.answers,e.djs,e.shared,e.style,e.card,e.photo,e.welcomed?'yes':'no',e.notified?'yes':'no'].map(cell).join(',')});
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+H.join(',')+'\n'+rows.join('\n')],{type:'text/csv'}));
+  a.download='vybechek-'+VYID+'-'+VY.edition+'.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+}
+/* Real time: every 30 seconds while a live night is on screen, every 2 minutes otherwise. */
+var VYT=0;
+setInterval(function(){
+  if(!vyOn()||!VY||VYRUN||VYARM||document.hidden) return;
+  VYT+=30; if(VY.party.state==='live'&&VY.is_tonight?true:VYT%120===0) vyLoad(true);
+},30000);
+
+/* The countdown ticks on its own, by the second, without repainting the
+   view. Repainting would cost a round trip and would throw away whatever
+   is typed in the search box. */
+setInterval(function(){
+  var el=document.getElementById('vyCd'); if(!el) return;
+  var ms=new Date(el.getAttribute('data-to')).getTime()-Date.now();
+  var b=el.querySelector('b'); if(!b) return;
+  if(!(ms>0)){ el.classList.add('over'); b.textContent='now'; return; }
+  var s=Math.floor(ms/1000), h=Math.floor(s/3600), m=Math.floor(s%3600/60), q=s%60, pad=function(n){return (n<10?'0':'')+n};
+  b.textContent=(h?h+':'+pad(m):m+'')+':'+pad(q)+(h?'':'');
+},1000);
+
 /* Real time: while the Pulls screen is open and on screen, read again every minute. */
 setInterval(function(){if((location.hash||'').slice(1)==='pulls'&&PU&&!PP&&!PRUN&&!PARM&&!document.hidden&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#pfind')))pullsLoad(true);},60000);
+AREAS.splice(1,0,{id:'vybe',name:'VybeChek',sub:'One party\'s night: the live tally, the crowd\'s vybe, who they came for, the postcards and every entry.',html:function(){return ''},after:function(){vyPaint();if(!VY&&!VYERR)vyLoad();}});
 AREAS.splice(1,0,{id:'pulls',name:'Pulls',sub:'What was pulled from Instagram, how often each party is checked, and where every post stopped.',badge:function(){return PU?PU.late+PU.count.failed:0},html:function(){return ''},after:function(){pullsLoad();pullsPaint();}});
 
 /* ── shell ── */
@@ -463,6 +681,18 @@ view.addEventListener('submit',function(e){
     res.className='res '+(d&&d.ok?'ok':'bad');res.textContent=d&&d.ok?d.message:((d&&d.error)||'It did not work.');
     if(d&&d.ok){ if(d.health){D.health=d.health;} var c=f.querySelector('[name=confirm]'); if(c)c.value=''; if(p.id!=='site_check') call('hub_data').then(function(n){if(n&&n.ok){D=n;AREAS.forEach(function(x){var l=$('nav-'+x.id),b=x.badge?x.badge():0;var bb=l.querySelector('b');if(bb)bb.textContent=b;})}}); else paint(); }
   }).catch(function(err){btn.disabled=false;res.className='res bad';res.textContent=err.message;});
+});
+/* VybeChek: pick a party or a night, run an action, search, download. */
+view.addEventListener('click',function(e){
+  if(!vyOn()) return;
+  var b=e.target.closest('[data-vp]'); if(b){VYID=b.dataset.vp;VYED='';VYQ='';VYO=null;vyLoad();return;}
+  var r=e.target.closest('[data-vrun]'); if(r){vyRun(r.dataset.vrun);return;}
+  if(e.target.closest('#vcsv')) vyCsv();
+});
+view.addEventListener('change',function(e){if(vyOn()&&e.target.id==='vnight'){VYED=e.target.value===(VY&&VY.party.edition_date)?'':e.target.value;VYQ='';vyLoad();}});
+view.addEventListener('input',function(e){
+  if(!vyOn()||e.target.id!=='vq'||!VY) return; VYQ=e.target.value; var q=VYQ.toLowerCase();
+  var l=$('vlist'); if(l) l.innerHTML=vyList(VY.entries.filter(function(x){return !q||(x.name+' '+x.email+' '+x.instagram+' '+x.djs+' '+x.prize).toLowerCase().indexOf(q)>-1}));
 });
 /* Pulls: open a party, go back, filter. */
 view.addEventListener('click',function(e){
