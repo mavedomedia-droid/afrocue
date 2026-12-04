@@ -45,7 +45,10 @@ button:disabled{opacity:.45;cursor:default}
 .gate h1{font-family:var(--display);font-weight:900;font-size:clamp(52px,12vw,84px);line-height:.9;color:var(--y);text-shadow:var(--yts);margin:10px 0 14px}
 .gate p{color:var(--silver);margin:0 0 22px}
 .gate form{display:flex;flex-direction:column;gap:10px}
-.gate button{background:var(--y);padding:15px}
+.gate button{background:var(--y);padding:15px;position:relative;overflow:hidden}
+.gate button.wait{opacity:.85;cursor:default}
+.gate button.wait::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:34%;
+  background:rgba(0,0,0,.45);animation:wsl 1.05s ease-in-out infinite}
 .gate button:hover{background:#d6ee1a}
 .err{color:var(--bad);font-size:13.5px;min-height:20px}
 
@@ -74,7 +77,9 @@ h1.t{font-family:var(--display);font-weight:900;font-size:clamp(46px,8vw,92px);l
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;padding:28px var(--pad) 72px}
 .p{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;min-width:0}
 .p.wide{grid-column:1/-1}
-.p h2{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--silver);margin:0 0 16px}
+.p h2{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--silver);margin:0 0 11px;line-height:1.45;overflow-wrap:anywhere;
+  text-wrap:balance}
 .stats{display:flex;flex-wrap:wrap;gap:18px 40px}
 .stats div{display:flex;flex-direction:column;gap:4px}
 .stats b{font-family:var(--display);font-weight:900;font-size:44px;line-height:.9;color:var(--fg);font-variant-numeric:tabular-nums}
@@ -110,6 +115,17 @@ h1.t{font-family:var(--display);font-weight:900;font-size:clamp(46px,8vw,92px);l
 .prev{width:100%;height:70vh;border:1px solid var(--line);border-radius:var(--r);background:#000;margin-top:12px}
 .note{font-size:13.5px;color:var(--mute);margin:0}
 .load{color:var(--mute);padding:48px var(--pad)}
+/* A reload keeps what is on screen and dims it, with a bar at the very
+   top, rather than throwing the page away and showing one line. Only a
+   first load, when there is nothing to keep, blanks. */
+#wait{position:fixed;left:0;right:0;top:0;height:3px;z-index:60;display:none;overflow:hidden}
+body.busy #wait{display:block}
+#wait i{display:block;height:100%;width:34%;background:var(--y);border-radius:3px;
+  animation:wsl 1.05s ease-in-out infinite}
+@keyframes wsl{0%{transform:translateX(-110%)}100%{transform:translateX(330%)}}
+#view{transition:opacity .18s ease}
+body.busy #view{opacity:.42;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#wait i{animation:none;width:100%}#view{transition:none}}
 .grid .load{padding:20px 0;grid-column:1/-1}
 
 /* vybechek */
@@ -241,6 +257,7 @@ h1.t{font-family:var(--display);font-weight:900;font-size:clamp(46px,8vw,92px);l
     <div class="brand">Afro<span>Cue</span> Admin</div>
     <div class="foot"><span id="stamp"></span><button class="ghost" id="reload" type="button">Refresh</button><button class="ghost" id="out" type="button">Sign out</button></div>
   </nav>
+  <div id="wait" aria-hidden="true"><i></i></div>
   <main><div class="in" id="view"><p class="load">Loading…</p></div></main>
 </div>
 
@@ -656,16 +673,44 @@ function paint(){
   $('stamp').textContent='Read '+when(D.at);
   if(a.after) a.after();
 }
-function load(){
-  view.innerHTML='<p class="load">Loading…</p>';
+function busy(on){ document.body.classList.toggle('busy',!!on); }
+function load(first){
+  /* Only blank when there is nothing on screen worth keeping. */
+  if(first||!D) view.innerHTML='<p class="load">Loading…</p>'; else busy(true);
   return call('hub_data').then(function(d){
     if(!d||!d.ok){ if(d&&d.error==='not allowed') return signOut('That key was not accepted.'); throw new Error((d&&d.error)||'No data.'); }
     D=d;$('gate').hidden=true;$('app').hidden=false;paint();
-  }).catch(function(err){ if($('app').hidden){$('gateErr').textContent=err.message;$('gate').hidden=false;} else view.innerHTML='<p class="load bad">'+esc(err.message)+'</p>'; });
+  }).catch(function(err){
+    if($('app').hidden){$('gateErr').textContent=err.message;$('gate').hidden=false;}
+    else if(D) note(err.message);                 /* keep the page, say what happened */
+    else view.innerHTML='<p class="load bad">'+esc(err.message)+'</p>';
+  }).then(function(){ busy(false); });
+}
+/* A line that drops in under the header and fades, for a refresh that
+   failed while there is still a good page underneath it. */
+function note(msg){
+  var n=$('vnote'); if(!n){ n=document.createElement('p'); n.id='vnote'; n.className='load bad';
+    n.style.cssText='padding:10px var(--pad);margin:0'; view.insertBefore(n,view.firstChild); }
+  n.textContent=msg; clearTimeout(note._t);
+  note._t=setTimeout(function(){ if(n&&n.parentNode) n.parentNode.removeChild(n); },6000);
 }
 function signOut(msg){token='';D=null;try{localStorage.removeItem(KEY)}catch(e){}$('app').hidden=true;$('gate').hidden=false;$('gateErr').textContent=msg||'';}
 
-$('gateForm').addEventListener('submit',function(e){e.preventDefault();token=$('key').value.trim();if(!token)return;try{localStorage.setItem(KEY,token)}catch(x){}$('gateErr').textContent='Checking…';$('key').value='';load();});
+/* The Open button carries the wait. Before this, the key went off and the
+   screen sat there with nothing moving, so there was no way to tell a slow
+   connection from a dead one. */
+$('gateForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  token=$('key').value.trim(); if(!token) return;
+  try{localStorage.setItem(KEY,token)}catch(x){}
+  var btn=this.querySelector('button[type=submit]');
+  var was=btn.textContent;
+  btn.disabled=true; btn.classList.add('wait'); btn.textContent='Checking\u2026';
+  $('gateErr').textContent=''; $('key').value='';
+  load(true).then(function(){
+    btn.disabled=false; btn.classList.remove('wait'); btn.textContent=was;
+  });
+});
 $('out').addEventListener('click',function(){signOut('')});
 $('reload').addEventListener('click',function(){if((location.hash||'').slice(1)==='pulls'){PP=null;PU=null;paint();}else load();});
 window.addEventListener('hashchange',function(){paint();window.scrollTo(0,0)});
