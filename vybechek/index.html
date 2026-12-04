@@ -21,6 +21,19 @@ a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .disp{font-family:'Aesthet Nova',Figtree,sans-serif;font-weight:900;letter-spacing:-0.5px;line-height:0.95}
 .kick{font-size:12px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--mute)}
+.trio div small{display:block;margin-top:6px;font-size:13px;font-weight:500;line-height:1.45;opacity:.72}
+.stamps{text-align:center}
+.stamps p{max-width:620px;margin:14px auto 0;color:var(--mute);font-size:16px}
+.stamprow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px}
+.stamprow span{border:1px solid var(--line);border-radius:8px;padding:9px 13px;font-size:11.5px;
+  font-weight:800;letter-spacing:1.6px;color:var(--cream)}
+.stamprow span.on{background:var(--y);border-color:var(--y);color:var(--ink)}
+.gets{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:22px 0 24px;text-align:left}
+.gets div{background:var(--ink2);padding:15px 16px}
+.gets b{display:block;font-size:14.5px;font-weight:800}
+.gets span{display:block;margin-top:3px;font-size:13px;color:var(--mute);line-height:1.4}
+@media(max-width:620px){.gets{grid-template-columns:1fr}}
 
 /* nav */
 nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
@@ -32,8 +45,12 @@ nav a{font-size:14px;font-weight:700;color:var(--mute);text-decoration:none;bord
 .hero h1{font-size:clamp(44px,11vw,92px);margin:14px auto 0;max-width:12ch}
 .hero h1 em{font-style:normal;color:var(--y);display:block;white-space:nowrap}
 .hero p.lede{font-size:18px;color:#d6d1c5;max-width:30ch;margin:16px auto 0}
-.proof{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:14px;font-size:13px;font-weight:700;color:var(--mute)}
-.proof span::before{content:'';display:inline-block;width:6px;height:6px;background:var(--y);margin-right:8px;vertical-align:2px}
+.proof{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:14px;
+  font-size:12.5px;font-weight:700;color:var(--mute)}
+/* The marker is its own flex child, so a line that wraps indents under the
+   words rather than under the square. */
+.proof span{display:flex;align-items:flex-start;gap:8px;max-width:30ch;text-align:left;line-height:1.4}
+.proof span::before{content:'';flex:none;width:6px;height:6px;background:var(--y);margin-top:6px}
 
 /* phone with postcard */
 .stage{position:relative;margin:40px auto 0;width:280px;height:560px}
@@ -181,7 +198,7 @@ form.pf.open{display:grid}
     <div class="kick">VybeChek by AfroCue</div>
     <h1 class="disp">At a party? <em>Do a VybeChek.</em></h1>
     <p class="lede">The social way to share moments at parties, and document your night without the effort.</p>
-    <div class="proof"><span>First edition at Chibyverse South Social</span><span>Built by AfroCue, Lagos nightlife media</span></div>
+    <div class="proof"><span>Built by AfroCue, Lagos nightlife media</span></div>
 
     <div class="stage">
       <div class="chip a">Scan your ticket tag</div>
@@ -207,24 +224,35 @@ form.pf.open{display:grid}
     <div class="steps">
       <div class="step" data-r>
         <div class="vis"><div class="band"><span>VYBECHEK</span><div class="qr"><img src="/assets/vybechek-qr.png" alt=""></div><span>VYBECHEK</span></div></div>
-        <div class="tx"><div class="n">01</div><h3>Scan your ticket tag.</h3><p>The QR is on your wrist. Point your camera at it.</p></div>
+        <div class="tx"><div class="n">01</div><h3>Scan your ticket tag.</h3><p>The QR is on your ticket tag. Point your camera at it.</p></div>
       </div>
       <div class="step" data-r>
         <div class="vis"><div class="quiz">
-          <div class="q">How are you partying tonight?</div>
-          <div class="o">Just me</div>
-          <div class="o on">Me and my babe</div>
-          <div class="o">Me and a group</div>
+          <div class="q">How did you get in?</div>
+          <div class="o">Online ticket</div>
+          <div class="o on">At the door</div>
+          <div class="o">Guest list</div>
         </div></div>
-        <div class="tx"><div class="n">02</div><h3>Answer a few questions.</h3><p>Quick ones about your night. Then add a photo of your view.</p></div>
+        <div class="tx"><div class="n">02</div><h3>Answer a few questions.</h3><p>How you got in, which DJ you came for, then a photo of your view.</p></div>
       </div>
       <div class="step" data-r>
         <div class="vis">
           <div class="mini one" style="background-image:url('/assets/vybechek-card-sunday-service.jpg')"><b>Amaka<small>DID A VYBECHEK AT</small><i>Sunday Service</i></b></div>
           <div class="mini two" style="background-image:url('/assets/vybechek-card-group-collective.jpg')"><b>Chibueze<small>DID A VYBECHEK AT</small><i>Group Collective</i></b></div>
         </div>
-        <div class="tx"><div class="n">03</div><h3>Get your postcard from the night.</h3><p>A picture postcard with your name and the party already on it. Post it or keep it.</p></div>
+        <div class="tx"><div class="n">03</div><h3>Get your postcard from the night.</h3><p>Your name, the party and the hour you turned up, already on it. Post it or keep it.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section class="stamps" data-r>
+    <div class="kick">The stamp</div>
+    <h2 class="disp" style="font-size:clamp(28px,6.4vw,44px);margin:10px 0 0">Your card knows when you turned up.</h2>
+    <p>Every postcard carries the hour you did your VybeChek, kept by our clock rather than your phone, so nobody can back-date a night they missed.</p>
+    <div class="stamprow">
+      <span>OPENER</span><span>EARLYGANZA</span><span>WARMER UP</span><span>PUNCTUALITY PREFECT</span>
+      <span class="on">PRIME TIMER</span><span>PEAK VULTURE</span><span>DRAW DODGER</span>
+      <span>ENCORE CHASER</span><span>NIGHT SHIFT</span><span>LIGHTS ON</span>
     </div>
   </section>
 
@@ -233,7 +261,7 @@ form.pf.open{display:grid}
       <div>
         <div class="kick">The party draw</div>
         <h2 class="disp">Win prizes without stressing.</h2>
-        <p>A fun new way to engage with the night. Enter the draw and win from a pool of prizes. It's fair for everyone: winners are picked at random.</p>
+        <p>Enter the draw and win from a pool of prizes. Winners are picked at random at a time the party sets, and then <b>everybody is emailed the result</b>, whether they won or not, with the winners listed. Nobody has to take our word for it.</p>
       </div>
       <div class="ticket">
         <div class="k">Party draw</div>
@@ -243,6 +271,7 @@ form.pf.open{display:grid}
         <div class="row"><span>Entry</span><span>Your VybeChek</span></div>
         <div class="row"><span>Prizes</span><span>From the pool</span></div>
         <div class="row"><span>Winners</span><span>Picked at random</span></div>
+        <div class="row"><span>Result</span><span>Emailed to everyone</span></div>
       </div>
     </div>
   </section>
@@ -251,8 +280,12 @@ form.pf.open{display:grid}
 <div class="close" data-r>
   <div class="wrap">
     <h2 class="disp">Beyond the dance floor.</h2>
-    <div class="trio"><div>Get a keepsake</div><div>Win prizes</div><div>Back to the dance floor</div></div>
-    <div class="look">At a VybeChek party? Look for the QR on your wristband.</div>
+    <div class="trio">
+      <div>Get a keepsake<small>A postcard from the night, with your name on it.</small></div>
+      <div>Win prizes<small>Every guest is emailed the result, win or not.</small></div>
+      <div>Back to the dance floor<small>Under a minute. Then put the phone away.</small></div>
+    </div>
+    <div class="look">At a VybeChek party? Look for the QR on your ticket tag.</div>
   </div>
 </div>
 
@@ -261,7 +294,18 @@ form.pf.open{display:grid}
     <div class="box" data-r>
       <div class="kick">For parties</div>
       <h2 class="disp">Get VybeChek at your party.</h2>
-      <p class="sub">Tell us about your party and we'll bring VybeChek to your night.</p>
+      <p class="sub">It costs you nothing to run. We hand you a QR for your ticket tags, and your guests do the rest on their own phones.</p>
+
+      <div class="gets">
+        <div><b>Your guest list</b><span>Every name, email and Instagram handle, yours to keep.</span></div>
+        <div><b>Who they came for</b><span>Which DJ set pulled them in, ranked by the end of the night.</span></div>
+        <div><b>How they got in</b><span>Online ticket, at the door or guest list, counted for you.</span></div>
+        <div><b>Postcards they post</b><span>Your party on their story, tagging you, all night.</span></div>
+        <div><b>A live page</b><span>Watch the count climb while the party is still on.</span></div>
+        <div><b>The morning after</b><span>One email with the night's numbers and who won what.</span></div>
+      </div>
+
+      <p class="sub">The draw runs itself at whatever time you pick, and every guest is emailed the result.</p>
       <button type="button" class="btn" id="openForm" data-open>Get VybeChek at your party</button>
 
       <form class="pf" id="pf" novalidate>
