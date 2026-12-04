@@ -98,12 +98,19 @@
   body.cob-on{--ac-nav-h:58px}
   body.cob-on .cob{position:fixed;left:0;right:0;top:0;z-index:70;height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;
     padding:0 18px;background:rgba(10,10,10,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-  .cob-p{height:40px;width:auto;display:block}
+  /* The party's wordmark. 28px keeps a long script mark in balance with the
+     VybeChek side; the width cap is there so a very wide one shrinks to fit
+     rather than squeezing the right of the bar. */
+  /* The party's wordmark. Width does the limiting, not height: a long script
+     mark gets capped and sits shorter inside the box, while a compact one
+     keeps the full height. One flat height made one of them tower and the
+     other look like an afterthought. */
+  .cob-p{height:34px;width:auto;max-width:44vw;object-fit:contain;object-position:left center;display:block}
   .cob-a{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--fine);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
   .cob-a img{height:22px;width:auto;display:block;border-radius:4px}
   body.cob-on.cob-2{--ac-nav-h:76px}
   body.cob-on.cob-2 .cob{height:76px;justify-content:center}
-  body.cob-on.cob-2 .cob-p{height:58px}
+  body.cob-on.cob-2 .cob-p{height:42px;max-width:74vw;object-position:center}
   body.cob-on.cob-2 .cob-a{display:none}
   .byac{display:none}
   body.cob-on.cob-2 .byac{display:flex;align-items:center;justify-content:center;gap:6px;margin:-4px 0 10px;color:var(--fine);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
@@ -323,9 +330,13 @@
   /* Phone and Instagram share a row, since both are optional. */
   .two-up{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .two-up .ig{margin-bottom:12px}
-  @media (max-width:360px){.two-up{grid-template-columns:1fr;gap:0}}
+  /* 360px phones keep the two fields side by side: stacking them there cost a
+     whole row and pushed the button off the screen. Below that they stack. */
+  @media (max-width:339px){.two-up{grid-template-columns:1fr;gap:0}}
   /* The postcard, filling in as they type. Shows the lower part of the real card. */
   .pv{margin-bottom:12px}
+  /* Sits tight under the phone and Instagram row it refers to. */
+  .optnote{margin:-4px 0 12px}
   /* On the draw step every part gives up a little so the button is in view
      without scrolling. The postcard keeps the most, because it is the point. */
   #q6 .tix-note{margin-bottom:10px}
@@ -355,11 +366,18 @@
   /* An SE and anything shorter. The postcard and its clock stay, at the size
      that keeps the button on the screen without anybody scrolling for it. */
   @media (max-height:720px){
-    #q6 .pv-c{width:67%;max-width:240px}
-    #q6 .pv-k{font-size:9.5px;letter-spacing:.08em}   /* one line, not two */
+    #q6 .pv-c{width:63%;max-width:226px}
+    #q6 .pv{margin-bottom:6px}
+    #q6 .pv-cd{margin-top:3px}
     #q6 .pv-cd span{font-size:9.5px}
     #q6 .pv-cd b{font-size:11px}
     #q6 .pv-cd i{font-size:9.5px;margin-top:1px}
+    #q6 .ig{margin-bottom:5px}
+    #q6 .ig label{margin-bottom:3px}
+    #q6 .optnote{margin:-6px 0 8px}
+    #q6 .tix{min-height:44px}
+    #q6 .tix-note{margin-bottom:6px;font-size:10.5px}
+    #q6 .cta{margin-top:6px}
   }
   .pv-k{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--fine);margin-bottom:8px;text-align:center}
   /* Small and centred. The postcard is the point of this step, but the name,
@@ -927,7 +945,7 @@
           </div>
         </div>
       </div>
-      <p class="tix-note" style="margin:-4px 0 12px">Phone and Instagram are optional.</p>
+      <p class="tix-note optnote">Phone and Instagram are optional.</p>
 
       <label class="tix" id="drawTix">
         <span class="tix-stub" aria-hidden="true"></span>
