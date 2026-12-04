@@ -98,12 +98,19 @@
   body.cob-on{--ac-nav-h:58px}
   body.cob-on .cob{position:fixed;left:0;right:0;top:0;z-index:70;height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;
     padding:0 18px;background:rgba(10,10,10,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-  .cob-p{height:40px;width:auto;display:block}
+  /* The party's wordmark. 28px keeps a long script mark in balance with the
+     VybeChek side; the width cap is there so a very wide one shrinks to fit
+     rather than squeezing the right of the bar. */
+  /* The party's wordmark. Width does the limiting, not height: a long script
+     mark gets capped and sits shorter inside the box, while a compact one
+     keeps the full height. One flat height made one of them tower and the
+     other look like an afterthought. */
+  .cob-p{height:34px;width:auto;max-width:44vw;object-fit:contain;object-position:left center;display:block}
   .cob-a{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--fine);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
   .cob-a img{height:22px;width:auto;display:block;border-radius:4px}
   body.cob-on.cob-2{--ac-nav-h:76px}
   body.cob-on.cob-2 .cob{height:76px;justify-content:center}
-  body.cob-on.cob-2 .cob-p{height:58px}
+  body.cob-on.cob-2 .cob-p{height:42px;max-width:74vw;object-position:center}
   body.cob-on.cob-2 .cob-a{display:none}
   .byac{display:none}
   body.cob-on.cob-2 .byac{display:flex;align-items:center;justify-content:center;gap:6px;margin:-4px 0 10px;color:var(--fine);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
@@ -180,7 +187,11 @@
   .ph-at{font-size:6.5px;font-weight:800;letter-spacing:.14em;margin-top:5px;color:var(--white)}
   .ph-pt{font-family:var(--display);font-weight:900;font-size:13px;line-height:1.05;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ph-u{font-size:6.5px;font-weight:700;letter-spacing:.1em;color:var(--fine);margin-top:7px}
-  .ph-fl{flex:0 0 auto;align-self:center;width:46px;aspect-ratio:4/5;border-radius:5px;background:#222 center/cover}
+  /* The frame holds its place from the start but shows nothing until the
+     night's own flyer has finished loading. No grey box, no old picture. */
+  .ph-fl{flex:0 0 auto;align-self:center;width:46px;aspect-ratio:4/5;border-radius:5px;background:center/cover;
+    opacity:0;transition:opacity .25s ease}
+  .ph-fl.on{opacity:1}
   .card-logo{display:none;margin-top:auto;padding-top:14px;text-align:center}
   .card-logo.show{display:block}
   .card-logo img{height:19px;width:auto;max-width:42%;opacity:.7}
@@ -287,6 +298,16 @@
     font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--fine)}
   .inft-stub{flex:0 0 10px;height:26px;border-radius:3px;background:var(--line-hi)}
   @media (prefers-reduced-motion:reduce){.intick{animation:none}}
+  /* A present, waiting to be opened. It is the whole message of this screen,
+     so it carries it instead of a paragraph: something is coming at the draw. */
+  .gift{width:76px;height:76px;margin:0 0 14px;transform-origin:50% 92%;animation:giftRock 2.6s ease-in-out infinite}
+  .gift svg{width:100%;height:100%;fill:none;stroke:var(--yellow);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+  .gift .g-lid{transform-box:fill-box;transform-origin:50% 100%;animation:giftLid 2.6s ease-in-out infinite}
+  @keyframes giftRock{0%,54%,100%{transform:rotate(0)}61%{transform:rotate(-7deg)}70%{transform:rotate(6deg)}79%{transform:rotate(-3deg)}88%{transform:rotate(1deg)}}
+  @keyframes giftLid{0%,54%,100%{transform:translateY(0)}63%{transform:translateY(-3px)}72%{transform:translateY(-1px)}81%{transform:translateY(-2px)}90%{transform:translateY(0)}}
+  /* The small one, sitting in the line under the postcard. */
+  .gift.sm{display:inline-block;width:21px;height:21px;margin:0 6px 0 0;vertical-align:-5px}
+  @media (prefers-reduced-motion:reduce){.gift,.gift .g-lid{animation:none}}
   /* The draw, as a thin ticket stub. It says what it is and gets out of the
      way, so the postcard below it is what fills the screen. */
   .tix{display:flex;align-items:center;margin:2px 0 8px;padding:0;cursor:pointer;
@@ -309,9 +330,13 @@
   /* Phone and Instagram share a row, since both are optional. */
   .two-up{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .two-up .ig{margin-bottom:12px}
-  @media (max-width:360px){.two-up{grid-template-columns:1fr;gap:0}}
+  /* 360px phones keep the two fields side by side: stacking them there cost a
+     whole row and pushed the button off the screen. Below that they stack. */
+  @media (max-width:339px){.two-up{grid-template-columns:1fr;gap:0}}
   /* The postcard, filling in as they type. Shows the lower part of the real card. */
   .pv{margin-bottom:12px}
+  /* Sits tight under the phone and Instagram row it refers to. */
+  .optnote{margin:-4px 0 12px}
   /* On the draw step every part gives up a little so the button is in view
      without scrolling. The postcard keeps the most, because it is the point. */
   #q6 .tix-note{margin-bottom:10px}
@@ -320,7 +345,8 @@
   #q6 .cta{margin-top:12px}
   #q6 .fine-note{font-size:11.5px;margin-top:9px}
   @media (max-height:860px){
-    #q6 .pv-c{aspect-ratio:1080/430}
+    #q6 .pv-c{aspect-ratio:1080/430;width:78%;max-width:272px}
+    #q6 .pv-cd{margin-top:5px}
     #q6 .tix{min-height:50px}
     #q6 .tix-t{font-size:14px}
     #q6 .tix-note{font-size:11px;margin-bottom:8px}
@@ -329,15 +355,57 @@
     #q6 .ig{margin-bottom:7px}
     #q6 .ig label{font-size:11px;margin-bottom:4px}
     #q6 .ig input{padding:12px 14px}
+    /* The shorthand above resets the left padding, and the @ then sits on
+       top of whatever they type. Put the room back, the same 32px as the
+       base rule: at 30px the first letter still touches the @. */
+    #q6 .at input{padding-left:32px}
     #q6 .cta{margin-top:9px}
     /* The small print is in the welcome email too, so the button wins the room. */
     #q6 .fine-note{display:none}
   }
-  .pv-k{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--fine);margin-bottom:8px}
-  .pv-c{position:relative;aspect-ratio:1080/440;border-radius:var(--r);overflow:hidden;border:1px solid var(--line-hi);background:#0d0d0c}
+  /* An SE and anything shorter. The postcard and its clock stay, at the size
+     that keeps the button on the screen without anybody scrolling for it. */
+  @media (max-height:720px){
+    #q6 .pv-c{width:63%;max-width:226px}
+    #q6 .pv{margin-bottom:6px}
+    #q6 .pv-cd{margin-top:3px}
+    #q6 .pv-cd span{font-size:9.5px}
+    #q6 .pv-cd b{font-size:11px}
+    #q6 .pv-cd i{font-size:9.5px;margin-top:1px}
+    #q6 .ig{margin-bottom:5px}
+    #q6 .ig label{margin-bottom:3px}
+    #q6 .optnote{margin:-6px 0 8px}
+    #q6 .tix{min-height:44px}
+    #q6 .tix-note{margin-bottom:6px;font-size:10.5px}
+    #q6 .cta{margin-top:6px}
+  }
+  .pv-k{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--fine);margin-bottom:8px;text-align:center}
+  /* Small and centred. The postcard is the point of this step, but the name,
+     the email and the button all have to be in view at the same time, so the
+     window takes about a fifth of the screen instead of the full width. */
+  .pv-c{position:relative;width:78%;max-width:280px;margin:0 auto;aspect-ratio:1080/440;border-radius:var(--r);overflow:hidden;border:1px solid var(--line-hi);background:#0d0d0c}
+  /* Under it, the clock. Small, because the countdown on the ticket above is
+     the loud one; this is only there so it is in view while they type. */
+  .pv-cd{display:none;margin:7px 0 0;text-align:center}
+  .pv-cd.show{display:block}
+  .pv-cd span{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--fine)}
+  .pv-cd b{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--mute);font-variant-numeric:tabular-nums}
+  .pv-cd i{display:block;font-style:normal;font-size:10px;font-weight:600;letter-spacing:.02em;color:var(--fine);margin-top:2px}
   /* The window opens at y=1180 of the 1080x1920 card, so the whole floating
      panel sits inside it with room above and below. */
-  .pv-c canvas{display:block;width:100%;margin-top:-109.3%}
+  .pv-c canvas{display:block;width:100%;margin-top:-109.3%;opacity:0;transition:opacity .2s ease}
+  .pv-c.on canvas{opacity:1}
+  /* Until the night's own flyer is actually in the card, the window says it
+     is loading rather than showing a postcard with a hole where the flyer
+     goes. Same bar as the one on the way in. */
+  .pv-load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+  .pv-c.on .pv-load{display:none}
+  .pv-load span{font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--fine)}
+  .pv-load i{position:relative;display:block;width:72px;height:2.5px;border-radius:3px;background:var(--line-hi);overflow:hidden}
+  .pv-load i::after{content:'';position:absolute;top:0;height:100%;width:42%;border-radius:3px;background:var(--yellow);
+    animation:pvRun 1.15s ease-in-out infinite}
+  @keyframes pvRun{from{left:-42%}to{left:100%}}
+  @media (prefers-reduced-motion:reduce){.pv-load i::after{animation:none;left:0;width:100%}}
   /* The time: hour and minutes, each with an up and a down. */
   .tm{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 16px}
   .tm-col{display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -443,6 +511,17 @@
     background:rgba(255,255,255,0.25);cursor:pointer;backdrop-filter:blur(4px);
   }
   .shutter:active{transform:translateX(-50%) scale(.94)}
+  /* Front or back. Sits beside the shutter, out of the way of the frame. */
+  .flip{
+    position:absolute;right:14px;bottom:25px;width:44px;height:44px;border-radius:50%;padding:0;
+    border:1.5px solid rgba(255,255,255,0.5);background:rgba(10,10,10,0.42);color:#fff;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(4px);
+  }
+  .flip svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .flip:active{transform:scale(.92)}
+  .flip[disabled]{opacity:.45}
+  /* The front camera is shown as a mirror, the way every phone shows it. */
+  .live video.mir{transform:scaleX(-1)}
 
   .shot-prev{display:none;position:relative;margin-bottom:12px}
   .shot-prev.show{display:block}
@@ -532,7 +611,10 @@
     body.lock .at input{padding-left:32px}
     body.lock .btnrow .cta{flex:1 1 0;width:auto;min-width:0}
     body.lock.isclosed .prog{display:none}
-    body.lock .cardnote{display:none}
+    /* On a phone this line is the one thing under the card, so it is small
+       and quiet, but it stays: the coach bubble says to save and post, and
+       this is the reminder that the postcard is in their inbox as well. */
+    body.lock .cardnote{display:block;font-size:11px;margin-top:6px}
 
     /* done screen: the card is the page */
     body.lock.done .prog{display:none}
@@ -828,27 +910,21 @@
          The draw sits in its own box. Under it, their name and email, with
          the postcard filling in as they type. -->
     <section class="step" id="q6">
-      <label class="tix" id="drawTix">
-        <span class="tix-stub" aria-hidden="true"></span>
-        <span class="tix-mid">
-          <span class="tix-k" id="drawK">Tonight&rsquo;s draw</span>
-          <span class="tix-t" id="drawQ">A pool of prizes tonight</span>
-        </span>
-        <input type="checkbox" id="drawOpt" checked onchange="drawTick()">
-        <span class="ck" aria-hidden="true"></span>
-      </label>
-      <p class="tix-note" id="drawHint">Winners are drawn automatically and everyone is emailed the result.</p>
-      <ul class="dlist" id="drawList"></ul>
-
-      <div class="pv">
-        <div class="pv-k">We are going to generate your postcard</div>
-        <div class="pv-c"><canvas id="pvCanvas" width="1080" height="1920"></canvas></div>
-      </div>
-
+      <!-- The name first, the postcard right under it so the name lands on the
+           card as they type, then the rest of the details, and the draw last so
+           it is the thing they read just before they tap. -->
       <div class="ig">
         <label for="fname">What should we call you?</label>
         <input type="text" id="fname" placeholder="Femi" autocomplete="given-name" oninput="typedName()">
       </div>
+
+      <div class="pv">
+        <div class="pv-c" id="pvBox"><canvas id="pvCanvas" width="1080" height="1920"></canvas>
+          <div class="pv-load" aria-hidden="true"><i></i><span>Loading your postcard</span></div>
+        </div>
+        <p class="pv-cd" id="pvCd"><span id="pvCdL">Draw in</span> <b id="pvCdT">--:--:--</b><i>Check your email for the result</i></p>
+      </div>
+
       <div class="ig">
         <label for="email">Your email</label>
         <input type="email" id="email" placeholder="you@email.com" autocomplete="email"
@@ -869,7 +945,19 @@
           </div>
         </div>
       </div>
-      <p class="tix-note" style="margin:-4px 0 0">Phone and Instagram are optional.</p>
+      <p class="tix-note optnote">Phone and Instagram are optional.</p>
+
+      <label class="tix" id="drawTix">
+        <span class="tix-stub" aria-hidden="true"></span>
+        <span class="tix-mid">
+          <span class="tix-k" id="drawK">Tonight&rsquo;s draw</span>
+          <span class="tix-t" id="drawQ">A pool of prizes tonight</span>
+        </span>
+        <input type="checkbox" id="drawOpt" checked onchange="drawTick()">
+        <span class="ck" aria-hidden="true"></span>
+      </label>
+      <p class="tix-note" id="drawHint">You have been entered to win from a pool of prizes.</p>
+      <ul class="dlist" id="drawList"></ul>
 
       <div class="hp" aria-hidden="true"><label for="hpWeb">Website</label><input type="text" id="hpWeb" tabindex="-1" autocomplete="off"></div>
       <button class="cta" id="detNext" onclick="detailsNext()">Next, your photo &rarr;</button>
@@ -886,6 +974,9 @@
       <div class="live" id="live">
         <video id="vid" playsinline muted autoplay></video>
         <button class="shutter" id="shutter" onclick="snap()" aria-label="Take photo"></button>
+        <button class="flip" id="flipCam" type="button" onclick="flipCamera()" aria-label="Switch camera">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 0 1 15.3-5.3L21 8"/><path d="M21 4v4h-4"/><path d="M21 13a9 9 0 0 1-15.3 5.3L3 16"/><path d="M3 20v-4h4"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
       </div>
 
       <div id="shotPrev" class="shot-prev">
@@ -919,7 +1010,16 @@
          The word that they are in, and what happens at the draw, before the postcard. -->
     <section class="step" id="q8">
       <div class="inwrap">
-        <div class="intick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></div>
+        <div class="gift" id="inGift" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <g class="g-lid"><rect x="4.5" y="14" width="39" height="8.5" rx="2.4"/></g>
+            <rect x="8.5" y="22.5" width="31" height="19.5" rx="2.4"/>
+            <path d="M24 14.5v27.5"/>
+            <path d="M24 14c-3.4-6.4-10.4-5-9.6-1.2.6 2.7 5.6 3 9.6 1.2z"/>
+            <path d="M24 14c3.4-6.4 10.4-5 9.6-1.2-.6 2.7-5.6 3-9.6 1.2z"/>
+          </svg>
+        </div>
+        <div class="intick" id="inTick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></div>
         <div class="slabel" id="inK">Tonight&rsquo;s draw</div>
         <h2 class="inh" id="inH">You are in.</h2>
         <p class="ins" id="inS"></p>
@@ -1005,7 +1105,11 @@ var EVENT = {
      Postcard: 1 = on the panel's last line, ahead of AfroCue. 2 = large at the top of the photo. */
   logo_bar:        1,
   logo_card:       1,
-  flyer_url:       '/chibyverse_flyer.jpeg',
+  /* No flyer named here, on purpose. The sheet names the flyer for the night,
+     and any URL typed in this block would put a previous night's picture on
+     screen for the second before the sheet answers. Blank means the frame
+     stays empty until the real one has loaded. Do not fill this in. */
+  flyer_url:       '',
   /* Until the sheet answers, the page names no prize at all. The sheet decides
      whether they are listed (prizes_shown yes) or kept back (prizes_shown no). */
   reward_name:     '',
@@ -1119,11 +1223,42 @@ function lift(){
    them, and the wait is capped so a slow or missing image cannot hold the
    page shut. */
 function liftWhenPainted(cap){
-  var started = Date.now(), limit = cap || 1500;
+  var started = Date.now(), limit = cap || 4200;
   (function poll(){
-    if (accentSettled || accentDone || Date.now() - started > limit) return lift();
+    var colour = accentSettled || accentDone;
+    if ((colour && flyerReady) || Date.now() - started > limit) return lift();
     setTimeout(poll, 70);
   })();
+}
+
+/* ── the flyer on the phone preview ─────────────────────────────
+   One rule, and it is locked: a flyer appears only once that exact file
+   has finished loading. Nothing half-drawn, nothing cached from another
+   night, nothing from the block above. The frame holds its space and
+   stays blank until the real picture is in hand, and stays blank if the
+   file never arrives, because a wrong picture is worse than none. */
+var flyerUp = '', flyerWant = null, flyerReady = false;
+function flyerPaint(){
+  var pf = document.getElementById('phFlyer');
+  if (!pf) { flyerReady = true; return; }
+  var src = EVENT.flyer_url || '';
+  if (src === flyerWant) return;          /* already up, or already loading */
+  flyerWant = src;
+  if (!src) {
+    pf.style.backgroundImage = '';
+    pf.classList.remove('on');
+    flyerUp = '';
+    flyerReady = true;                    /* the sheet names none: nothing to wait for */
+    return;
+  }
+  loadImg(src).then(function(img){
+    if (flyerWant !== src) return;        /* the sheet changed it while this one loaded */
+    if (!img) { console.warn('[vybechek] flyer did not load, frame left empty: ' + src); flyerReady = true; return; }
+    pf.style.backgroundImage = 'url("' + src + '")';
+    pf.classList.add('on');
+    flyerUp = src;
+    flyerReady = true;
+  }).catch(function(){ flyerReady = true; });
 }
 function accentFrom(img, which){
   if (accentDone) return;
@@ -1280,8 +1415,7 @@ function paintConfig(){
     if (EVENT.party_photo) { scr.style.backgroundImage = 'url("' + EVENT.party_photo + '")'; scr.classList.add('has-photo'); }
     else { scr.style.backgroundImage = ''; scr.classList.remove('has-photo'); }
   }
-  var pf = document.getElementById('phFlyer');
-  if (pf) pf.style.backgroundImage = EVENT.flyer_url ? 'url("' + EVENT.flyer_url + '")' : '';
+  flyerPaint();
   /* Sponsored by: only when the sheet has sponsors. A logo if there is one, the name if not. */
   var sp = (EVENT.sponsors || []).filter(function(x){ return x && (x.name || x.logo); });
   var sbox = document.getElementById('spons'), sl = document.getElementById('sList');
@@ -1365,17 +1499,38 @@ function drawMs(){
   /* Lagos is UTC+1. A draw before noon belongs to the next morning. */
   return Date.UTC(+m[1], +m[2] - 1, +m[3] + (h < 12 ? 1 : 0), h - 1, +(t[2] || 0));
 }
+/* The same clock, small, under the postcard on the form step, so the time
+   left and where the result goes are both in view while they are typing. */
+function pvClock(label, value){
+  var el = document.getElementById('pvCd');
+  if (!el) return;
+  el.classList.toggle('show', !!value);
+  if (!value) return;
+  set('pvCdL','textContent', label);
+  set('pvCdT','textContent', value);
+}
 function tickCountdown(){
   var st = EVENT.state || 'live';
-  if (st !== 'before' && st !== 'live' && st !== 'closing') return;
+  if (st !== 'before' && st !== 'live' && st !== 'closing') { pvClock('', ''); return; }
   var at = drawMs();
-  if (!at) { set('wCd','textContent', EVENT.draw_time || ''); set('wCdL','textContent', 'Drawn at'); return; }
+  if (!at) {
+    set('wCd','textContent', EVENT.draw_time || ''); set('wCdL','textContent', 'Drawn at');
+    pvClock('Drawn at', EVENT.draw_time || '');
+    return;
+  }
   var ms = at - Date.now();
   if (EVENT.start_ms && st === 'before' && EVENT.start_ms <= Date.now()) { EVENT.start_ms = 0; loadConfig(); }
-  if (ms <= 0) { set('wCd','textContent', '00:00:00'); if (!EVENT._asked) { EVENT._asked = true; loadConfig(); } return; }
+  if (ms <= 0) {
+    set('wCd','textContent', '00:00:00');
+    pvClock('Drawing now', '00:00:00');
+    if (!EVENT._asked) { EVENT._asked = true; loadConfig(); }
+    return;
+  }
   var t = Math.floor(ms / 1000), d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600),
       mi = Math.floor(t % 3600 / 60), sec = t % 60, p = function(x){ return (x < 10 ? '0' : '') + x; };
-  set('wCd','textContent', (d ? d + 'd ' : '') + p(h) + ':' + p(mi) + ':' + p(sec));
+  var clock = (d ? d + 'd ' : '') + p(h) + ':' + p(mi) + ':' + p(sec);
+  set('wCd','textContent', clock);
+  pvClock('Draw in', clock);
   var cdEl = document.getElementById('wCd'); if (cdEl) cdEl.classList.toggle('dd', d > 0);
 }
 
@@ -1494,7 +1649,9 @@ function buildDraw(){
   } else {
     set('drawK','textContent', 'Tonight\u2019s draw');
     set('drawQ','textContent', 'A pool of prizes tonight');
-    set('drawHint','textContent', 'At ' + at + ' the winners are emailed automatically and everybody sees the result. It is a transparent process.');
+    /* The clock under the postcard already says the time and where the result
+       goes, so this line does not say it a second time. */
+    set('drawHint','textContent', 'You have been entered to win from a pool of prizes.');
   }
   var tix = document.getElementById('drawTix'), box = document.getElementById('drawOpt');
   if (tix) { tix.style.display = open ? '' : 'none'; if (box) box.disabled = !open; }
@@ -1502,20 +1659,35 @@ function buildDraw(){
   ul.style.display = lines.length ? '' : 'none';
   ul.innerHTML = '';
   lines.forEach(function(t){ var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+  /* If the flyer arrived after they had already reached this step, the
+     preview is holding the old set. Draw it again with the new one. */
+  if (current === 6) { try { prewarm().then(paintPreview); } catch(e){} }
 }
 /* The postcard under the draw box, drawn again as they type their name. */
 var pvT = null;
 function paintPreview(){
   var cv = document.getElementById('pvCanvas'); if (!cv || !assetsP) return;
-  assetsP.then(function(a){
+  var mine = assetsP;
+  mine.then(function(a){
+    if (assetsP !== mine) return;        /* a newer set is on its way, keep the bar up */
     try { if (a[1]) accentFrom(a[1], 'flyer'); } catch(e){}
-    try { draw(cv.getContext('2d'), cv, null, a[0], a[1], a[3], styleNow, true, a[2]); } catch(e){ console.warn('[vybechek] preview:', e); }
+    try { draw(cv.getContext('2d'), cv, null, a[0], a[1], a[3], styleNow, true, a[2]); }
+    catch(e){ console.warn('[vybechek] preview:', e); return; }
+    /* Uncover it only when the set we just drew from was baked with the flyer
+       the sheet names now. Anything else and a rebuild is already coming, so
+       the bar stays rather than flashing a postcard with the wrong art. */
+    var box = document.getElementById('pvBox');
+    if (box) box.classList.toggle('on', assetsFlyer === (EVENT.flyer_url || ''));
   }).catch(function(){});
 }
 function typedName(){
   vals.first_name = document.getElementById('fname').value.trim();
   var eb = document.getElementById('errBox'); if (eb) eb.classList.remove('show');
-  clearTimeout(pvT); pvT = setTimeout(paintPreview, 120);
+  /* The card sits right under the field, so the name has to land on it as
+     they type. The first keystroke paints at once; after that a short gap
+     keeps a fast typist from queueing a redraw per letter. */
+  if (pvT === null) { paintPreview(); pvT = setTimeout(function(){ pvT = null; paintPreview(); }, 90); return; }
+  clearTimeout(pvT); pvT = setTimeout(function(){ pvT = null; paintPreview(); }, 90);
 }
 function detailsOk(){
   var fname = document.getElementById('fname').value.trim();
@@ -1554,6 +1726,24 @@ function pick(key, value, next){
    for it mostly gets denied, and a denial is sticky. If getUserMedia
    is unavailable or refused we fall back to the capture input, which
    opens the phone's own camera app and needs no permission here. */
+var camFace = 'environment';
+
+/* Ask for a sharp 4:3 frame from whichever camera is wanted. Phones that
+   cannot give it fall back to what they have. */
+function camStart(){
+  return navigator.mediaDevices.getUserMedia({
+    video: { facingMode: { ideal: camFace }, width: { ideal: 1920 }, height: { ideal: 1440 } }, audio: false
+  }).then(function(s){
+    stream = s;
+    var v = document.getElementById('vid');
+    v.srcObject = s;
+    v.classList.toggle('mir', camFace === 'user');
+    v.play().catch(function(){});
+    document.getElementById('live').classList.add('show');
+    document.getElementById('shootRow').style.display = 'none';
+  });
+}
+
 function openCamera(){
   var err = document.getElementById('shotErr');
   err.classList.remove('show');
@@ -1562,20 +1752,27 @@ function openCamera(){
     document.getElementById('shotCam').click();
     return;
   }
-  /* Ask for a sharp 4:3 frame. Phones that cannot give it fall back to what they have. */
-  navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1440 } }, audio: false })
-    .then(function(s){
-      stream = s;
-      var v = document.getElementById('vid');
-      v.srcObject = s;
-      v.play().catch(function(){});
-      document.getElementById('live').classList.add('show');
-      document.getElementById('shootRow').style.display = 'none';
-    })
-    .catch(function(e){
-      console.warn('[vybechek] camera denied or unavailable:', e.name);
-      document.getElementById('shotCam').click();
-    });
+  camFace = 'environment';   /* the party first, every time it opens */
+  camStart().catch(function(e){
+    console.warn('[vybechek] camera denied or unavailable:', e.name);
+    document.getElementById('shotCam').click();
+  });
+}
+
+/* Front and back. Permission has already been given by the time this button
+   is on screen, so flipping reopens the stream without a second prompt. A
+   phone with one camera hands back the same one, which is harmless, and if
+   the request fails the old camera comes straight back. */
+function flipCamera(){
+  var b = document.getElementById('flipCam');
+  if (b) b.disabled = true;
+  var was = camFace;
+  camFace = (camFace === 'environment') ? 'user' : 'environment';
+  if (stream) { stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; }
+  camStart()
+    .catch(function(){ camFace = was; return camStart(); })
+    .catch(function(e){ console.warn('[vybechek] camera flip failed:', e && e.name); })
+    .then(function(){ if (b) b.disabled = false; });
 }
 
 function stopCamera(){
@@ -1593,7 +1790,11 @@ function snap(){
   if (vw / vh > 3 / 4) cw = Math.round(vh * 3 / 4); else ch = Math.round(vw * 4 / 3);
   var c = document.createElement('canvas');
   c.width = cw; c.height = ch;
-  c.getContext('2d').drawImage(v, Math.round((vw - cw) / 2), Math.round((vh - ch) / 2), cw, ch, 0, 0, cw, ch);
+  var g = c.getContext('2d');
+  /* The front camera is shown as a mirror, so the photo is saved as a mirror
+     too. Anything else and the picture is not the one they framed. */
+  if (camFace === 'user') { g.translate(cw, 0); g.scale(-1, 1); }
+  g.drawImage(v, Math.round((vw - cw) / 2), Math.round((vh - ch) / 2), cw, ch, 0, 0, cw, ch);
   c.toBlob(function(b){
     if (!b) return;
     addShot(new File([b], 'vybechek.jpg', { type: 'image/jpeg' }));
@@ -1801,30 +2002,37 @@ function finish(already, state){
   go(8);
 
   var inDraw = !state || state === 'live';
+  /* Someone entering a second time with the same email still gets their
+     postcard, but nothing is added to the sheet and no second welcome email
+     goes out, so the heading must not tell them they have just been entered. */
   set('doneH','textContent', inDraw ? (already ? 'You are already in, ' : 'You are in, ') + vals.first_name + '.' : 'Thanks, ' + vals.first_name + '.');
-  /* What happens next, said plainly under the heading. */
   var dt = EVENT.draw_time || 'the draw time';
-  set('doneS','textContent',
-    inDraw ? 'You have been entered into the draw. Check your phone by ' + dt + ' to see if you won. We email everyone the result.'
-    : state === 'early' || state === 'before' ? 'It is not party night yet, so this one is not in the draw. Do it again on the night.'
-    : state === 'out' ? 'You are not in tonight\u2019s draw. Your postcard is still yours.'
+  /* One line, not a paragraph. The present above it carries the rest: there
+     is something coming, and the email at the draw time is where it lands. */
+  var line = inDraw
+      ? 'Check your email at ' + dt + ' to see what you won.'
+    : state === 'early' || state === 'before' ? 'Not party night yet, so this one is not in the draw.'
+    : state === 'out'  ? 'Not in tonight\u2019s draw. Your postcard is still yours.'
     : state === 'drawn' || state === 'over' ? 'The draw has been held. Your postcard is still yours.'
-    : 'Entries had closed, so this one is not in the draw. Your postcard is still yours.');
+    : 'Entries had closed. Your postcard is still yours.';
+  /* The same thing on the card screen, with the postcard mentioned once: on a
+     second go that copy is already in the first email, so it is left out. */
+  vals._note = !inDraw ? line
+    : already ? line
+    : 'Your postcard is in your email. Check it at ' + dt + ' to see what you won.';
+  set('doneS','textContent', line);
   set('inH','textContent', document.getElementById('doneH').textContent);
-  set('inS','textContent', document.getElementById('doneS').textContent);
+  set('inS','textContent', line);
   set('inK','textContent', inDraw ? 'Tonight\u2019s draw' : 'VybeChek');
   set('inFoot','textContent', [EVENT.party_name || '', cardDate()].filter(String).join(' \u00b7 '));
+  /* The present for anyone in the draw, the plain tick for anyone who is not. */
+  var gf = document.getElementById('inGift'), tk = document.getElementById('inTick');
+  if (gf) gf.style.display = inDraw ? '' : 'none';
+  if (tk) tk.style.display = inDraw ? 'none' : '';
+  vals._gift = inDraw;
+  /* The band under the card repeated all of the above. It is gone. */
   var strip = document.getElementById('inStrip');
-  if (strip) {
-    var rl = EVENT.reward_line || '5 cocktails';
-    strip.innerHTML = inDraw
-      ? (EVENT.prizes_hidden ? 'Winners are' : '<b>' + rl + '</b>,') + ' pulled at random at <b>' + EVENT.draw_time + '</b>. Everyone gets the result by email, win or lose.'
-      : state === 'early'  || state === 'before'
-        ? 'It is not a party night yet. <b>' + EVENT.party_name + '</b> goes live ' + (EVENT.start_label || 'on the night') + '. Do it again then to be in the draw.'
-      : state === 'out'  ? 'You are not in tonight\u2019s draw. Your card is still yours.'
-      : state === 'over' ? 'This one has ended. Your card is still yours.'
-      : 'Entries had closed, so this one was not in the draw. Your card is still yours. Do it earlier next time.';
-  }
+  if (strip) { strip.innerHTML = ''; strip.style.display = 'none'; }
   buildCard();
   uploadPhoto();
 }
@@ -1861,8 +2069,18 @@ function rule(g,x1,x2,y){g.strokeStyle='rgba(255,255,255,0.14)';g.lineWidth=2;g.
    request, instead of waiting for the server to answer. */
 var assetsP = null, cardsP = null;
 
+var assetsFlyer = null;
 function prewarm(){
+  /* The sheet can name the flyer a moment after somebody has started tapping.
+     If it names a different one than the set we baked, that set goes and the
+     cards drawn from it go with it, so a postcard can never carry the wrong
+     night's flyer. */
+  if (assetsP && assetsFlyer !== (EVENT.flyer_url || '')) {
+    assetsP = null; resetCards();
+    var pb = document.getElementById('pvBox'); if (pb) pb.classList.remove('on');
+  }
   if (assetsP) return assetsP;
+  assetsFlyer = EVENT.flyer_url || '';
   var fonts = (document.fonts && document.fonts.load)
     ? Promise.race([
         Promise.all([document.fonts.load('900 100px "Aesthet Nova"'), document.fonts.load('700 30px Figtree')]).catch(function(){}),
@@ -2007,7 +2225,17 @@ function showCards(quiet){
     ask.textContent = 'Post it and tag';
     var tg = document.createElement('b'); tg.textContent = shareTags('instagram').join(' '); ask.appendChild(tg);
   }
-  set('cardNote','textContent', '');
+  /* Said here because this is the screen they are looking at: the postcard is
+     not only on their phone, it is in their inbox as well. */
+  var note = document.getElementById('cardNote');
+  if (note) {
+    note.innerHTML = '';
+    if (vals._gift !== false) {
+      var g = document.getElementById('inGift');
+      if (g) { var sm = g.cloneNode(true); sm.removeAttribute('id'); sm.className = 'gift sm'; sm.style.display = ''; note.appendChild(sm); }
+    }
+    note.appendChild(document.createTextNode(vals._note || 'Your postcard is in your email.'));
+  }
   if (!quiet) { if (current === 5) startCoach(canShare); else coachArgs = [canShare]; }
 }
 
