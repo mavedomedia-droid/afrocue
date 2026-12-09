@@ -349,7 +349,9 @@ var AREAS=[
 }},
 {id:'mail',name:'Mail',sub:'Every email, as it sends today.',html:function(){
   var m=D.mail||{}, s=m.sends;
-  return broken(m)+P('This week',s?S([[s.sent,'sent'],[s.failed,'failed']])+R(Object.keys(s.by).sort(function(a,b){return s.by[b]-s.by[a]}).slice(0,8).map(function(k){return [k,'',String(s.by[k]),'mute']})):'<p class="note">No Sends tab found, so there are no counts yet.</p>')
+  var fl=(s&&s.fails||[]);
+  return broken(m)+(fl.length?P('Failed this week · '+s.failed,R(fl.map(function(f){return [f.to||'(no address)',(f.subject||'')+(f.error?' · '+f.error:'')+' · '+when(f.when),'Failed','bad']})),true):'')
+   +P('This week',s?S([[s.sent,'sent'],[s.failed,'failed']])+R(Object.keys(s.by).sort(function(a,b){return s.by[b]-s.by[a]}).slice(0,8).map(function(k){return [k,'',String(s.by[k]),'mute']})):'<p class="note">No Sends tab found, so there are no counts yet.</p>')
    +P('Every email','<div>'+(m.emails||[]).map(function(e){return '<div class="row"><div><strong>'+esc(e.subject||e.key)+'</strong><small>'+esc(e.key)+(e.internal?' · team only':'')+'</small></div><button class="ghost" type="button" data-prev="'+esc(e.key)+'">Preview</button></div>'}).join('')+'</div><div id="prevBox"></div>',true)
    +ACTS('mail');
 }},
@@ -357,7 +359,7 @@ var AREAS=[
   var sc=D.setclub||{}, v=D.vybechek||{}, c=v.campaign||{};
   return P('Set Club 001',broken(sc)+BAR('RSVPs, yes',sc.yes||0,sc.places||30)+R([['Declined','',String(sc.no||0),'mute'],['Waitlist for 002','',String(sc.waitlist||0),'mute'],['Address',sc.address||'Not set. The RSVP email says the location comes later.',sc.address?'Set':'Add',sc.address?'ok':'bad']]))
    +P('December campaign',R([[c.partner||'No partner set',(c.start||'')+' to '+(c.end||''),c.on==='yes'?'On':'Off',c.on==='yes'?'ok':'mute']]))
-   +P('VybeChek parties',broken(v)+R((v.parties||[]).map(function(p){var k=p.counts||{};return p.error?[p.id,p.error,'Error','bad']:[p.name+' · '+p.edition,k.entries+' in the draw · '+k.cards+' postcards · '+k.won+' winners · '+k.notified+' emailed · draw '+p.draw_time+' · id '+p.id,p.state,p.state==='live'?'ok':'mute']})),true)
+   +P('VybeChek parties · run them from the VybeChek tab',broken(v)+R((v.parties||[]).map(function(p){var k=p.counts||{};return p.error?[p.id,p.error,'Error','bad']:[p.name+' · '+p.edition,k.entries+' in the draw · '+k.cards+' postcards · '+k.won+' winners · '+k.notified+' emailed · draw '+p.draw_time+' · id '+p.id,p.state,p.state==='live'?'ok':'mute']})),true)
    +ACTS('events');
 }},
 {id:'partners',name:'Partners',sub:'Every enquiry as a pipeline. Move a card and it saves to the Inquiries tab.',badge:function(){return (D.enquiries&&D.enquiries.open)||0},html:function(){
@@ -374,18 +376,27 @@ var AREAS=[
   var h=D.health;
   return (h?P('Last check, '+when(h.at),R([['Script address',h.address.match?'The site and this script agree':'The site points at '+h.address.site+', this script is '+h.address.script,h.address.match?'OK':'Mismatch',h.address.match?'ok':'bad']].concat(h.pages.map(function(p){return [p.name,p.ok?p.path:p.problems.join(' · '),p.ok?'OK':'Fix',p.ok?'ok':'bad']}))),true):P('No check yet','<p class="note">Run the check once and the result stays here.</p>',true))+ACTS('health');
 }},
-{id:'content',name:'Content',soon:true,sub:'Needs the content sheet’s ID before it can read the calendar.',html:function(){return P('Not wired yet','<p class="note">This will show the week’s posts for both accounts and the December 31 days, read from the content sheet.</p>',true)}},
-{id:'team',name:'Team',soon:true,sub:'Needs the content sheet’s ID to read AfroCue 360.',html:function(){return P('Not wired yet','<p class="note">This will show what is late and who has it, read from AfroCue 360.</p>',true)}}
+/* Content and Team are hidden until the content sheet is wired in.
+   To bring one back, add its entry here again. */
 ];
 
 function needs(){
   var out=[], e=D.enquiries||{}, sc=D.setclub||{}, h=D.health, m=D.mail||{};
   if(e.open) out.push([e.open+' enquiries still at New','Open Partners to reply and move them','Reply','bad']);
   if(sc&&!sc.error&&!sc.address) out.push(['Set Club 001 has no address','The RSVP email says the location comes later','Add','bad']);
-  if(m.sends&&m.sends.failed) out.push([m.sends.failed+' emails failed this week','See the Sends tab','Look','warn']);
+  if(m.sends&&m.sends.failed){
+    /* Each failure by name, so you know who missed out without opening the sheet. */
+    (m.sends.fails||[]).slice(0,5).forEach(function(f){out.push([(f.to||'(no address)')+' did not get an email',(f.subject||'')+(f.error?' · '+f.error:'')+' · '+when(f.when),'Failed','bad'])});
+    if(m.sends.failed>5) out.push([(m.sends.failed-5)+' more failed this week','Open Mail for the full list','Look','warn']);
+  }
   if(h&&h.bad) out.push([h.bad+' pages have a problem','Open Site health','Fix','bad']);
   if(h&&!h.address.match) out.push(['The site and the script disagree on the address','Open Site health','Fix','bad']);
-  (D.vybechek&&D.vybechek.parties||[]).forEach(function(p){if(p.state==='live') out.push([p.name+' is live on VybeChek',(p.counts?p.counts.entries:0)+' in the draw, draw at '+p.draw_time,'Live','ok'])});
+  (D.vybechek&&D.vybechek.parties||[]).forEach(function(p){
+    if(p.state==='live') out.push([p.name+' is live on VybeChek',(p.counts?p.counts.entries:0)+' in the draw, draw at '+p.draw_time,'Live','ok']);
+    var s=p.status; if(!s) return;
+    if(s.phase==='Setting up') out.push([p.name+' is not ready for '+(p.edition||'its next night'),s.next,'Fix','bad']);
+    if(s.state==='over'&&s.entries&&!s.logged) out.push([p.name+', '+p.edition+' is not on the night log','Run vcLogNights in the website script before starting the next night','Log','warn']);
+  });
   (D.lists||[]).forEach(function(l){if(l.missing) out.push(['No tab called '+l.tab,'The '+l.label+' count is missing','Check','warn'])});
   return out;
 }
@@ -583,6 +594,7 @@ function vyHome(){
       +vyBtn('vc_draw','Run the draw now','The timer does this at the draw time. Only use it if the timer missed.')
       +vyBtn('vc_notify','Send the results emails','Only to people not yet emailed. Safe to run twice.')
       +'</div>'+vyOut()+'</section>'
+   +ACTS('vybe')
    +P('How they got in',(v.routes&&v.routes.length)?v.routes.map(function(d){return HB(d.name,d.n,mx(v.routes),String(d.n))}).join(''):'<p class="note">No answers on this night.</p>')
    +P('Stamps',(v.stamps&&v.stamps.length)?v.stamps.map(function(d){return HB(d.name,d.n,mx(v.stamps),String(d.n))}).join(''):'<p class="note">No stamps on this night.</p>')
    +(!v.vybe.n?'':P('Crowd vybe',(v.vybe.n?'<div class="big"><b>'+v.vybe.score+'</b><span>average of '+v.vybe.n+'</span></div>'+v.vybe.items.map(function(i){return HB(i.name,i.avg,10,i.avg+' / 10')}).join(''):'<p class="note">No vybe answers on this night.</p>')))
