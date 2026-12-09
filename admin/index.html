@@ -417,32 +417,45 @@ function partyRow(p){
   return '<div class="row tap" data-h="'+esc(p.handle)+'"><div><strong>'+esc(p.brand||p.handle)+' <small>@'+esc(p.handle)+'</small></strong><small>'+esc(l1)+'</small>'+(l2?'<small>'+esc(l2)+'</small>':'')+(p.failed?'<small class="bad">'+esc(p.failed)+'</small>':'')+'<small>'+esc(l3)+'</small></div><span class="chip '+chip[1]+'">'+esc(chip[0])+'</span></div>';
 }
 /* The buttons. The list comes from PULLS_RUN in the content script. */
-var PO=null, PRUN='', PARM='', PARMT=0, PH='', PTIER='';
-var TG=[['party','One party'],['all','Every party'],['steps','Push stuck posts through, in order'],['checks','Checks, change nothing'],['repairs','Repairs']];
-function toolBtn(t,h){
+var PO=null, PRUN='', PARM='', PARMT=0, PH='', PTIER='', PCHK=null;
+/* Three buttons. The fixes are drawn only beside the System check line
+   that needs them, from PCHK, the last check's findings. */
+var TG=[['main','']];
+function toolBtn(t,h,tier){
   var arm=PARM===t.id;
-  return '<button type="button" data-run="'+t.id+'"'+(h?' data-rh="'+esc(h)+'"':'')+' class="'+(arm?'arm':'')+(t.cost?' paid':'')+'" title="'+esc(t.note)+'"'+((PRUN||t.missing)?' disabled':'')+'>'+esc(arm?'Tap again to start the pull':t.label)+'<small>'+esc(t.missing?'Not in the content script':t.note)+'</small></button>';
+  return '<button type="button" data-run="'+t.id+'"'+(h?' data-rh="'+esc(h)+'"':'')+(tier?' data-rt="'+esc(tier)+'"':'')+' class="'+(arm?'arm':'')+(t.cost?' paid':'')+'" title="'+esc(t.note)+'"'+((PRUN||t.missing)?' disabled':'')+'>'+esc(arm?'Tap again to start the pull':t.label)+'<small>'+esc(t.missing?'Not in the content script':t.note)+'</small></button>';
 }
 function outBox(){
   if(PRUN) return '<div class="out" role="status"><b>Running: '+esc(PRUN)+'</b><pre>Working. A pull can take two or three minutes. Keep this page open.</pre></div>';
   if(!PO) return '';
   return '<div class="out" role="status"><b class="'+(PO.ok?'ok':'bad')+'">'+esc(PO.label)+(PO.ok?' · finished in '+PO.seconds+'s':' · did not finish')+'</b><pre>'+esc([PO.error,PO.log,PO.result&&!PO.log?PO.result:''].filter(Boolean).join('\n\n')||'It ran and logged nothing.')+'</pre></div>';
 }
+/* The last System check, one line per finding, each red or amber line
+   with its own fix buttons. */
+function checkPanel(){
+  if(!PCHK||!PCHK.checks) return '';
+  var T=(PU&&PU.tools)||[], LV={ok:['OK','ok'],warn:['Look','warn'],bad:['Fix','bad']};
+  var rows=PCHK.checks.map(function(c){
+    var lv=LV[c.level]||LV.warn;
+    var fx=(c.fix||[]).map(function(f){var id=typeof f==='string'?f:f.id,tier=typeof f==='string'?'':(f.tier||'');var t=T.filter(function(x){return x.id===id})[0];return t?toolBtn(t,'',tier):''}).join('');
+    return '<div class="row"><div><strong>'+esc(c.label)+'</strong><small>'+esc(c.detail)+'</small>'+(fx?'<div class="tg" style="margin-top:10px">'+fx+'</div>':'')+'</div><span class="chip '+lv[1]+'">'+lv[0]+'</span></div>';
+  }).join('');
+  return '<section class="p wide"><h2>System check · '+(PCHK.problems?PCHK.problems+' to look at':'all clear')+' · '+new Date(PCHK.at).toLocaleTimeString('en-GB')+'</h2>'+rows+'</section>';
+}
 function toolsPanel(){
   var T=(PU&&PU.tools)||[]; if(!T.length) return '';
   var body='<form class="find" id="pfind"><input name="h" value="'+esc(PH)+'" placeholder="Instagram handle" autocapitalize="off" autocomplete="off" aria-label="Instagram handle"><button type="submit">Open</button></form>';
   TG.forEach(function(g){
     var a=T.filter(function(t){return t.group===g[0]}); if(!a.length) return;
-    body+='<h3>'+esc(g[1])+'</h3><div class="tg">'+a.map(function(t){return toolBtn(t)}).join('')
-      +(g[0]==='repairs'?'<select id="ptier" aria-label="Which run to clear"><option value="">Clear: all runs</option>'+['fast','daily','cold','sweep','catchup'].map(function(x){return '<option'+(PTIER===x?' selected':'')+' value="'+x+'">Clear: '+x+'</option>'}).join('')+'</select>':'')+'</div>';
+    body+=(g[1]?'<h3>'+esc(g[1])+'</h3>':'')+'<div class="tg" style="margin-top:14px">'+a.map(function(t){return toolBtn(t)}).join('')+'</div>';
   });
-  return '<section class="p wide tools"><h2>Run</h2><p class="note">Buttons marked with a dot start a paid Apify pull and ask you to tap twice.</p>'+body+outBox()+'</section>';
+  return '<section class="p wide tools"><h2>Run</h2><p class="note">Pull a party now uses the handle typed in the box. Buttons marked with a dot cost Apify credits and ask you to tap twice. Everything else runs by itself every hour.</p>'+body+outBox()+'</section>'+checkPanel();
 }
 function showOut(){var o=view.querySelector('.out');if(o&&o.scrollIntoView)o.scrollIntoView({behavior:'smooth',block:'nearest'});}
-function runTool(id,h){
+function runTool(id,h,tier){
   var t=((PU&&PU.tools)||[]).filter(function(x){return x.id===id})[0]; if(!t||PRUN) return;
   var f=view.querySelector('#pfind input'); if(f) PH=f.value.trim().replace(/^@+/,'');
-  var sel=view.querySelector('#ptier'); if(sel) PTIER=sel.value;
+  PTIER=tier||'';
   var handle=h||PH;
   if(t.arg==='handle'&&!handle){PO={ok:false,label:t.label,error:'Type the party\'s Instagram handle in the box first.'};pullsPaint();showOut();return;}
   if(t.cost&&PARM!==id){PARM=id;clearTimeout(PARMT);PARMT=setTimeout(function(){PARM='';if(!PRUN)pullsPaint();},6000);pullsPaint();return;}
@@ -450,6 +463,7 @@ function runTool(id,h){
   var q={id:id}; if(t.arg==='handle')q.h=handle; if(t.arg==='tier'&&PTIER)q.tier=PTIER;
   call('pulls_run',q,CURL,345000).then(function(d){
     PO=d||{ok:false,error:'No answer.'};PO.label=PRUN;if(PO.seconds===undefined)PO.seconds=0;
+    if(id==='check'&&PO.data&&PO.data.checks){PCHK=PO.data;PO.log='';PO.result='See the findings below.';}
   }).catch(function(e){PO={ok:false,label:PRUN,error:e.message+' It may still be running in the script. Check the board before starting it again.'};})
   .then(function(){
     PRUN='';pullsPaint();showOut();
@@ -479,13 +493,13 @@ function pullsHome(){
 function pullsOne(){
   var d=PP, back='<button class="back" type="button" id="pback">&larr; All parties</button>';
   var T=(PU&&PU.tools)||[], pick=function(ids){return '<div class="tg tools" style="margin-top:12px">'+T.filter(function(t){return ids.indexOf(t.id)>-1}).map(function(t){return toolBtn(t,d.handle)}).join('')+'</div>'+outBox()};
-  if(!d.found) return '<div class="p wide">'+back+'<h2>@'+esc(d.handle)+' is not on the Brands list</h2><p class="note">Nothing is pulling it. Add it here, wait two or three minutes, then tap Finish adding.</p>'+pick(['add','add_finish'])+'</div>';
+  if(!d.found) return '<div class="p wide">'+back+'<h2>@'+esc(d.handle)+' is not on the Brands list</h2><p class="note">Nothing is pulling it. Pull a party now adds it to Brands and brings its posts in, in one go.</p>'+pick(['pull_one'])+'</div>';
   var b=d.brand, n={};d.posts.forEach(function(p){n[p.status]=(n[p.status]||0)+1});
   var flt=[['all','All '+d.posts.length],['miss','Not on the site '+d.posts.filter(function(p){return p.status!=='on_site'&&p.status!=='skipped'}).length],['on_site','On the site '+(n.on_site||0)],['held','Held '+(n.held||0)],['skipped','Skipped '+(n.skipped||0)]];
   var show=d.posts.filter(function(p){return PF==='all'||(PF==='miss'?(p.status!=='on_site'&&p.status!=='skipped'):p.status===PF)});
   return '<div class="p wide">'+back+'<h2>'+esc(b.name||d.handle)+' · @'+esc(d.handle)+'</h2>'
     +R([['On the Brands list, row '+b.row,(b.active?'Active':'ACTIVE is not ticked')+' · '+(b.party?'Party':'PARTY is not ticked')+(b.previous?' · used to be '+b.previous:''),b.active&&b.party?'Watched':'Not watched',b.active&&b.party?'ok':'bad'],
-        ['Pulled: '+(CAD[b.cadence]||b.cadence),'Last post received '+at(b.checked)+' · newest post '+at(b.lastPost),'','']])+pick(['pull_one','trace','add_finish'])+'</div>'
+        ['Pulled: '+(CAD[b.cadence]||b.cadence),'Last post received '+at(b.checked)+' · newest post '+at(b.lastPost),'','']])+pick(['pull_one'])+'</div>'
    +(d.held.length?P('Held nights, waiting for a date',R(d.held.map(function(h){return [h.name||'(unnamed)',(h.date||'No date')+(h.why?' · '+h.why:''),h.status||'Held','warn']})),true):'')
    +'<div class="p wide"><h2>Posts, last '+d.days+' days'+(d.total>d.posts.length?' · newest '+d.posts.length+' of '+d.total:'')+'</h2><div class="flt">'+flt.map(function(f){return '<button type="button" data-flt="'+f[0]+'"'+(PF===f[0]?' class="on"':'')+'>'+esc(f[1])+'</button>'}).join('')+'</div>'
    +(show.length?show.map(function(p){
@@ -753,7 +767,7 @@ view.addEventListener('input',function(e){
 });
 /* Pulls: open a party, go back, filter. */
 view.addEventListener('click',function(e){
-  var rb=e.target.closest('[data-run]'); if(rb) return runTool(rb.dataset.run,rb.dataset.rh||'');
+  var rb=e.target.closest('[data-run]'); if(rb) return runTool(rb.dataset.run,rb.dataset.rh||'',rb.dataset.rt||'');
   var r=e.target.closest('[data-h]'); if(r) return pullsOpen(r.dataset.h);
   if(e.target.closest('#pback')){PP=null;pullsPaint();return;}
   var f=e.target.closest('[data-flt]'); if(f){PF=f.dataset.flt;pullsPaint();}
