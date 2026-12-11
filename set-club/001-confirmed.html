@@ -240,7 +240,7 @@ footer a{color:var(--mute);text-decoration:none;font-size:11.5px;font-weight:700
   <article class="card" id="card">
     <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
     <img class="emb-top" src="/assets/setclub-emblem.png" alt="Set Club">
-    <div class="k">Your spot is confirmed<span id="hi"></span>.</div>
+    <div class="k">See you Thursday<span id="hi"></span>.</div>
     <h1 class="cf">You&rsquo;re confirmed.</h1>
     <div class="for">Set Club <span id="edNo">001</span></div>
 
@@ -248,7 +248,7 @@ footer a{color:var(--mute);text-decoration:none;font-size:11.5px;font-weight:700
       <div class="tk-top"><small>Set Club <span id="edNo2">001</span></small><b id="tDate">Thursday 17 December</b></div>
       <div class="tk-row"><b id="tDoors">4:30PM</b><span>Doors, and the live opening set.</span></div>
       <div class="tk-row"><b id="tSets">6PM to 10PM</b><span>The sets, played in full on the big screen.</span></div>
-      <div class="tk-row"><b>Where</b><span><span id="tArea">VI or Lekki</span>. The address comes the day before, to you only.</span></div>
+      <div class="tk-row"><b>Where</b><span><span id="tArea">TBA</span>. The address comes the day before, to you only.</span></div>
     </div>
 
     <div class="cal">
@@ -305,7 +305,7 @@ function push(ev, extra){
 push('set_club_rsvp_confirmed_view', { edition: '001' });
 
 var ED = { number: '001', date: 'Thursday 17 December', date_iso: '2026-12-17',
-           doors: '4:30PM', sets: '6PM', ends: '10PM', area: 'VI or Lekki' };
+           doors: '4:30PM', sets: '6PM', ends: '10PM', area: 'TBA' };
 
 (function(){
   var q = new URLSearchParams(location.search);
@@ -342,7 +342,7 @@ function paint(){
     + '&dates=' + when().join('/')
     + '&details=' + encodeURIComponent('Doors ' + ED.doors + ', with a live opening set. Sets ' + ED.sets
         + (ED.ends ? ' to ' + ED.ends : '') + '. The address comes by email the day before.')
-    + '&location=' + encodeURIComponent((ED.area || '') + ', Lagos');
+    + '&location=' + encodeURIComponent(where());
 }
 
 /* "4:30PM" on the edition date, Lagos time, written as UTC for calendars. */
@@ -362,6 +362,12 @@ function when(){
   return [z(a), z(b)];
 }
 
+/* An area of TBA, or none, is just Lagos in a calendar. */
+function where(){
+  var a = String(ED.area || '').trim();
+  return (a && a.toUpperCase() !== 'TBA') ? a + ', Lagos' : 'Lagos';
+}
+
 function ics(){
   var w = when();
   var body = [
@@ -372,7 +378,7 @@ function ics(){
     'SUMMARY:Set Club ' + ED.number,
     'DESCRIPTION:Doors ' + ED.doors + '\\, with a live opening set. Sets ' + ED.sets
       + (ED.ends ? ' to ' + ED.ends : '') + '. The address comes by email the day before.',
-    'LOCATION:' + (ED.area || '') + '\\, Lagos',
+    'LOCATION:' + where().replace(/,/g, '\\,'),
     'END:VEVENT', 'END:VCALENDAR'
   ].join('\r\n');
   var a = document.createElement('a');
