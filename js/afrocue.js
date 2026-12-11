@@ -32,7 +32,7 @@ var AFROCUE_CONTENT_URL = 'https://script.google.com/macros/s/AKfycbypXe1SwtPJdf
    Until this is filled in, every Set Club page runs with no backend. The
    forms still say thank you and save nothing, and a personal invitation
    link cannot find whose it is. */
-var AFROCUE_SETCLUB_URL = 'https://script.google.com/macros/s/AKfycbyrkhRCwZPIAuT-6t1s_kPyZ_caUHlxqOfJ4Cusze9O0DcJJmagiF-OEMXwK-y9m8PX/exec';
+var AFROCUE_SETCLUB_URL = 'https://script.google.com/macros/s/AKfycbyZf5Gl5ZBZ-i6X4tDYQagzgFtGMpcMdkRBp5BOhO7oDmbK6LIVNmtscEKnBVvRjCNi/exec';
 
 // Expose it for pages that expect different names
 window.AFROCUE_SCRIPT_URL    = AFROCUE_SCRIPT_URL;
