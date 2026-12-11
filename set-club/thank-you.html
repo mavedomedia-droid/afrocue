@@ -13,7 +13,7 @@
 <title>You are on the list &middot; Set Club</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="You are on the list for Set Club. Watch the sets on the Set Club playlist while you wait.">
-<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
@@ -310,7 +310,7 @@ footer a{color:var(--mute);text-decoration:none;font-size:11.5px;font-weight:700
       <div class="m-f m-f2"><i>Member since</i><b id="mSince">DEC 2026</b></div>
       <div class="m-f m-f3"><i>Listens to</i><b id="mLikes">Everything</b></div>
       <div class="m-rule"></div>
-      <div class="m-by"><span class="m-tile"><img src="/assets/logo_afrocue.png" alt=""></span>By AfroCue</div>
+      <div class="m-by"><span class="m-tile"><img src="/logo_afrocue.png" alt=""></span>By AfroCue</div>
       <div class="m-url">afrocue.xyz/set-club</div>
     </div>
 
@@ -339,7 +339,7 @@ footer a{color:var(--mute);text-decoration:none;font-size:11.5px;font-weight:700
     </a>
     <p class="sub-note">The sets we watch, all in one place on YouTube.</p>
     <div class="rule"></div>
-    <div class="from">With love from<img src="/assets/logo_afrocue.png" alt="AfroCue"></div>
+    <div class="from">With love from<img src="/logo_afrocue.png" alt="AfroCue"></div>
   </article>
 
   <div class="acts">
@@ -450,7 +450,7 @@ var M = { name: 'You', likes: 'Everything', no: '···', since: '', city: 'LAGO
 
   /* The member number lives in the sheet: the first person to sign up is
      001. The signup has already landed by the time this page opens, so one
-     look usually finds it. Two more tries cover a slow sheet. */
+     look usually finds it. Five more tries, two seconds apart, cover a slow sheet. */
   var e = (q.get('e') || '').trim().toLowerCase();
   var url = (typeof SETCLUB_SCRIPT_URL !== 'undefined') ? SETCLUB_SCRIPT_URL : '';
   if (!e || !url) { M.no = 'NEW'; paintCard(); return; }
@@ -463,8 +463,8 @@ var M = { name: 'You', likes: 'Everything', no: '···', since: '', city: 'LAGO
         if (r.since) M.since = r.since;
         paintCard();
         saveCard(e);
-      } else if (tries < 3) {
-        setTimeout(ask, 1500);
+      } else if (tries < 6) {
+        setTimeout(ask, 2000);
       } else {
         M.no = 'NEW'; paintCard();
       }
@@ -662,7 +662,7 @@ function drawCard(){
   return Promise.all([
     loadImg('/assets/setclub-emblem.png'),
     loadImg('/assets/texture.jpg'),
-    loadImg('/assets/logo_afrocue.png'),
+    loadImg('/logo_afrocue.png'),
     fonts
   ]).then(function(r){
     var emb = r[0], tex = r[1], logo = r[2];
@@ -712,7 +712,7 @@ function cardImage(){
   return Promise.all([
     loadImg('/assets/setclub-emblem.png'),
     loadImg('/assets/texture.jpg'),
-    loadImg('/assets/logo_afrocue.png'),
+    loadImg('/logo_afrocue.png'),
     fonts
   ]).then(function(r){
     fitText();
