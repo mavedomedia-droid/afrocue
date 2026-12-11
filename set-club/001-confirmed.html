@@ -10,10 +10,10 @@
   })(window,document,'script','dataLayer','GTM-WB5HQGFV');</script>
   <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Thanks for letting us know &middot; Set Club 001</title>
+<title>You are confirmed &middot; Set Club 001</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Your reply to Set Club 001.">
-<link rel="icon" type="image/png" href="/assets/favicon.png">
+<meta name="description" content="Your place at Set Club 001 is confirmed.">
+<link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
@@ -240,20 +240,40 @@ footer a{color:var(--mute);text-decoration:none;font-size:11.5px;font-weight:700
   <article class="card" id="card">
     <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
     <img class="emb-top" src="/assets/setclub-emblem.png" alt="Set Club">
-    <div class="k">Thanks for letting us know<span id="hi"></span>.</div>
-    <h1 class="cf">Next time.</h1>
-    <div class="for">Set Club 001</div>
+    <div class="k">Your spot is confirmed<span id="hi"></span>.</div>
+    <h1 class="cf">You&rsquo;re confirmed.</h1>
+    <div class="for">Set Club <span id="edNo">001</span></div>
+
+    <div class="tk">
+      <div class="tk-top"><small>Set Club <span id="edNo2">001</span></small><b id="tDate">Thursday 17 December</b></div>
+      <div class="tk-row"><b id="tDoors">4:30PM</b><span>Doors, and the live opening set.</span></div>
+      <div class="tk-row"><b id="tSets">6PM to 10PM</b><span>The sets, played in full on the big screen.</span></div>
+      <div class="tk-row"><b>Where</b><span><span id="tArea">VI or Lekki</span>. The address comes the day before, to you only.</span></div>
+    </div>
+
+    <div class="cal">
+      <a class="dark" id="gcal" href="#" target="_blank" rel="noopener" onclick="push('set_club_calendar_add', { calendar: 'google' })">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Google Calendar
+      </a>
+      <a id="ical" href="#" onclick="return ics()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Apple or Outlook
+      </a>
+    </div>
+
     <div class="rule"></div>
-    <p>Sorry you can&rsquo;t make Set Club 001. See you at the next one.</p>
-    <a class="play-btn" href="https://www.youtube.com/playlist?list=PLItANlSge6dc" target="_blank" rel="noopener"
-       onclick="push('set_club_playlist_out', { from: 'declined' })">
+    <p>A copy of this is on its way to your inbox. Until Thursday, the sets are on the playlist.</p>
+    <a class="play-btn" id="playBtn" href="https://www.youtube.com/playlist?list=PLItANlSge6dc" target="_blank" rel="noopener"
+       onclick="push('set_club_playlist_out', { from: 'confirmed' })">
       <span class="yt"><svg viewBox="0 0 9 10" aria-hidden="true"><path d="M0 0 L9 5 L0 10 Z" fill="#ffffff"></path></svg></span>
       Watch the Set Club playlist
     </a>
     <p class="sub-note">The sets we watch, all in one place on YouTube.</p>
     <div class="rule"></div>
-    <div class="from">With love from<img src="/assets/logo_afrocue.png" alt="AfroCue"></div>
+    <div class="from">With love from<img src="/logo_afrocue.png" alt="AfroCue"></div>
   </article>
+
   <div class="acts">
     <section class="act">
       <p class="ak">Stay close</p>
@@ -282,11 +302,86 @@ function push(ev, extra){
   if (extra) for (var k in extra) o[k] = extra[k];
   dataLayer.push(o);
 }
-push('set_club_rsvp_declined_view', { edition: '001' });
+push('set_club_rsvp_confirmed_view', { edition: '001' });
+
+var ED = { number: '001', date: 'Thursday 17 December', date_iso: '2026-12-17',
+           doors: '4:30PM', sets: '6PM', ends: '10PM', area: 'VI or Lekki' };
+
 (function(){
-  var n = (new URLSearchParams(location.search).get('name') || '').replace(/[<>]/g, '').trim().slice(0, 18);
+  var q = new URLSearchParams(location.search);
+  var n = (q.get('name') || '').replace(/[<>]/g, '').trim().slice(0, 18);
   if (n) document.getElementById('hi').textContent = ', ' + n;
+  paint();
+
+  /* The details come from the Editions tab when the script answers, so a
+     change in the sheet shows here without touching this page. */
+  var url = (typeof SETCLUB_SCRIPT_URL !== 'undefined') ? SETCLUB_SCRIPT_URL : '';
+  if (!url) return;
+  var cb = 'scb' + Date.now(), s = document.createElement('script');
+  window[cb] = function(boot){
+    try {
+      (boot && boot.editions || []).forEach(function(e){
+        if (e.number !== ED.number) return;
+        ['date', 'date_iso', 'doors', 'sets', 'ends', 'area'].forEach(function(k){ if (e[k]) ED[k] = e[k]; });
+      });
+      paint();
+    } catch (x) {}
+  };
+  s.src = url + (url.indexOf('?') > -1 ? '&' : '?') + 'action=bootstrap&callback=' + cb;
+  document.head.appendChild(s);
 })();
+
+function paint(){
+  var $ = function(id){ return document.getElementById(id); };
+  $('tDate').textContent = ED.date;
+  $('tDoors').textContent = ED.doors;
+  $('tSets').textContent = ED.sets + (ED.ends ? ' to ' + ED.ends : '');
+  $('tArea').textContent = ED.area || 'Lagos';
+  $('gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    + '&text=' + encodeURIComponent('Set Club ' + ED.number)
+    + '&dates=' + when().join('/')
+    + '&details=' + encodeURIComponent('Doors ' + ED.doors + ', with a live opening set. Sets ' + ED.sets
+        + (ED.ends ? ' to ' + ED.ends : '') + '. The address comes by email the day before.')
+    + '&location=' + encodeURIComponent((ED.area || '') + ', Lagos');
+}
+
+/* "4:30PM" on the edition date, Lagos time, written as UTC for calendars. */
+function when(){
+  var d = (ED.date_iso || '2026-12-17').split('-').map(Number);
+  var t = function(v, fall){
+    var m = String(v || '').trim().toUpperCase().match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)$/);
+    if (!m) return fall;
+    var h = Number(m[1]) % 12 + (m[3] === 'PM' ? 12 : 0);
+    return [h, Number(m[2] || 0)];
+  };
+  var a = t(ED.doors, [16, 30]), b = t(ED.ends, [22, 0]);
+  var z = function(hm){
+    var u = new Date(Date.UTC(d[0], d[1] - 1, d[2], hm[0] - 1, hm[1]));
+    return u.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  };
+  return [z(a), z(b)];
+}
+
+function ics(){
+  var w = when();
+  var body = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AfroCue//Set Club//EN', 'BEGIN:VEVENT',
+    'UID:set-club-' + ED.number + '@afrocue.xyz',
+    'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''),
+    'DTSTART:' + w[0], 'DTEND:' + w[1],
+    'SUMMARY:Set Club ' + ED.number,
+    'DESCRIPTION:Doors ' + ED.doors + '\\, with a live opening set. Sets ' + ED.sets
+      + (ED.ends ? ' to ' + ED.ends : '') + '. The address comes by email the day before.',
+    'LOCATION:' + (ED.area || '') + '\\, Lagos',
+    'END:VEVENT', 'END:VCALENDAR'
+  ].join('\r\n');
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' }));
+  a.download = 'set-club-' + ED.number + '.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+  push('set_club_calendar_add', { calendar: 'ics' });
+  return false;
+}
 </script>
 </body>
 </html>
