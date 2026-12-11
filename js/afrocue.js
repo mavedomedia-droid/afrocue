@@ -3,7 +3,7 @@
    ============================================================ */
 
 // 👇 Set your Google Apps Script URL once here
-var AFROCUE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyVoSsWMxWaqrK9C0k-5TqGO8dnJYFynQPXlJ572n7dNhRzjeo0fDMPoMLkJsXUrJaz/exec';
+var AFROCUE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzxWG0fEDpEJw7r_Xt5kMnrp68aT5VZOcsXld6WuNN1wERyKaz1wKJYsOIBUYoc6Rg_/exec';
 
 /* 👇 The Clayface guestlist runs on its OWN deployment, bound to its own
    spreadsheet, so it has its own URL. Keeping it separate means the
