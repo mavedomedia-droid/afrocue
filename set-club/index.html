@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Set Club &middot; A third space for DJ sets, in Lagos</title>
+<meta name="description" content="Set Club by AfroCue. A third space for DJ sets. We are building a book club, but for lovers of DJ sets. First on YouTube, then in a room.">
+<meta property="og:title" content="Set Club &middot; A third space for DJ sets">
+<meta property="og:description" content="We are building a book club, but for lovers of DJ sets. First on YouTube, then in a room.">
+<meta property="og:image" content="https://afrocue.xyz/setsclub_hero.jpg">
+<link rel="canonical" href="https://afrocue.xyz/set-club">
+<link rel="icon" href="/assets/setclub-emblem.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+@font-face{font-family:'Aesthet Nova';font-weight:900;font-display:swap;src:url('/fonnts.com-Aesthet-Nova-Black.woff2') format('woff2'),url('/fonnts.com-Aesthet-Nova-Black.otf') format('opentype')}
+@font-face{font-family:'Aesthet Nova';font-weight:500;font-display:swap;src:url('/fonnts.com-Aesthet-Nova-Medium.woff2') format('woff2'),url('/fonnts.com-Aesthet-Nova-Medium.otf') format('opentype')}
+
+/* The same tokens as the invitation, so the page the invite comes from
+   and the invite itself are plainly the same thing. */
+:root{--y:#dedc00;--ink:#f0ede8;--mute:rgba(240,237,232,.62);--fine:rgba(240,237,232,.4);
+  --line:rgba(255,255,255,.12);--line-hi:rgba(255,255,255,.22);--panel:#141412;
+  --display:'Aesthet Nova',Georgia,serif;--sans:'Figtree',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:#0a0a0a;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;min-height:100vh}
+img{display:block;max-width:100%}
+.tex{position:fixed;inset:0;background:url('/assets/texture.jpg') center/cover;opacity:.16;pointer-events:none;z-index:0}
+.page{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:calc(var(--ac-nav-h,64px) + 28px) 20px 48px}
+
+/* ── hero: centred, title, description, then the proof packed under it.
+      The proof states what is true. It never asks for anything. ──── */
+.emb{width:104px;margin:0 auto 20px;display:block}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(32px,9.4vw,46px);line-height:1.02;
+  letter-spacing:-.015em;margin:0;text-align:center}
+h1 em{font-style:normal;color:var(--y);white-space:nowrap}  /* never split the phrase */
+.eyebrow{text-align:center;font-size:11px;font-weight:700;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--fine);margin:0 0 12px}
+.lede{text-align:center;margin:14px auto 0;max-width:30ch;font-size:16.5px;color:var(--mute)}
+.proof{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:9px;margin:15px auto 0;
+  font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--fine)}
+.proof i{width:3px;height:3px;border-radius:50%;background:var(--line-hi);font-style:normal;flex:none}
+
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 0}
+.btn{display:block;text-align:center;border-radius:12px;padding:16px 10px;font-family:inherit;
+  font-size:15px;font-weight:800;text-decoration:none;border:1px solid transparent;cursor:pointer;
+  white-space:nowrap;transition:filter .16s,background .16s,transform .1s}
+@media (max-width:380px){.btn{font-size:13.5px;padding:15px 6px}}
+.btn:active{transform:scale(.99)}
+.btn.fill{background:var(--y);color:#121200}
+.btn.fill:hover{filter:brightness(1.07)}
+.btn.ghost{border-color:var(--line-hi);color:var(--ink);background:rgba(255,255,255,.04)}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+
+/* ── the set view, kept from the old page ──────────────────────── */
+.player{position:relative;margin:26px 0 0;border-radius:12px;overflow:hidden;border:1px solid var(--line);
+  background:var(--panel);text-align:left;text-decoration:none;display:block;color:inherit}
+.player .shot{position:relative;aspect-ratio:16/9;background:#1b1b18}
+.player .shot img{width:100%;height:100%;object-fit:cover}
+.grad{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(5,5,5,.86))}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;
+  background:var(--y);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.55)}
+.play svg{width:22px;height:22px;color:#121200;margin-left:3px}
+.prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(240,237,232,.18)}
+.prog i{display:block;height:100%;width:18%;background:var(--y)}
+.meta{padding:12px 14px 14px}
+.meta .time{font-size:11.5px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
+.meta .dj{font-size:15.5px;font-weight:800;margin-top:5px;line-height:1.3}
+.meta .ev{font-size:13px;color:var(--mute);margin-top:2px}
+
+/* ── sections ──────────────────────────────────────────────────── */
+.sect{margin:36px 0 0;padding-top:30px;border-top:1px solid var(--line)}
+.sk{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--fine);margin:0 0 12px}
+.sect h2{font-family:var(--display);font-weight:900;margin:0 0 12px;font-size:25px;line-height:1.14;letter-spacing:-.01em}
+.sect p{margin:0 0 12px;font-size:15.5px;color:var(--mute);line-height:1.6}
+.sect p:last-child{margin-bottom:0}
+
+.is{display:grid;margin:4px 0 0}
+.is div{padding:13px 0;border-bottom:1px dashed var(--line);display:flex;gap:14px;align-items:baseline}
+.is div:last-child{border-bottom:0;padding-bottom:0}
+.is b{flex:none;width:86px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--fine)}
+.is span{font-size:15.5px;line-height:1.5}
+
+.ed{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px dashed var(--line)}
+.ed:last-child{border-bottom:0}
+.ed-n{font-family:var(--display);font-weight:900;flex:none;width:56px;font-size:22px;color:var(--y);line-height:1;padding-top:2px}
+.ed-b b{display:block;font-size:15.5px;font-weight:800}
+.ed-b small{display:block;margin-top:3px;font-size:13px;color:var(--mute);line-height:1.5}
+.ed-b .tag{display:inline-block;margin-top:8px;font-size:10px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--fine);border:1px solid var(--line);border-radius:99px;padding:4px 9px}
+.ed-b .tag.next{color:var(--y);border-color:rgba(222,220,0,.42)}
+
+.close{margin:34px 0 0;padding:26px 20px;border:1px solid var(--line-hi);border-radius:12px;
+  background:rgba(255,255,255,.04);text-align:center}
+.close h2{font-family:var(--display);font-weight:900;margin:0 0 9px;font-size:24px;line-height:1.14}
+.close p{margin:0 0 17px;font-size:14.5px;color:var(--mute)}
+
+/* the sections carried over from the old page */
+.still{margin:16px 0 4px;border-radius:10px;border:1px solid var(--line)}
+.sect .shot{width:100%;height:auto;object-fit:cover}
+.ytshot{display:block;margin:16px 0 0;border-radius:10px;overflow:hidden;border:1px solid var(--line);position:relative}
+.ytshot img{width:100%;height:auto;display:block}
+.ytshot .tag{position:absolute;left:12px;bottom:12px;background:rgba(10,10,10,.82);color:var(--ink);
+  font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:7px 11px;border-radius:7px}
+
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0 0}
+.pil{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 11px;text-align:center}
+.pil svg{width:24px;height:24px;stroke:var(--y);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 7px;display:block}
+.pil b{display:block;font-family:var(--display);font-weight:900;font-size:15px;color:var(--ink);margin-bottom:4px}
+.pil span{display:block;font-size:11.5px;line-height:1.45;color:var(--mute)}
+
+.wk{display:flex;gap:14px;align-items:center;margin:16px 0 0;background:var(--panel);
+  border:1px solid var(--line);border-radius:10px;padding:12px;text-decoration:none;color:inherit}
+.wk img{width:92px;height:92px;object-fit:cover;border-radius:7px;flex:none}
+.wk b{display:block;font-size:15px;font-weight:800;color:var(--ink);margin-bottom:4px}
+.wk span{display:block;font-size:13px;line-height:1.5;color:var(--mute)}
+
+.follow{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0 0}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:12px 15px;border-radius:10px;
+  border:1px solid var(--line-hi);background:rgba(255,255,255,.04);color:var(--ink);
+  font-size:12.5px;font-weight:700;text-decoration:none;flex:1;justify-content:center;min-height:46px}
+.chip:hover{background:rgba(255,255,255,.09)}
+.chip svg{width:16px;height:16px;flex:none}
+.chip.wa{background:#25d366;border-color:#25d366;color:#07240f}
+@media (max-width:420px){.follow{display:grid;grid-template-columns:1fr 1fr}.follow .chip:first-child{grid-column:1/-1}}
+
+/* ── the invitation, carried into the page, so the button on the site and
+      the letter in the inbox are plainly the same object ─────────────── */
+
+/* corner marks, the letter's own, at button scale */
+.btn.fill{position:relative}
+.cnr{position:absolute;width:9px;height:9px;border:1.5px solid rgba(20,20,18,.4);pointer-events:none}
+.cnr.tl{top:6px;left:6px;border-right:0;border-bottom:0}
+.cnr.tr{top:6px;right:6px;border-left:0;border-bottom:0}
+.cnr.bl{bottom:6px;left:6px;border-right:0;border-top:0}
+.cnr.br{bottom:6px;right:6px;border-left:0;border-top:0}
+.btn.fill .arw{color:#141412;opacity:.5;margin-left:3px}
+
+/* and the close is a corner of the letter itself, paper and all */
+.letter{position:relative;margin:38px 0 26px;background:#f1ece1;color:#141412;border-radius:6px;
+  padding:30px 22px 28px;text-align:center;transform:rotate(-.7deg);
+  box-shadow:0 22px 46px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.28)}
+.letter::before{content:'';position:absolute;inset:9px;border:1px solid rgba(20,20,18,.26);
+  border-radius:3px;pointer-events:none;z-index:2}
+.letter::after{content:'';position:absolute;inset:0;border-radius:6px;
+  background:url('/assets/texture.jpg') center/cover;opacity:.07;mix-blend-mode:multiply;pointer-events:none}
+.letter .cn{position:absolute;width:12px;height:12px;border:1.5px solid rgba(20,20,18,.5);z-index:3}
+.letter .cn.tl{top:15px;left:15px;border-right:0;border-bottom:0}
+.letter .cn.tr{top:15px;right:15px;border-left:0;border-bottom:0}
+.letter .cn.bl{bottom:15px;left:15px;border-right:0;border-top:0}
+.letter .cn.br{bottom:15px;right:15px;border-left:0;border-top:0}
+.letter .kick{font-size:10px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;
+  color:#6b6656;margin:0 0 11px;position:relative;z-index:3}
+.letter h2{font-family:var(--display);font-weight:900;font-size:26px;line-height:1.08;
+  margin:0 0 10px;color:#141412;position:relative;z-index:3}
+.letter p{font-size:14.5px;line-height:1.6;color:#3a382f;margin:0 auto 20px;max-width:25em;
+  position:relative;z-index:3}
+.letter .accept{display:inline-block;padding:15px 26px;border-radius:100px;background:#141412;
+  color:#f1ece1;font-family:inherit;font-weight:800;font-size:15px;text-decoration:none;
+  position:relative;z-index:3;transition:transform .15s}
+.letter .accept:active{transform:scale(.97)}
+.letter .accept span{color:var(--y)}
+.letter .seal{position:absolute;right:20px;bottom:-20px;width:54px;height:54px;border-radius:50%;z-index:4;
+  background:radial-gradient(circle at 35% 30%,#f4f15a,#dedc00 45%,#b8b600 100%);
+  box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 -3px 6px rgba(0,0,0,.18),inset 0 2px 3px rgba(255,255,255,.45);
+  display:flex;align-items:center;justify-content:center;transform:rotate(-12deg)}
+.letter .seal::before{content:'';position:absolute;inset:5px;border-radius:50%;border:1.5px dashed rgba(60,58,0,.45)}
+.letter .seal b{font-family:var(--display);font-weight:900;font-size:14px;color:#3c3a00;letter-spacing:.02em}
+
+/* ── alignment and rhythm ─────────────────────────────────────────── */
+.emb{width:118px;margin-bottom:22px}
+.sect{margin:40px 0 0;padding-top:32px}
+.sect h2{font-size:26px}
+.pil{padding:18px 10px}
+.pil b{font-size:15.5px;margin-bottom:5px}
+.pil span{font-size:12px;line-height:1.5}
+.is div{padding:14px 0}
+.is b{width:92px}
+.wk b{font-size:15.5px}
+
+/* whatever is next, in a shape that holds the one after it too */
+.up{display:flex;gap:16px;align-items:flex-start;margin:16px 0 0;background:var(--panel);
+  border:1px solid var(--line);border-radius:14px;padding:20px 18px}
+.up-n{flex:none;width:62px;height:62px;border-radius:50%;border:2px solid var(--y);
+  display:flex;align-items:center;justify-content:center}
+.up-n b{font-family:var(--display);font-weight:900;font-size:20px;color:var(--y);letter-spacing:-.02em}
+.up-b{flex:1;min-width:0}
+.up-b h3{font-family:var(--display);font-weight:900;font-size:21px;line-height:1.1;margin:2px 0 4px;color:var(--ink)}
+.up-d{font-size:15px;font-weight:700;color:var(--ink);margin:0 0 12px}
+.up-f{display:grid;gap:7px;margin:0 0 13px}
+.up-f span{display:grid;grid-template-columns:62px 1fr;gap:10px;font-size:13.5px;line-height:1.45;color:var(--mute)}
+.up-f span b{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--fine);padding-top:3px}
+.up-t{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--fine);border:1px solid var(--line);border-radius:99px;padding:5px 11px}
+.up-t.next{color:var(--y);border-color:rgba(222,220,0,.42)}
+
+/* the kicker inherited max-width:25em from .letter p, so at 10px it was a
+   250px block with no left margin sitting in a 309px card: centred inside
+   itself, 29px left of the card. */
+.letter .kick{margin:0 auto 11px;max-width:none}
+
+/* ── what is next, on the same paper as the invitation ─────────────── */
+.inc{position:relative;margin:18px 0 0;background:#f1ece1;color:#141412;border-radius:6px;
+  padding:24px 20px 22px;box-shadow:0 18px 38px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.25)}
+.inc::before{content:'';position:absolute;inset:8px;border:1px solid rgba(20,20,18,.24);
+  border-radius:3px;pointer-events:none;z-index:2}
+.inc::after{content:'';position:absolute;inset:0;border-radius:6px;
+  background:url('/assets/texture.jpg') center/cover;opacity:.07;mix-blend-mode:multiply;pointer-events:none}
+.inc .cn{position:absolute;width:11px;height:11px;border:1.5px solid rgba(20,20,18,.5);z-index:3}
+.inc .cn.tl{top:14px;left:14px;border-right:0;border-bottom:0}
+.inc .cn.tr{top:14px;right:14px;border-left:0;border-bottom:0}
+.inc .cn.bl{bottom:14px;left:14px;border-right:0;border-top:0}
+.inc .cn.br{bottom:14px;right:14px;border-left:0;border-top:0}
+.inc>*:not(.cn){position:relative;z-index:3}
+.inc-h{display:flex;gap:14px;align-items:center}
+.inc-n{flex:none;width:54px;height:54px;border-radius:50%;border:2px solid #141412;
+  display:flex;align-items:center;justify-content:center}
+.inc-n b{font-family:var(--display);font-weight:900;font-size:17px;color:#141412;letter-spacing:-.02em}
+.inc-h h3{font-family:var(--display);font-weight:900;font-size:20px;line-height:1.1;margin:0;color:#141412}
+.inc-h p{font-size:14px;font-weight:700;color:#3a382f;margin:3px 0 0}
+.inc-f{display:grid;gap:6px;margin:15px 0 0;font-size:13px;line-height:1.45;color:#3a382f}
+.inc-f span{display:grid;grid-template-columns:56px 1fr;gap:10px}
+.inc-f b{font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:#6b6656;padding-top:3px}
+.inc-r{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:16px 0 0;padding-top:14px;border-top:1px dotted rgba(20,20,18,.35)}
+.inc-t{font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#6b6656;
+  border:1px solid rgba(20,20,18,.32);border-radius:99px;padding:7px 13px;white-space:nowrap}
+.inc-a{display:inline-flex;align-items:center;gap:7px;padding:11px 17px;border-radius:99px;
+  background:#141412;color:#f1ece1;font-family:inherit;font-size:13px;font-weight:800;
+  text-decoration:none;white-space:nowrap;transition:transform .15s}
+.inc-a:active{transform:scale(.97)}
+.inc-a span{color:var(--y)}
+
+/* the ask at the end is a question, not a billboard */
+.ask-btn{display:inline-flex;align-items:center;gap:8px;margin:16px 0 0;padding:12px 20px;
+  border-radius:99px;border:1px solid var(--line-hi);background:rgba(255,255,255,.04);
+  color:var(--ink);font-family:inherit;font-size:13.5px;font-weight:700;text-decoration:none;min-height:44px}
+.ask-btn:hover{background:rgba(255,255,255,.09)}
+.ask-btn span{color:var(--y)}
+
+footer{margin:34px 0 0;border-top:1px solid var(--line);padding:20px 0 0;display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+footer a{color:var(--mute);text-decoration:none;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div id="ac-nav"></div>
+<div class="tex"></div>
+
+<main class="page">
+
+  <img class="emb" src="/assets/setclub-emblem.png" alt="Set Club">
+  <p class="eyebrow">Set Club by AfroCue</p>
+  <h1>A third space for <em>DJ sets.</em></h1>
+  <p class="lede">We are building a book club, but for lovers of DJ sets.
+    It starts on the playlist. It ends in a room.</p>
+  <p class="proof"><span>Free to join</span><i></i><span>001 on 17 December</span></p>
+
+  <div class="acts">
+    <a class="btn fill" href="/set-club/invite" onclick="push('set_club_join')"><i class="cnr tl"></i><i class="cnr tr"></i><i class="cnr bl"></i><i class="cnr br"></i>Join Set Club <span class="arw">&rarr;</span></a>
+    <a class="btn ghost" href="/go/set-club-youtube" onclick="push('set_club_youtube_out')">Watch the sets</a>
+  </div>
+
+  <!-- The set view, kept from the old page. -->
+  <a class="player" href="/go/set-club-youtube" onclick="push('set_club_player_click')">
+    <div class="shot">
+      <img src="/assets/setsclub_hero.jpg" alt="A DJ set on the Set Club playlist">
+      <div class="grad"></div>
+      <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
+      <div class="prog"><i></i></div>
+    </div>
+    <div class="meta">
+      <div class="time">&#9654; 00:00 / 01:12:43</div>
+      <div class="dj">Aniko b3b Yosa b3b WEAREALLCHEMICALS</div>
+      <div class="ev">Group Therapy &middot; 22nd Dec 2026</div>
+    </div>
+  </a>
+
+  <!-- what it is -->
+  <div class="sect">
+    <p class="sk">What it is</p>
+    <h2>Not a party. A listening room.</h2>
+    <p>A book club, but for watching DJ sets on YouTube together. A third space
+      to unwind, connect, play games and dance to the music in the background.</p>
+    <p>We are building a new way to experience these sets.
+      <b style="color:var(--ink)">First digitally. Very soon, physically.</b></p>
+    <img class="shot still" src="/assets/setclub_still1.jpg" alt="A still from a Set Club screening" loading="lazy">
+    <div class="is">
+      <div><b>The room</b><span>A comfortable VI or Lekki apartment.</span></div>
+      <div><b>The music</b><span>DJ sets from the Set Club playlist, played in full.</span></div>
+      <div><b>The people</b><span>DJs, media, creators and managers. Invitation and RSVP only.</span></div>
+      <div><b>The rest</b><span>Games, refreshments, and nowhere else to be.</span></div>
+    </div>
+  </div>
+
+  <!-- the playlist, which is where Set Club actually starts -->
+  <!-- Whatever is next. One card per edition, so 002 is a copy of this
+       block with its own number, date and tag. -->
+  <div class="sect">
+    <p class="sk">Incoming</p>
+    <div class="inc">
+      <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
+      <div class="inc-h">
+        <div class="inc-n"><b>001</b></div>
+        <div>
+          <h3>Set Club 001</h3>
+          <p>Thursday 17 December</p>
+        </div>
+      </div>
+      <div class="inc-f">
+        <span><b>Doors</b>4:30PM, with a live opening set</span>
+        <span><b>Sets</b>6PM to 10PM</span>
+        <span><b>Where</b>VI or Lekki</span>
+      </div>
+      <div class="inc-r">
+        <span class="inc-t">Entry full</span>
+        <a class="inc-a" href="/set-club/invite" onclick="push('set_club_rsvp_002')">RSVP for 002 <span>&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="sect">
+    <p class="sk">Where it starts</p>
+    <h2>The club is the playlist.</h2>
+    <p>Join Set Club and this is what you join. A running collection of the sets
+      worth watching, added to as we find them. Free, open, and the thing every
+      edition is built out of.</p>
+    <a class="ytshot" href="/go/set-club-youtube" onclick="push('set_club_playlist_shot')">
+      <img src="/assets/set-club-yt-screenshot.jpg" alt="The Set Club playlist on YouTube" loading="lazy">
+      <span class="tag">The playlist</span>
+    </a>
+    <div class="acts">
+      <a class="btn fill" href="/go/set-club-youtube" onclick="push('set_club_playlist_save')">Save the playlist</a>
+      <a class="btn ghost" href="https://youtube.com/@AfroCue" target="_blank" rel="noopener" onclick="push('set_club_youtube_sub')">Subscribe</a>
+    </div>
+  </div>
+
+  <!-- how it works -->
+  <div class="sect">
+    <p class="sk">How Set Club works</p>
+    <p>Through the official playlist on YouTube, direct notifications, and
+      experiences online and in real life.</p>
+    <div class="pillars">
+      <div class="pil">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+        <b>Explore</b><span>Sets worth watching, from Nigeria and beyond.</span>
+      </div>
+      <div class="pil">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <b>Discover</b><span>New sets and premieres worth your time.</span>
+      </div>
+      <div class="pil">
+        <svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7z"/><line x1="8" y1="12" x2="16" y2="12" stroke-dasharray="2 2"/></svg>
+        <b>Experience</b><span>Watch together online, and in a room.</span>
+      </div>
+    </div>
+  </div>
+
+    <p class="sk">Every week</p>
+    <h2>The Weekly Top 5.</h2>
+    <a class="wk" href="https://instagram.com/afro.cue" target="_blank" rel="noopener" onclick="push('set_club_weekly_top5')">
+      <img src="/assets/content_weekly_top5.jpeg" alt="Weekly Top 5" loading="lazy">
+      <span><b>Five sets worth your time</b>
+        <span>Every week on Instagram. See the latest.</span></span>
+    </a>
+  </div>
+
+  <!-- the playlist grows from what people send -->
+
+  <div class="letter">
+    <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
+    <p class="kick">Kindly RSVP</p>
+    <h2>Set Club is by invitation.</h2>
+    <p>001 is full. Put your name down and you are considered for 002, and
+      every one after it.</p>
+    <a class="accept" href="/set-club/invite" onclick="push('set_club_get_invited_foot')">Get invited <span>&rarr;</span></a>
+    <div class="seal"><b>SC</b></div>
+  </div>
+
+  <div class="sect">
+    <p class="sk">Put us on</p>
+    <h2>What DJ set do you think we should know about?</h2>
+    <p>Whatever is dominating your playlist right now. Send it over and we
+      will watch it.</p>
+    <a class="ask-btn" href="/set-club/recommend" onclick="push('set_club_recommend_click')">Recommend a set <span>&rarr;</span></a>
+  </div>
+
+  <div class="sect">
+    <p class="sk">Stay close</p>
+    <div class="follow">
+      <a class="chip wa" href="https://whatsapp.com/channel/0029Vb74IjxGufJ0irS1uq0u" target="_blank" rel="noopener" onclick="push('set_club_whatsapp_channel')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+        WhatsApp
+      </a>
+      <a class="chip" href="https://instagram.com/afro.cue" target="_blank" rel="noopener" onclick="push('set_club_instagram_out')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        Instagram
+      </a>
+      <a class="chip" href="https://youtube.com/@AfroCue" target="_blank" rel="noopener" onclick="push('set_club_youtube_foot')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+        YouTube
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <a href="/go/set-club-youtube">YouTube</a>
+    <a href="https://afrocue.xyz">AfroCue</a>
+  </footer>
+</main>
+
+<script src="/js/afrocue-ui.js" data-nav="minimal" data-footer="none" data-base="/"></script>
+<script>
+function push(ev){ try { (window.dataLayer = window.dataLayer || []).push({ event: ev }); } catch (e) {} }
+
+/* The playlist. One place to change it. */
+var SET_CLUB_PLAYLIST = 'https://www.youtube.com/playlist?list=PLItANlSge6dc';
+
+(function(){
+  /* Somebody arriving from the Instagram bio lands here with utm_source on
+     the address, then clicks Get invited and lands on a page with none. The
+     signup is saved with no source and the bio looks like it did nothing.
+     So the tags ride along to every internal Set Club link. */
+  var q = new URLSearchParams(location.search), keep = [];
+  ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){
+    var v = q.get(k);
+    if (v) keep.push(encodeURIComponent(k) + '=' + encodeURIComponent(v));
+  });
+  if (keep.length) {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href^="/set-club"]'), function(a){
+      var h = a.getAttribute('href');
+      a.setAttribute('href', h + (h.indexOf('?') >= 0 ? '&' : '?') + keep.join('&'));
+    });
+  }
+
+  /* The playlist is pointed at directly rather than through a redirect, so
+     these cannot be dead if /go/ is not wired. The event still fires. */
+  Array.prototype.forEach.call(document.querySelectorAll('a[href="/go/set-club-youtube"]'), function(a){
+    a.setAttribute('href', SET_CLUB_PLAYLIST);
+    a.setAttribute('target', '_blank');
+    a.setAttribute('rel', 'noopener');
+  });
+})();
+
+push('set_club_home_view');
+</script>
+</body>
+</html>
