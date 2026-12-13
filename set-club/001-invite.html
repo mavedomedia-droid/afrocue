@@ -205,8 +205,8 @@ body.dim .bg{opacity:.38}
     </ul>
     <div class="rule"></div>
     <div class="when">Thursday 17 December</div>
-    <div class="times">Doors from 4:30PM &middot; Sets from 6PM</div>
-    <div class="where">Where: TBA</div>
+    <div class="times">Doors from 4:30PM &middot; Sets from 6PM &middot; Ends 10PM</div>
+    <div class="where">Where: Lekki Phase 1</div>
     <div class="from">With love from<img src="/logo_afrocue.png" alt="AfroCue"></div>
   </article>
   <section class="exp" id="exp" aria-live="polite">
@@ -446,7 +446,7 @@ body.dim .bg{opacity:.38}
   <section class="reply" id="reply">
     <div class="rk">Set Club 001</div>
     <h2>Almost there.</h2>
-    <p class="sum">Thursday 17 December. Doors from 4:30PM, sets from 6PM. Where: TBA. The address comes the day before, to you only.</p>
+    <p class="sum">Thursday 17 December. Doors from 4:30PM, sets from 6PM, ends 10PM. Where: a luxury shortlet in Lekki Phase 1, near The Lekki Coliseum. The exact address comes the day before, to you only.</p>
     <div id="formBox">
   <div class="f"><label for="fname">First name</label><input id="fname" type="text" placeholder="Femi" autocomplete="given-name"></div>
   <div class="f"><label for="email">Email</label><input id="email" type="email" placeholder="you@email.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"></div>
@@ -464,7 +464,7 @@ body.dim .bg{opacity:.38}
 <script src="/js/afrocue-ui.js" data-nav="minimal" data-footer="none" data-base="/"></script>
 <script src="/js/afrocue.js"></script>
 <script>
-var EVENT = { name: 'Set Club 001', date_label: 'Thursday 17 December 2026', time: '4:30PM to 10PM', area: 'TBA' };
+var EVENT = { name: 'Set Club 001', date_label: 'Thursday 17 December 2026', time: '4:30PM to 10PM', area: 'Lekki Phase 1 (near The Lekki Coliseum)' };
 var SC_URL = (typeof SETCLUB_SCRIPT_URL !== 'undefined') ? SETCLUB_SCRIPT_URL : '';
 var INVITE = null;                       /* filled from the sheet when a token is present */
 function $(id){ return document.getElementById(id); }
@@ -508,7 +508,7 @@ function scName(to){
 function scPublic(){
   var b = document.querySelector('.accept');
   if (!b) return;
-  b.innerHTML = 'Put your name down for the next one <span>&rarr;</span>';
+  b.innerHTML = 'Join Set Club <span>&rarr;</span>';
   b.onclick = function(){
     try { dataLayer.push({ event: 'set_club_letter_to_waiting_list' }); } catch (e) {}
     location.href = '/set-club/invite';
@@ -635,8 +635,8 @@ window.onRsvp = function(ans){
       '<p class="ok-p">Thank you for your RSVP to Set Club. Here is how Thursday runs. A copy is on its way to ' + esc(em) + '.</p>' +
       '<div class="tk"><div class="tk-top"><small>Set Club 001</small><b>Thursday 17 December</b></div>' +
       '<div class="tk-row"><b>4:30PM</b><span>Doors, and the opening set.</span></div>' +
-      '<div class="tk-row"><b>6PM</b><span>The YouTube sets start.</span></div>' +
-      '<div class="tk-row"><b>Where</b><span>VI or Lekki. We will send the location before Thursday.</span></div></div>';
+      '<div class="tk-row"><b>6PM to 10PM</b><span>The sets play, and the house is a party.</span></div>' +
+      '<div class="tk-row"><b>Where</b><span>Lekki Phase 1, near The Lekki Coliseum. The exact address comes the day before.</span></div></div>';
   } else {
     d.innerHTML = '<div class="ok-head"><img src="' + img + '" alt="Set Club"><div><p class="ok-k">Your reply</p><h3 class="ok-h">Thanks for letting us know, ' + esc(n) + '.</h3></div></div>' +
       '<p class="ok-p">Sorry you can’t make Set Club 001. See you at the next one.</p>';
