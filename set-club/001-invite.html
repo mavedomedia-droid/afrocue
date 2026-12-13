@@ -99,13 +99,23 @@ body.dim .bg{opacity:.38}
 .accept:active{transform:scale(.97)}
 .accept span{color:var(--y)}
 
-.prog{margin:18px auto 2px;max-width:292px;text-align:left;border-top:1px dotted rgba(20,20,18,.35)}
-.prog li{list-style:none;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:9px 0;border-bottom:1px dotted rgba(20,20,18,.35)}
+.prog{margin:18px 12px 2px;max-width:none;text-align:left;border-top:1px dotted rgba(20,20,18,.35)}
+.prog li{list-style:none;display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:13px 0;border-bottom:1px dotted rgba(20,20,18,.35)}
 .prog .ic{width:28px;height:28px;border-radius:50%;background:#141412;display:flex;align-items:center;justify-content:center}
 .prog .ic svg{width:14px;height:14px;stroke:#dedc00;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.prog p{margin:3px 0 0;font-size:13.5px;line-height:1.55;color:#3a382f}
-.prog b{font-weight:800;color:#141412}
+.prog p{margin:3px 0 0;max-width:none;font-size:13px;line-height:1.6;color:#3a382f}
+.prog b{font-weight:700;color:#141412}
+.prog b.l{display:block;margin:0 0 4px;font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#141412}
 .prog{padding:0}
+.card .lead{font-family:var(--display);font-weight:900;font-size:21px;line-height:1.2;letter-spacing:-.01em;color:#141412;margin:0 0 8px}
+.card p.intro{font-size:14px;line-height:1.55;color:#3a382f;max-width:24em}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 4px;text-align:left}
+.tiles .tl{background:rgba(20,20,18,.06);border:1px solid rgba(20,20,18,.14);border-radius:8px;padding:12px 12px 13px}
+.tiles .ic{width:26px;height:26px;border-radius:50%;background:#141412;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.tiles .ic svg{width:13px;height:13px;stroke:#dedc00;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tiles b{display:block;font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#141412;margin-bottom:3px}
+.tiles span{display:block;font-size:12.5px;line-height:1.45;color:#3a382f}
+@media (max-width:480px){.page{padding-left:16px;padding-right:16px}}
 .card .when{font-family:var(--display);font-weight:900;font-size:19px;line-height:1.25;margin:0}
 .card .where{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#6b6656;margin-top:6px;font-weight:700}
 .card .from{margin-top:14px;font-size:12px;color:#6b6656}
@@ -192,17 +202,16 @@ body.dim .bg{opacity:.38}
     <h1>Set Club 001</h1>
     <div class="for">For lovers of DJ sets</div>
     <div class="rule"></div>
-    <p>On Thursday 17 December, whatever you are doing at night, come pregame with AfroCue at the first edition of Set Club.</p>
+    <div class="lead">House parties are back.</div>
+    <p class="intro">Join us at Set Club 001, the first installment of AfroCue's house party series: a third space to unwind, where the music lineup is YouTube sets from Nigerian dance music history.</p>
     <div class="rsvp-k">Kindly RSVP</div>
     <button class="accept" type="button" onclick="accept()">Accept the invitation <span>&rarr;</span></button>
-    <ul class="prog">
-      <li><i class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9l4 2-4 2z"/><path d="M8 21h8"/></svg></i>
-        <p><b>Music:</b> DJ sets from the Set Club playlist on YouTube, on the big screen and a proper sound system.</p></li>
-      <li><i class="ic"><svg viewBox="0 0 24 24"><path d="M4 18v-5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v5"/><path d="M2 18h20"/><path d="M6 10V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/></svg></i>
-        <p><b>Space:</b> A luxury shortlet. Games, chill and good company.</p></li>
-      <li><i class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h10l-1 9a4 4 0 0 1-8 0z"/><path d="M12 16v5"/><path d="M8 21h8"/></svg></i>
-        <p><b>Refreshments:</b> Drinks and light bites before the night out.</p></li>
-    </ul>
+    <div class="tiles">
+      <div class="tl"><i class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9l4 2-4 2z"/><path d="M8 21h8"/></svg></i><b>Music</b><span>Set Club playlist picks, plus a live opening set</span></div>
+      <div class="tl"><i class="ic"><svg viewBox="0 0 24 24"><path d="M4 18v-5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v5"/><path d="M2 18h20"/><path d="M6 10V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/></svg></i><b>Venue</b><span>Luxury shortlet, Lekki Phase 1. Pool and snooker</span></div>
+      <div class="tl"><i class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h10l-1 9a4 4 0 0 1-8 0z"/><path d="M12 16v5"/><path d="M8 21h8"/></svg></i><b>Drinks</b><span>BYOB. Water and mixers at the house</span></div>
+      <div class="tl"><i class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><b>Time</b><span>4:30PM to 10PM, then Groove Station</span></div>
+    </div>
     <div class="rule"></div>
     <div class="when">Thursday 17 December</div>
     <div class="times">Doors from 4:30PM &middot; Sets from 6PM &middot; Ends 10PM</div>
