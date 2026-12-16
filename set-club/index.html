@@ -10,10 +10,10 @@
   })(window,document,'script','dataLayer','GTM-WB5HQGFV');</script>
   <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Set Club &middot; A third space for DJ sets, in Lagos</title>
-<meta name="description" content="Set Club by AfroCue. A third space for DJ sets. We are building a book club, but for lovers of DJ sets. First on YouTube, then in a room.">
-<meta property="og:title" content="Set Club &middot; A third space for DJ sets">
-<meta property="og:description" content="We are building a book club, but for lovers of DJ sets. First on YouTube, then in a room.">
+<title>Set Club &middot; A community for lovers of DJ sets</title>
+<meta name="description" content="Set Club by AfroCue is a community for lovers of DJ sets, on YouTube through the Set Club playlist and in person through Set Club events.">
+<meta property="og:title" content="Set Club &middot; A community for lovers of DJ sets">
+<meta property="og:description" content="A community for lovers of DJ sets, on YouTube and in person. Join Set Club and get your membership card.">
 <meta property="og:image" content="https://afrocue.xyz/setsclub_hero.jpg">
 <link rel="canonical" href="https://afrocue.xyz/set-club">
 <link rel="icon" href="/assets/setclub-emblem.png">
@@ -255,6 +255,106 @@ h1 em{font-style:normal;color:var(--y);white-space:nowrap}  /* never split the p
 
 footer{margin:34px 0 0;border-top:1px solid var(--line);padding:20px 0 0;display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
 footer a{color:var(--mute);text-decoration:none;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+
+/* ── v2: the page caught up with Set Club 001 ─────────────────────── */
+h1 .back{display:inline-block;margin-top:10px;background:#f1ece1;color:#141412;padding:6px 14px 3px;
+  transform:rotate(-2.5deg);box-shadow:0 10px 22px rgba(0,0,0,.5)}
+.sect h2 em{font-style:normal;color:var(--y)}
+
+/* hero: the set that is playing, with the membership card laid over its corner */
+.hv{position:relative;margin:22px 0 0;padding-bottom:96px}
+.hv .player{margin:0}
+.hv .meta{padding-right:50%}
+.hv-card{position:absolute;right:-4px;bottom:0;width:58%;display:block;text-decoration:none;transform:rotate(4deg);z-index:3}
+.hv-card .mcard{transform:none}
+.np{position:absolute;left:12px;top:12px;font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+  color:#121200;background:var(--y);padding:5px 9px;border-radius:5px;z-index:2}
+
+/* the guest list, on the same paper as the invitation */
+.gl{padding:24px 20px 20px}
+.gl .gl-k{font-family:var(--display);font-weight:500;font-size:14px;color:#3a382f;margin:0}
+.gl h3{font-family:var(--display);font-weight:900;font-size:26px;line-height:1;margin:3px 0 14px;color:#141412}
+.gl .gl-bars i{display:block;height:11px;border-radius:3px;background:#d8d1c0;margin:0 0 10px}
+.inc .gl-stamp{position:absolute;right:18px;top:26px;width:104px;height:104px;border-radius:50%;border:4px solid #1f3a2a;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-14deg);
+  background:rgba(241,236,225,.6);z-index:4}
+.gl-stamp::before{content:'';position:absolute;inset:5px;border-radius:50%;border:1.5px solid #1f3a2a}
+.gl-stamp b{font-family:var(--display);font-weight:900;font-size:30px;line-height:1;color:#1f3a2a}
+.gl-stamp span{font-size:7.5px;font-weight:800;letter-spacing:.12em;color:#1f3a2a;margin-top:3px}
+
+/* the lineup, the way the flyer writes it */
+.lu{display:grid;gap:14px;margin:14px 0 0}
+.lu .r{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit}
+.lu .th{flex:none;width:116px;aspect-ratio:16/9;border-radius:7px;overflow:hidden;position:relative;background:#000;border:1px solid var(--line)}
+.lu .th img{width:100%;height:100%;object-fit:cover}
+.lu .th i{position:absolute;left:0;bottom:0;height:3px;width:36%;background:#f00}
+.lu .th.tba{border:1.5px dashed var(--line-hi);background:transparent;display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--fine)}
+.lu .k{display:block;font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--y);text-transform:uppercase;margin:0 0 4px}
+.lu .nm{font-family:var(--display);font-weight:900;font-size:19px;line-height:1.05}
+.lu .nm.y{color:var(--y)}
+.lu .st{display:inline-flex;align-items:center;gap:9px;margin-top:6px;background:#1a1a18;padding:5px 6px 5px 10px;
+  font-size:12px;line-height:1.3;color:#dcd9d0}
+.lu .yt{width:26px;height:18px;border-radius:5px;background:#f00;display:flex;align-items:center;justify-content:center;flex:none}
+.lu .yt b{width:0;height:0;border-left:7px solid #fff;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;margin-left:2px}
+.cue{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--fine);margin:14px 0 0}
+.btn.wide{margin:20px 0 0}
+/* ── the membership card. 85.6 by 54mm, the proportions of every card in
+      a wallet. Laid out like an ID: a band across the top, a photo slot
+      carrying the emblem, and each fact in its own ruled box. Everything is
+      sized in card widths (cqw), so the card on the page and the 1080x1920
+      image drawn from it share one layout. 1cqw is 10 units of the 1000
+      unit wide card the canvas draws. ─────────────────────────────── */
+.mcard{position:relative;overflow:hidden;aspect-ratio:1000/630;background:#f1ece1;color:#141412;
+  border-radius:3.4cqw;transform:rotate(-1.1deg);container-type:inline-size;
+  box-shadow:0 24px 48px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.28)}
+.mcard::after{content:'';position:absolute;inset:0;
+  background:url('/assets/texture.jpg') center/cover;opacity:.08;mix-blend-mode:multiply;pointer-events:none;z-index:9}
+.mcard>*{position:absolute;margin:0;line-height:1}
+
+.m-band{left:0;top:0;width:100cqw;height:11.8cqw;background:#1f3a2a;border-bottom:.6cqw solid #dedc00}
+.m-band b{position:absolute;left:4.8cqw;top:3.1cqw;font-family:var(--display);font-weight:900;
+  font-size:5.6cqw;line-height:1;color:#f1ece1;letter-spacing:.01em}
+.m-band span{position:absolute;right:4.8cqw;top:4.9cqw;font-size:2.2cqw;font-weight:800;line-height:1;
+  letter-spacing:.22em;text-transform:uppercase;color:#dedc00}
+
+.m-photo{left:4.8cqw;top:16.2cqw;width:23.2cqw;height:29.6cqw;background:#e7e0d0;
+  border:.2cqw solid rgba(20,20,18,.35);border-radius:.8cqw;box-sizing:border-box}
+.m-photo img{position:absolute;left:50%;top:50%;height:25cqw;width:auto;transform:translate(-50%,-50%)}
+
+.m-stamp{left:18.4cqw;top:39cqw;width:14.8cqw;height:14.8cqw;border-radius:50%;
+  border:.5cqw solid #1f3a2a;box-sizing:border-box;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;transform:rotate(-14deg);opacity:.78;z-index:5}
+.m-stamp::before{content:'';position:absolute;inset:.9cqw;border-radius:50%;border:.2cqw solid #1f3a2a}
+.m-stamp b{font-family:var(--display);font-weight:900;font-size:2.6cqw;line-height:.95;color:#1f3a2a;text-align:center}
+.m-stamp span{font-size:1.3cqw;font-weight:800;letter-spacing:.2em;color:#1f3a2a;margin-top:.5cqw;
+  white-space:nowrap;line-height:1}
+
+.m-lab,.m-f i{font-style:normal;font-size:1.9cqw;font-weight:800;letter-spacing:.2em;
+  text-transform:uppercase;color:#6b6656;line-height:1}
+.m-lab{left:34cqw;top:16.8cqw}
+.m-name{left:34cqw;top:19.6cqw;width:61.2cqw;font-family:var(--display);font-weight:900;
+  font-size:9.2cqw;line-height:1;color:#141412;white-space:nowrap;overflow:hidden;letter-spacing:-.005em}
+
+.m-f{height:9.2cqw;border:.2cqw solid rgba(20,20,18,.3);border-radius:1cqw;
+  background:rgba(255,255,255,.35);box-sizing:border-box}
+.m-f i{position:absolute;left:2cqw;top:1.8cqw}
+.m-f b{position:absolute;left:2cqw;font-family:var(--display);font-weight:900;color:#141412;
+  line-height:1;white-space:nowrap}
+.m-f1{left:34cqw;top:30cqw;width:29.6cqw}
+.m-f2{left:65.6cqw;top:30cqw;width:29.6cqw}
+.m-f1 b,.m-f2 b{top:3.8cqw;font-size:4.6cqw;letter-spacing:.02em}
+.m-f3{left:34cqw;top:40.8cqw;width:61.2cqw}
+.m-f3 b{top:4.4cqw;font-size:3.6cqw;right:2cqw;overflow:hidden}
+
+.m-rule{left:4.8cqw;top:52.4cqw;width:90.4cqw;height:0;border-top:.15cqw solid rgba(20,20,18,.35)}
+.m-by{left:4.8cqw;top:54.6cqw;display:flex;align-items:center;gap:1.8cqw;
+  font-size:2.2cqw;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#141412}
+.m-tile{display:block;width:5.8cqw;height:5.8cqw;border-radius:1cqw;background:#0b0a08;position:relative;flex:none}
+.m-tile img{position:absolute;inset:.35cqw;width:5.1cqw;height:5.1cqw}
+.m-url{right:4.8cqw;top:56.6cqw;font-size:2.2cqw;font-weight:800;letter-spacing:.18em;
+  text-transform:uppercase;color:#141412}
+
 </style>
 </head>
 <body>
@@ -266,130 +366,133 @@ footer a{color:var(--mute);text-decoration:none;font-size:11.5px;font-weight:700
 
   <img class="emb" src="/assets/setclub-emblem.png" alt="Set Club">
   <p class="eyebrow">Set Club by AfroCue</p>
-  <h1>A third space for <em>DJ sets.</em></h1>
-  <p class="lede">We are building a book club for lovers of DJ sets. First a YouTube
-    playlist of set picks from Nigerian dance music moments, then a third space
-    where we gather in person.</p>
-  <p class="proof"><span>001 incoming</span><i></i><span>002 waitlist open</span></p>
+  <h1>A community for lovers of <em>DJ sets.</em></h1>
+  <p class="lede">Set Club exists digitally, through the Set Club playlist on YouTube,
+    and in person, through Set Club events. Set Club 001 is the first.</p>
+  <p class="proof"><span>On YouTube</span><i></i><span>In person</span><i></i><span>Lagos</span></p>
 
   <div class="acts">
-    <a class="btn fill" href="/set-club/invite" onclick="push('set_club_join')"><i class="cnr tl"></i><i class="cnr tr"></i><i class="cnr bl"></i><i class="cnr br"></i>Get invited <span class="arw">&rarr;</span></a>
-    <a class="btn ghost" href="/go/set-club-youtube" onclick="push('set_club_youtube_out')">Go to playlist</a>
+    <a class="btn fill" href="/set-club/invite" onclick="push('set_club_join')"><i class="cnr tl"></i><i class="cnr tr"></i><i class="cnr bl"></i><i class="cnr br"></i>Join Set Club <span class="arw">&rarr;</span></a>
+    <a class="btn ghost" href="/go/set-club-youtube" onclick="push('set_club_youtube_out')">Save the playlist</a>
   </div>
 
-  <!-- The set view, kept from the old page. -->
-  <a class="player" href="/go/set-club-youtube" onclick="push('set_club_player_click')">
-    <div class="shot">
-      <img src="/assets/setsclub_hero.jpg" alt="A DJ set on the Set Club playlist">
-      <div class="grad"></div>
-      <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
-      <div class="prog"><i></i></div>
-    </div>
-    <div class="meta">
-      <div class="time">&#9654; 00:00 / 01:12:43</div>
-      <div class="dj">Aniko b3b Yosa b3b WEAREALLCHEMICALS</div>
-      <div class="ev">Group Therapy &middot; 22nd Dec 2025</div>
-    </div>
-  </a>
+  <!-- The set that is playing, with the membership card laid over its corner. -->
+  <div class="hv">
+    <a class="player" href="/go/set-club-youtube" onclick="push('set_club_player_click')">
+      <div class="shot">
+        <img src="/assets/setclub-set-tobi-peter.jpg" alt="Tobi Peter at Even In The Day, We Go Again">
+        <span class="np">Now playing</span>
+        <div class="grad"></div>
+        <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
+        <div class="prog"><i></i></div>
+      </div>
+      <div class="meta">
+        <div class="time">&#9654; 00:00</div>
+        <div class="dj">Tobi Peter</div>
+        <div class="ev">Even In The Day, We Go Again: Live Mix</div>
+      </div>
+    </a>
+    <a class="hv-card" href="/set-club/invite" onclick="push('set_club_card_click')" aria-label="Get your membership card">
+      <div class="mcard">
+        <div class="m-band"><b>Set Club</b><span>Membership card</span></div>
+        <div class="m-photo"><img src="/assets/setclub-emblem.png" alt=""></div>
+        <div class="m-stamp"><b>SET<br>CLUB</b><span>LAGOS</span></div>
+        <div class="m-lab">Name</div>
+        <div class="m-name">You</div>
+        <div class="m-f m-f1"><i>Member no.</i><b>&middot;&middot;&middot;</b></div>
+        <div class="m-f m-f2"><i>Member since</i><b>DEC 2026</b></div>
+        <div class="m-f m-f3"><i>Listens to</i><b>Everything</b></div>
+        <div class="m-rule"></div>
+        <div class="m-by"><span class="m-tile"><img src="/logo_afrocue.png" alt=""></span>By AfroCue</div>
+        <div class="m-url">afrocue.xyz/set-club</div>
+      </div>
+    </a>
+  </div>
 
-  <!-- what it is -->
+  <!-- how it works: the two ways Set Club exists -->
   <div class="sect">
-    <p class="sk">What it is</p>
-    <h2>A third space to unwind, great sets, good company.</h2>
-    <p>A book club, but for watching DJ sets on YouTube together. Games, music in
-      the background, and nowhere else to be.</p>
-    <p>We are building a new way to experience these sets.
-      <b style="color:var(--ink)">First digitally, through the Set Club playlist. Then in person, at Set Club events.</b></p>
+    <p class="sk">How it works</p>
+    <h2>Think of it as a <em>book club.</em></h2>
+    <p>But the lineup and topic is DJ sets on YouTube.</p>
+    <div class="ed"><div class="ed-n">01</div><div class="ed-b"><b>Digitally, on YouTube.</b><small>The Set Club playlist: a running collection of DJ sets from Nigerian dance music history, to save, watch and share.</small></div></div>
+    <div class="ed"><div class="ed-n">02</div><div class="ed-b"><b>In person, at Set Club events.</b><small>A chill house party where the lineup is DJ sets on YouTube: a third space to unwind, play games and get that house party feeling.</small></div></div>
     <img class="shot still" src="/setclub_still1.jpg" onerror="this.onerror=null;this.src='/assets/setclub_still1.jpg'" alt="A still from a Set Club screening" loading="lazy">
-    <div class="is">
-      <div><b>The room</b><span>A luxury shortlet.</span></div>
-      <div><b>The music</b><span>DJ sets from the Set Club playlist, played in full.</span></div>
-      <div><b>The people</b><span>DJs, media, creators and managers. Invitation and RSVP only.</span></div>
-      <div><b>The rest</b><span>Games, refreshments, and nowhere else to be.</span></div>
-    </div>
   </div>
 
-  <!-- the playlist, which is where Set Club actually starts -->
-  <!-- Whatever is next. One card per edition, so 002 is a copy of this
-       block with its own number, date and tag. -->
-  <div class="sect">
-    <p class="sk">Incoming</p>
-    <div class="inc">
-      <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
-      <div class="inc-h">
-        <div class="inc-n"><b>001</b></div>
-        <div>
-          <h3>Set Club 001</h3>
-          <p>Thursday 17 December</p>
-        </div>
-      </div>
-      <div class="inc-f">
-        <span><b>Doors</b>4:30PM, with a live opening set</span>
-        <span><b>Sets</b>6PM to 10PM</span>
-        <span><b>Where</b>TBA</span>
-      </div>
-      <div class="inc-r">
-        <span class="inc-t">Entry full</span>
-        <a class="inc-a" href="/set-club/invite" onclick="push('set_club_rsvp_002')">RSVP for 002 <span>&rarr;</span></a>
-      </div>
-    </div>
-  </div>
-
+  <!-- the playlist, which is where Set Club starts -->
   <div class="sect">
     <p class="sk">Where it starts</p>
-    <h2>The club is the playlist.</h2>
-    <p>A running collection of the sets worth watching, updated often with the
-      best sets from Nigerian dance music.</p>
-    <a class="ytshot" href="/go/set-club-youtube" onclick="push('set_club_playlist_shot')">
-      <img src="/set-club-yt-screenshot.jpg" onerror="this.onerror=null;this.src='/assets/set-club-yt-screenshot.jpg'" alt="The Set Club playlist on YouTube" loading="lazy">
-      <span class="tag">The playlist</span>
+    <h2>The club is the <em>playlist.</em></h2>
+    <p>DJ sets on YouTube, all in one place. A running collection of the sets
+      worth watching from Nigerian dance music.</p>
+    <a class="ytshot" style="border-radius:22px;border:0" href="/go/set-club-youtube" onclick="push('set_club_playlist_shot')">
+      <img src="/assets/setclub-playlist-card.jpg" alt="The Set Club playlist on YouTube" loading="lazy">
     </a>
     <div class="acts">
       <a class="btn fill" href="/go/set-club-youtube" onclick="push('set_club_playlist_save')">Save the playlist</a>
-      <a class="btn ghost" href="https://youtube.com/@AfroCue" target="_blank" rel="noopener" onclick="push('set_club_youtube_sub')">Subscribe</a>
+      <a class="btn ghost" href="https://www.youtube.com/@afro_cue" target="_blank" rel="noopener" onclick="push('set_club_youtube_sub')">Subscribe</a>
     </div>
-  </div>
-
-  <!-- how it works -->
-  <div class="sect">
-    <p class="sk">How Set Club works</p>
-    <p>Through the playlist on YouTube, and curated experiences online and in
-      real life.</p>
-    <div class="pillars">
-      <div class="pil">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-        <b>Explore</b><span>Sets worth watching, from Nigeria and beyond.</span>
-      </div>
-      <div class="pil">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <b>Discover</b><span>New sets and premieres worth your time.</span>
-      </div>
-      <div class="pil">
-        <svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7z"/><line x1="8" y1="12" x2="16" y2="12" stroke-dasharray="2 2"/></svg>
-        <b>Experience</b><span>Watch together online, and in a room.</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="sect">
-    <p class="sk">Every week</p>
-    <h2>The Weekly Top 5.</h2>
     <a class="wk" href="https://instagram.com/afro.cue" target="_blank" rel="noopener" onclick="push('set_club_weekly_top5')">
       <img src="/assets/content_weekly_top5.jpeg" alt="Weekly Top 5" loading="lazy">
-      <span><b>Five sets worth your time</b>
-        <span>Every week on Instagram. See the latest.</span></span>
+      <span><b>The Weekly Top 5</b>
+        <span>Five sets worth your time, every week on Instagram.</span></span>
     </a>
   </div>
 
-  <!-- the playlist grows from what people send -->
+  <!-- Set Club 001. When 002 is announced, this block becomes 002. -->
+  <div class="sect">
+    <p class="sk">The first event</p>
+    <h2>Set Club 001 is <em>full.</em></h2>
+    <p>Thursday 17 December, in a luxury shortlet in Lekki Phase 1.
+      Guest list only, and it's full.</p>
+    <div class="inc gl">
+      <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
+      <p class="gl-k">Set Club 001</p>
+      <h3>Guest list</h3>
+      <div class="gl-bars"><i style="width:72%"></i><i style="width:58%"></i><i style="width:80%"></i><i style="width:64%"></i><i style="width:50%"></i></div>
+      <div class="gl-stamp"><b>FULL</b><span>GUEST LIST ONLY</span></div>
+    </div>
+
+    <p class="sk" style="margin-top:30px">The lineup</p>
+    <div class="lu">
+      <div class="r"><span class="th"><img src="/assets/setclub-offduty.jpg" alt="Off Duty DJs"></span>
+        <span><span class="k">4:30PM &middot; Opening set, live</span><span class="nm">Off Duty DJs</span></span></div>
+      <a class="r" href="https://www.youtube.com/watch?v=Ebrtzg0cJXM" target="_blank" rel="noopener" onclick="push('set_club_lineup_click')">
+        <span class="th"><img src="/assets/setclub-set-smeez-d3an.jpg" alt="Smeez and D3an"><i></i></span>
+        <span><span class="nm">Smeez &amp; D3an</span><br><span class="st">Yanos Theory Prep Session 101 <span class="yt"><b></b></span></span></span></a>
+      <a class="r" href="/go/set-club-youtube" onclick="push('set_club_lineup_click')">
+        <span class="th"><img src="/assets/setclub-set-tobi-peter.jpg" alt="Tobi Peter"><i></i></span>
+        <span><span class="nm">Tobi Peter</span><br><span class="st">Even In The Day, We Go Again: Live Mix <span class="yt"><b></b></span></span></span></a>
+      <a class="r" href="/go/set-club-youtube" onclick="push('set_club_lineup_click')">
+        <span class="th"><img src="/assets/setclub-set-aniko.jpg" alt="Aniko"><i></i></span>
+        <span><span class="nm">Aniko</span><br><span class="st">Live at Monochroma VIII: Halloween <span class="yt"><b></b></span></span></span></a>
+      <div class="r"><span class="th tba">TBA</span><span class="nm y">+ 1 more set</span></div>
+    </div>
+    <p class="cue">Curated from the Set Club playlist</p>
+
+    <p class="sk" style="margin-top:30px">The ritual, before every set</p>
+    <div class="ed"><div class="ed-n">1</div><div class="ed-b"><b>The signal.</b><small>When a set is almost over, a signal calls everyone back to the screen room.</small></div></div>
+    <div class="ed"><div class="ed-n">2</div><div class="ed-b"><b>Everyone gathers.</b><small>We introduce the next DJ and share a little context.</small></div></div>
+    <div class="ed"><div class="ed-n">3</div><div class="ed-b"><b>The next set begins.</b><small>Then everyone finds their way around the house again.</small></div></div>
+
+    <a class="btn fill wide" href="/set-club/invite" onclick="push('set_club_rsvp_002')"><i class="cnr tl"></i><i class="cnr tr"></i><i class="cnr bl"></i><i class="cnr br"></i>Join Set Club to get invited to 002 <span class="arw">&rarr;</span></a>
+  </div>
+
+  <!-- why -->
+  <div class="sect">
+    <p class="sk">Why Set Club</p>
+    <div class="ed"><div class="ed-n">01</div><div class="ed-b"><b>Culture and community.</b><small>For people who love to experience DJ sets, whether in the room or on YouTube.</small></div></div>
+    <div class="ed"><div class="ed-n">02</div><div class="ed-b"><b>House parties, back.</b><small>The word out there is that house parties need to come back.</small></div></div>
+    <p style="margin-top:14px">This is us putting in our shift. <b style="color:var(--ink)">Set Club 001 is the first.</b></p>
+  </div>
 
   <div class="letter">
     <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
-    <p class="kick">Kindly RSVP</p>
-    <h2>Set Club is by invitation.</h2>
-    <p>001 is full. Put your name down and you are considered for 002, and
-      every one after it.</p>
-    <a class="accept" href="/set-club/invite" onclick="push('set_club_get_invited_foot')">Get invited <span>&rarr;</span></a>
+    <p class="kick">Membership</p>
+    <h2>Join Set Club.</h2>
+    <p>Get your membership card, post it on your story, and be the first to know
+      when Set Club 002 is announced.</p>
+    <a class="accept" href="/set-club/invite" onclick="push('set_club_get_invited_foot')">Join Set Club <span>&rarr;</span></a>
     <div class="seal"><b>SC</b></div>
   </div>
 
@@ -412,7 +515,7 @@ footer a{color:var(--mute);text-decoration:none;font-size:11.5px;font-weight:700
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
         Instagram
       </a>
-      <a class="chip" href="https://youtube.com/@AfroCue" target="_blank" rel="noopener" onclick="push('set_club_youtube_foot')">
+      <a class="chip" href="https://www.youtube.com/@afro_cue" target="_blank" rel="noopener" onclick="push('set_club_youtube_foot')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
         YouTube
       </a>
